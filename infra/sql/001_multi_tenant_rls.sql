@@ -1,5 +1,5 @@
 -- U-Instinctor Multi-Tenant FORCE RLS & Append-Only Audit DDL
--- Authority: Constitution §5.4 + ADR-0004 + ADR-0007 (Errata E6, E7, E8)
+-- Authority: Constitution §5.4 + ADR-0004 + ADR-0007 (Safe UUID RLS helper, search_path hardening, HNSW/B-tree indexes)
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 CREATE EXTENSION IF NOT EXISTS "vector";
@@ -12,6 +12,22 @@ BEGIN
     CREATE ROLE uinst_app LOGIN PASSWORD 'dev_only_change_in_prod' NOBYPASSRLS NOSUPERUSER NOCREATEDB NOCREATEROLE;
   END IF;
 END $$;
+
+-- Fail-closed session tenant extractor: returns NULL (matching 0 rows) on unset, empty, or malformed UUID strings
+CREATE OR REPLACE FUNCTION app_current_tenant_id() RETURNS UUID
+LANGUAGE plpgsql STABLE
+SET search_path = pg_catalog, public
+AS $$
+DECLARE
+  raw_val TEXT;
+BEGIN
+  raw_val := pg_catalog.btrim(pg_catalog.current_setting('app.tenant_id', true));
+  IF raw_val IS NULL OR raw_val !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN
+    RETURN NULL;
+  END IF;
+  RETURN raw_val::uuid;
+END;
+$$;
 
 CREATE TABLE IF NOT EXISTS tenants (
   tenant_id UUID PRIMARY KEY,
@@ -79,11 +95,27 @@ CREATE TABLE IF NOT EXISTS audit_ledger (
   UNIQUE (tenant_id, sequence_num)
 );
 
-CREATE OR REPLACE FUNCTION prevent_audit_mutation() RETURNS TRIGGER AS $$
+-- Tenant-leading operational & HNSW vector indexes for < 15ms p95 lookups
+CREATE INDEX IF NOT EXISTS idx_outbox_tenant_unpublished
+  ON events_outbox (tenant_id, created_at) WHERE published_at IS NULL;
+
+CREATE INDEX IF NOT EXISTS idx_semantic_cache_lookup
+  ON semantic_cache (tenant_id, workspace_id, environment, kind, embedding_model_id, invalidation_key, expires_at);
+
+CREATE INDEX IF NOT EXISTS idx_semantic_cache_hnsw
+  ON semantic_cache USING hnsw (embedding vector_cosine_ops);
+
+CREATE INDEX IF NOT EXISTS idx_audit_tenant_corr
+  ON audit_ledger (tenant_id, correlation_id, sequence_num);
+
+CREATE OR REPLACE FUNCTION prevent_audit_mutation() RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = pg_catalog, public
+AS $$
 BEGIN
   RAISE EXCEPTION 'audit_ledger is append-only; UPDATE, DELETE, and TRUNCATE are strictly prohibited';
 END;
-$$ LANGUAGE plpgsql;
+$$;
 
 DROP TRIGGER IF EXISTS trg_audit_immutable ON audit_ledger;
 CREATE TRIGGER trg_audit_immutable
@@ -106,22 +138,23 @@ ALTER TABLE audit_ledger ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_ledger FORCE ROW LEVEL SECURITY;
 
 CREATE POLICY rls_tenants_isolation ON tenants
-  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
-  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
+  USING (tenant_id = app_current_tenant_id())
+  WITH CHECK (tenant_id = app_current_tenant_id());
 
 CREATE POLICY rls_events_outbox_tenant ON events_outbox
-  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
-  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
+  USING (tenant_id = app_current_tenant_id())
+  WITH CHECK (tenant_id = app_current_tenant_id());
 
 CREATE POLICY rls_semantic_cache_tenant ON semantic_cache
-  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
-  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
+  USING (tenant_id = app_current_tenant_id())
+  WITH CHECK (tenant_id = app_current_tenant_id());
 
 CREATE POLICY rls_audit_ledger_tenant ON audit_ledger
-  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
-  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
+  USING (tenant_id = app_current_tenant_id())
+  WITH CHECK (tenant_id = app_current_tenant_id());
 
 REVOKE ALL ON tenants, events_outbox, semantic_cache, audit_ledger FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION app_current_tenant_id() TO uinst_app;
 GRANT SELECT ON tenants TO uinst_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON events_outbox, semantic_cache TO uinst_app;
 GRANT SELECT, INSERT ON audit_ledger TO uinst_app;

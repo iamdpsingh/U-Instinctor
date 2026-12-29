@@ -71,3 +71,10 @@ Adding any new runtime dependency category requires an ADR in `DECISIONS.md`.
 
 ## C9. Anti-goals (Constitution §1.9)
 Never: an unconstrained "god agent" with root shell; train shared models on tenant data; replace Git/Prometheus/CI runners; a chat-first wrapper requiring manual prompts; silently over-bill a tenant.
+
+## C10. Hippocratic Anti-Harm Constraints ("Solve Problems, Never Create a New One" — `docs/research/industry-problems-and-zero-harm-cure.md`)
+1. **Immutable Test Guard (`R-DEV-5`):** Runtime patch workers (`dev-shadow-patcher`) MUST NEVER delete, skip, or modify existing test files/assertions to manufacture a green `Pass@1` build unless the user explicitly invokes test-update mode.
+2. **Zero Unsolicited PR / Notification Spam:** Never auto-open PRs, push branches, or post bot comments without explicit user action (`[P] Open PR`) or explicit workspace opt-in; discard non-compiling candidate patches silently.
+3. **Config-Drift Freeze (`R-OPS-6`):** Block automated `T2` production actions whenever `config_drifted == true` (`autonomy.rego` reason `config_drift_detected`).
+4. **Laptop Resource & Battery Respect:** Keep idle RAM `< 35 MB`, idle CPU `< 1%`, local WAL + worktree temp storage hard-capped at `<= 512 MB` (auto-GC), and automatically suspend local SLM inference when unplugged laptop battery `< 20%` or free RAM `< 3 GiB`.
+5. **Graceful Budget Degradation:** Hitting 100% spend cap downgrades smoothly to Local-First `T0/T1` diagnostics—never bricking developer or SRE tools mid-incident.

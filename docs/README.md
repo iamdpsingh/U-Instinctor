@@ -2,6 +2,7 @@
 
 | Area | Document | Owner role |
 | :--- | :--- | :--- |
+| Broad Goal & Research | [../GOAL.md](../GOAL.md) & [research/industry-problems-and-zero-harm-cure.md](./research/industry-problems-and-zero-harm-cure.md) — 2025–2026 enterprise crisis evidence & 10 "Do No Harm" guarantees | Founder / CTO / FDE / PM |
 | Architecture | [architecture/system-design.md](./architecture/system-design.md) — C4, capacity model, CAP/PACELC, failure topology | System Design Engineer |
 | Architecture | [architecture/data-engineering-and-lineage.md](./architecture/data-engineering-and-lineage.md) — WAL/outbox/NATS/RLS lineage, crypto-shredding, pgvector migration | Data Engineer |
 | Architecture | [architecture/api-guidelines.md](./architecture/api-guidelines.md) — REST/IPC conventions, errors, pagination, versioning | Principal Engineer |

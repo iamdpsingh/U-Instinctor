@@ -3,8 +3,8 @@
 > Derived from the Constitution. This document turns the blueprint into **testable requirements**. Each requirement has an ID (`R-*`), traces to Problem IDs (`P01–P60`), and lists acceptance criteria. Where SPEC and Constitution differ, the Constitution wins unless an ADR says otherwise.
 
 ## 1. Goals & non-goals
-**Goals (v1, Phases 1–4):** one event spine; three reflex packs; multi-tenant SaaS + local/VPC edge; ≥ 75 % gross margin; OWASP LLM + Agentic 2026 coverage; immutable audit.
-**Non-goals:** see `CONSTRAINTS.md` §C9.
+**Goals (v1, Phases 1–6 — `GOAL.md` & `PLAN.md`):** one Local-First → Hybrid VPC → Multi-Tenant Cloud event spine; three reflex packs that cure enterprise CI/build toil, Shadow AI leaks, runaway token bills, alert storms, and agent sprawl **without creating net-new friction or noise**; ≥ 75 % gross margin; OWASP LLM + Agentic 2026 coverage; immutable audit.
+**Non-goals & Anti-Harm Laws:** see `CONSTRAINTS.md` §C9–§C10 and `docs/research/industry-problems-and-zero-harm-cure.md`.
 
 ## 2. Personas & jobs-to-be-done
 | Persona | JTBD | Primary surface | Tier |
@@ -64,6 +64,7 @@
 | R-DEV-2 | Patches generated only in detached worktree in OS temp; ≤ 30 s, ≤ 2 GiB, no egress | P30, P55 | Working tree byte-identical during generation |
 | R-DEV-3 | Only lint+typecheck+targeted-tests-green patches reach `SHADOW_READY` | P30, LLM07 | Compile@1 ≥ 0.95, Pass@1 ≥ 0.70 |
 | R-DEV-4 | Apply verifies HEAD + file SHA-256, takes `git stash` rollback handle; 1-click Undo | P16, P60 | Undo restores exact pre-apply bytes |
+| R-DEV-5 | **Immutable Test Guard & Resource Cap:** Patcher cannot modify/weaken existing test files to pass `Pass@1`; local WAL+worktree disk `<= 512 MB`; local SLM pauses below `20%` unplugged battery | P05, P30, P50 | Mutation of `*.test.*` in patch rejected; battery/disk guard unit tests |
 
 ### 3.6 Self-Healing Ops
 | ID | Requirement | Traces | Acceptance |
@@ -73,6 +74,7 @@
 | R-OPS-3 | YAML runbooks; T2 allowlist (`webhook_retry`, `cache_flush`, `fallback_route_switch`, `dlq_quarantine`); T3 (`db_rollback`, `traffic_cutover`, `service_scale`) need signed approval | P04, P28 | Safe-Action Precision ≥ 0.995 |
 | R-OPS-4 | Saga with compensating rollback; 60–300 s SLO post-verify | P16, P42 | Rollback < 30 s in chaos test |
 | R-OPS-5 | Schema-drift quarantine to tenant DLQ + T1 Shadow PR | P15 | 0 silent corruption |
+| R-OPS-6 | **Config-Drift Freeze:** Automated `T2` execution is blocked (`config_drift_detected`) whenever live target config hash differs from declared revision | P14, P28 | `autonomy_test.rego` drift denial test |
 
 ### 3.7 Audit, identity, billing, residency
 | ID | Requirement | Traces | Acceptance |
@@ -112,7 +114,7 @@
 - **Event contracts:** `schemas/events/*.v1.schema.json`, `schemas/audit/audit_entry.v1.schema.json`, `schemas/policies/tenant_policy.v1.schema.json`.
 - **Local IPC (edge ↔ VS Code):** UDS/named pipe, `X-UInst-Token`; `POST /v1/events/ingest`, `GET /v1/shadow/pending`, `POST /v1/shadow/:id/{apply,reject,undo}`, `GET /v1/stream/hud` (SSE).
 - **CLI:** `uinst init | status | shadow list|apply|undo | audit verify | cache flush`.
-- **Control plane (Phase 1 T1.10):** `POST /v1/ingest`, `POST /v1/route`, `GET /v1/entitlements`, `GET /healthz`, `GET /readyz`. REST conventions: `docs/architecture/api-guidelines.md`.
+- **Control plane (Phase 3 `T3.6`):** `POST /v1/ingest`, `POST /v1/route`, `GET /v1/entitlements`, `POST /v1/kill-switch`, `GET /healthz`, `GET /readyz`. REST conventions: `docs/architecture/api-guidelines.md`.
 
 ## 6. Evaluation gates (Constitution §3.5)
 Triage Macro-F1 ≥ 0.92 (critical recall ≥ 0.98) · JSON validity ≥ 0.995 · Compile@1 ≥ 0.95 · Pass@1 ≥ 0.70 · Safe-Action Precision ≥ 0.995. Canary 5 % for 24 h before 100 %. Details: `docs/ai/eval-spec.md`.

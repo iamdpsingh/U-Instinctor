@@ -141,7 +141,7 @@ Hard monthly token cap per Pro workspace enforces the ceiling. Details: `docs/gt
 | NATS over Kafka | Leafnodes for edge/VPC, multi-tenant accounts, simple ops | Smaller ecosystem for stream processing | Need for heavy stream joins |
 | OPA sidecar | Auditable policy-as-code, versioned bundles | Extra hop, Rego skills | p99 decision > 10 ms |
 | Cell-per-region | Residency + blast radius | Duplicate infra cost early | — (core to residency) |
-| Rust edge | < 25 MB static, < 10 ms redaction | Hiring pool, cross-OS PTY work | — |
+| Rust edge + `napi-rs` shared core | `< 20 MB` static binary, `< 5 ms` redaction, 0 duplicate TS security code | Hiring pool, cross-OS PTY work | — |
 
 ## 8. Open questions (escalate to RFC)
 1. Local SLM distribution & licensing per hardware tier (model weights licences).

@@ -117,6 +117,13 @@ def main() -> int:
             errors.append(
                 f"{wf.relative_to(ROOT)} uses pull_request_target with actions/checkout (prohibited by ADR-0013)"
             )
+        for jname, job in wf_doc.get("jobs", {}).items():
+            for step in job.get("steps", []):
+                run_script = step.get("run", "")
+                if "github.event." in run_script:
+                    errors.append(
+                        f"{wf.relative_to(ROOT)} job '{jname}' interpolates github.event.* directly inside run: (move to env:)"
+                    )
 
     if errors:
         for e in errors:

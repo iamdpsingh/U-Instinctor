@@ -67,6 +67,7 @@ test_t2_allowlisted_auto_and_unallowlisted_fail_closed if {
 		"action_name": "drop_database",
 		"rollback_handle_id": "saga-rb-02",
 		"cooldown_active": false,
+		"tainted": false,
 		"event": base_event,
 		"policy": base_policy,
 	}
@@ -87,12 +88,37 @@ test_tainted_unallowlisted_target_blocked if {
 	res == {"allow": false, "require_approval": false, "reason": "tainted_unallowlisted_target"}
 }
 
+test_t2_omitted_cooldown_or_config_drift_fails_closed if {
+	missing_cooldown := autonomy.decision with input as {
+		"requested_tier": "T2",
+		"action_name": "cache_flush",
+		"rollback_handle_id": "saga-rb-04",
+		"tainted": false,
+		"event": base_event,
+		"policy": base_policy,
+	}
+	missing_cooldown == {"allow": false, "require_approval": false, "reason": "missing_cooldown_state"}
+
+	drifted := autonomy.decision with input as {
+		"requested_tier": "T2",
+		"action_name": "cache_flush",
+		"rollback_handle_id": "saga-rb-05",
+		"cooldown_active": false,
+		"tainted": false,
+		"config_drifted": true,
+		"event": base_event,
+		"policy": base_policy,
+	}
+	drifted == {"allow": false, "require_approval": false, "reason": "config_drift_detected"}
+}
+
 test_t3_requires_human_approval_and_honors_cooldown if {
 	gate := autonomy.decision with input as {
 		"requested_tier": "T3",
 		"action_name": "db_rollback",
 		"rollback_handle_id": "snap-001",
 		"cooldown_active": false,
+		"tainted": false,
 		"event": base_event,
 		"policy": base_policy,
 	}
@@ -103,6 +129,7 @@ test_t3_requires_human_approval_and_honors_cooldown if {
 		"action_name": "db_rollback",
 		"rollback_handle_id": "snap-001",
 		"cooldown_active": true,
+		"tainted": false,
 		"event": base_event,
 		"policy": base_policy,
 	}
@@ -110,13 +137,12 @@ test_t3_requires_human_approval_and_honors_cooldown if {
 }
 
 test_multi_violation_no_conflict_error_deterministic_priority if {
-	# Simultaneously violates redaction, causation depth, and missing rollback handle.
-	# Original blueprint raised eval_conflict_error; ADR-0005 returns deterministic highest-priority reason.
 	res := autonomy.decision with input as {
 		"requested_tier": "T2",
 		"action_name": "webhook_retry",
 		"rollback_handle_id": null,
 		"cooldown_active": true,
+		"tainted": false,
 		"event": {
 			"causation_depth": 5,
 			"redaction_state": {"status": "unverified"},
@@ -133,6 +159,7 @@ test_global_kill_switch_drops_mutations_but_allows_t0 if {
 		"action_name": "cache_flush",
 		"rollback_handle_id": "rb-9",
 		"cooldown_active": false,
+		"tainted": false,
 		"event": base_event,
 		"policy": base_policy,
 	}

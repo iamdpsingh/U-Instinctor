@@ -15,10 +15,10 @@ autonomy_ceiling: T1
 mode: opa_bounded_worker
 scope:
   allowed_paths: ["${DETACHED_WORKTREE_ROOT}/**"]
-  denied_paths: ["${USER_ACTIVE_WORKTREE}/**", "**/.git/config", "**/.env", "**/.ssh/**"]
+  denied_paths: ["${USER_ACTIVE_WORKTREE}/**", "**/.git/config", "**/.env", "**/.ssh/**", "**/*.test.*", "**/*.spec.*", "**/tests/**"]
 tools:
   allowed: ["apply_worktree_diff", "run_sandbox_lint_typecheck_test"]
-  denied: ["edit_active_worktree", "network_egress", "raw_shell_exec", "read_env_secrets"]
+  denied: ["edit_active_worktree", "edit_existing_test_assertions", "network_egress", "raw_shell_exec", "read_env_secrets"]
 budget:
   max_input_tokens: 8192
   max_output_tokens: 2048

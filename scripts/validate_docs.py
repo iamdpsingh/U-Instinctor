@@ -64,7 +64,7 @@ def main() -> int:
     if len(rfc_files) < 2:
         errors.append(f"Expected >= 2 ratified RFC files in docs/rfcs/, found {len(rfc_files)}")
 
-    for subdir, min_count in (("docs/runbooks", 4), ("docs/governance", 4), ("tasks", 7)):
+    for subdir, min_count in (("docs/runbooks", 4), ("docs/governance", 4), ("docs/research", 1), ("tasks", 7)):
         found = list((ROOT / subdir).glob("*.md"))
         if len(found) < min_count:
             errors.append(f"Expected >= {min_count} markdown docs in {subdir}/, found {len(found)}")
@@ -74,6 +74,26 @@ def main() -> int:
             errors.append(f"Missing required Constitution §4.1 test suite directory: tests/{test_dir}/")
 
     md_files = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts]
+
+    # Verify zero stale ticket IDs outside read-only master_blueprint_U-Instinctor.md
+    valid_tickets = {
+        "0": {str(i) for i in range(1, 7)},
+        "1": {str(i) for i in range(1, 9)},
+        "2": {str(i) for i in range(1, 7)},
+        "3": {str(i) for i in range(1, 8)},
+        "4": {str(i) for i in range(1, 7)},
+        "5": {str(i) for i in range(1, 7)},
+        "6": {str(i) for i in range(1, 6)},
+    }
+    ticket_re = re.compile(r"\bT([0-6])\.([0-9]+)\b")
+    for md in md_files:
+        if md.name == "master_blueprint_U-Instinctor.md":
+            continue
+        for lineno, line in enumerate(md.read_text(encoding="utf-8").splitlines(), 1):
+            for tm in ticket_re.finditer(line):
+                if tm.group(2) not in valid_tickets.get(tm.group(1), set()):
+                    errors.append(f"Invalid/stale ticket ID 'T{tm.group(1)}.{tm.group(2)}' in {md.relative_to(ROOT)}:{lineno}")
+
     checked_links = 0
 
     for md in md_files:

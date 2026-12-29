@@ -33,6 +33,8 @@ def main() -> int:
         return fail("audit_ledger missing BEFORE TRUNCATE trigger (ADR-0007)")
     if "REVOKE ALL ON tenants, events_outbox, semantic_cache, audit_ledger FROM PUBLIC;" not in sql:
         return fail("SQL DDL must revoke PUBLIC privileges on tenant tables")
+    if "app_current_tenant_id()" not in sql or "USING hnsw" not in sql:
+        return fail("SQL DDL must use safe app_current_tenant_id() UUID helper and HNSW pgvector index")
 
     # 2. OPA Rego fail-closed & v1 syntax checks (ADR-0005)
     rego = (ROOT / "infra/policies/autonomy.rego").read_text(encoding="utf-8")
@@ -46,7 +48,10 @@ def main() -> int:
         "causation_depth_exceeded",
         "missing_rollback_handle",
         "tainted_unallowlisted_target",
+        "missing_taint_attestation",
+        "config_drift_detected",
         "cooldown_active",
+        "missing_cooldown_state",
         "t3_human_approval_required",
     ):
         if req_reason not in rego:
@@ -59,6 +64,8 @@ def main() -> int:
         return fail("reserve_budget.lua must document {tenant_id} hash tags and validate ARGV")
     if 'redis.call("TTL", KEYS[1]) < 0' not in reserve_lua:
         return fail("reserve_budget.lua must ensure TTL is applied whenever TTL < 0")
+    if "^[0-9]+$" not in reserve_lua or "^[0-9]+$" not in release_lua:
+        return fail("Lua budget scripts must enforce strict ^[0-9]+$ ASCII digit parsing to block NaN/Inf bypasses")
     if "DECRBY" not in release_lua or "math.min" not in release_lua:
         return fail("release_budget.lua must clamp refunds so counters never go negative")
 

@@ -1,5 +1,5 @@
 # U-Instinctor OPA Autonomy Policy (T0-T3)
-# Authority: Constitution §5.6 + ADR-0005 (Deny-precedence single deterministic decision, Rego v1)
+# Authority: Constitution §5.6 + ADR-0005 + Industry Zero-Harm Cure (Deny-precedence, fail-closed on omitted fields, config-drift freeze)
 package uinstinctor.autonomy
 
 import rego.v1
@@ -38,9 +38,24 @@ deny_candidates contains {"priority": 5, "reason": "tainted_unallowlisted_target
 	not input.target_endpoint in input.policy.security.allowlisted_endpoints
 }
 
-deny_candidates contains {"priority": 6, "reason": "cooldown_active"} if {
+deny_candidates contains {"priority": 6, "reason": "missing_taint_attestation"} if {
+	input.requested_tier in {"T2", "T3"}
+	not is_boolean(input.tainted)
+}
+
+deny_candidates contains {"priority": 7, "reason": "config_drift_detected"} if {
+	input.requested_tier == "T2"
+	input.config_drifted == true
+}
+
+deny_candidates contains {"priority": 8, "reason": "cooldown_active"} if {
 	input.requested_tier in {"T2", "T3"}
 	input.cooldown_active == true
+}
+
+deny_candidates contains {"priority": 9, "reason": "missing_cooldown_state"} if {
+	input.requested_tier in {"T2", "T3"}
+	not is_boolean(input.cooldown_active)
 }
 
 has_valid_rollback_handle if {
@@ -61,7 +76,6 @@ primary_deny_reason := reason if {
 	reason := c.reason
 }
 
-# Single deterministic decision output (never raises eval_conflict_error)
 decision := {
 	"allow": false,
 	"require_approval": false,
@@ -95,6 +109,8 @@ decision := {
 } if {
 	count(deny_candidates) == 0
 	input.requested_tier == "T2"
+	input.cooldown_active == false
+	is_boolean(input.tainted)
 	input.action_name in input.policy.autonomy.packs["self-healing-ops"].allowed_t2_actions
 }
 
@@ -105,5 +121,7 @@ decision := {
 } if {
 	count(deny_candidates) == 0
 	input.requested_tier == "T3"
+	input.cooldown_active == false
+	is_boolean(input.tainted)
 	input.action_name in input.policy.autonomy.packs["self-healing-ops"].require_t3_approval_actions
 }
