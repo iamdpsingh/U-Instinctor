@@ -17,6 +17,7 @@ REQUIRED_ROOT_DOCS = [
     "THIRD_PARTY_NOTICES.md",
     "Makefile",
     "README.md",
+    "GOAL.md",
     "PROJECT_CONTEXT.md",
     "PLAN.md",
     "SPEC.md",

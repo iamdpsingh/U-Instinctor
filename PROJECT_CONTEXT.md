@@ -27,6 +27,7 @@ Enterprises suffer alert fatigue (73% had an outage from an ignored alert), AI a
 ## 5. Where things live
 | Need | Go to |
 | :--- | :--- |
+| **Broad North-Star Goal & `/goal` loop** | `GOAL.md`, `.agents/workflows/autonomous-goal-loop.md` |
 | **Master 6-phase plan (Local / Hybrid / Cloud)** | `PLAN.md`, `tasks/README.md` |
 | Requirements & acceptance | `SPEC.md` |
 | Invariants, stack, hard stops | `CONSTRAINTS.md` |

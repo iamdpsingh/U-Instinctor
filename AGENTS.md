@@ -3,7 +3,7 @@
 Applies to **every** AI agent working in this repository: Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, and any multi-agent system built from `agents/`. Tool-specific files (`CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, `.windsurfrules`) only point here.
 
 ## 0. Load order (context budget)
-1. `PROJECT_CONTEXT.md` (always) → 2. `CONSTRAINTS.md` (always) → 3. `PLAN.md` + the ticket in `tasks/phase-*.md` + `STATUS.md` row → 4. only the Constitution sections the ticket cites (line index in `PROJECT_CONTEXT.md` §6) → 5. relevant `.agents/skills/*/SKILL.md`.
+1. `GOAL.md` & `PROJECT_CONTEXT.md` (always) → 2. `CONSTRAINTS.md` (always) → 3. `PLAN.md` + the ticket in `tasks/phase-*.md` + `STATUS.md` row → 4. only the Constitution sections the ticket cites (line index in `PROJECT_CONTEXT.md` §6) → 5. relevant `.agents/skills/*/SKILL.md` (and `.agents/workflows/autonomous-goal-loop.md` for `/goal` multi-ticket runs).
 Do not load the full Constitution or re-read files already in context.
 
 ## 1. Prime directives

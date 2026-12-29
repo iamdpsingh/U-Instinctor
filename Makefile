@@ -1,10 +1,13 @@
-.PHONY: help verify test-docs test-agents test-contracts test-security test-evals infra-up infra-down
+.PHONY: help verify toolchains test-docs test-agents test-contracts test-security test-evals infra-up infra-down
 
 help: ## List standard developer & CI commands
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
 verify: ## Run the single-command deterministic repository & CI gate
 	./scripts/verify_all.sh
+
+toolchains: ## Check local build toolchains (pass ARGS=--install to install missing Rust/pnpm/OPA)
+	./scripts/bootstrap_toolchains.sh $(ARGS)
 
 test-docs: ## Verify all required governance docs, ADRs, RFCs & internal links
 	python3 scripts/validate_docs.py

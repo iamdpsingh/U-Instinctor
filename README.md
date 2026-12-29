@@ -21,17 +21,18 @@ U-Instinctor is a **Local-First**, hybrid- and cloud-scalable **Sense → Instin
 
 | # | Document | Purpose |
 | :-- | :--- | :--- |
-| 1 | [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) | 5-minute compact context pack (load this first — humans and AI agents) |
-| 2 | [PLAN.md](./PLAN.md) | **Master Phase 0 → Phase 6 build plan** (Local-First, Hybrid VPC & Cloud topologies, LOC budgets, international standards) |
-| 3 | [SPEC.md](./SPEC.md) | Product + technical specification with acceptance criteria |
-| 4 | [CONSTRAINTS.md](./CONSTRAINTS.md) | Non-negotiable invariants, zero-bloat stack, anti-goals, hard stops |
-| 5 | [FLOW.md](./FLOW.md) | Local / Hybrid / Cloud flows, state machines, and engineering delivery flow |
-| 6 | [DECISIONS.md](./DECISIONS.md) | Architecture Decision Records (`ADR-0001`–`ADR-0018`) |
-| 7 | [STATUS.md](./STATUS.md) | Live Phase 0–6 ticket board (`T1.1`–`T6.5`), risks, uncertainty ledger |
-| 8 | [AGENTS.md](./AGENTS.md) | Operating contract for every AI coding agent (Antigravity, Claude, Codex, Cursor, Copilot, Gemini) |
-| 9 | [SECURITY.md](./SECURITY.md) | Vulnerability disclosure, trust boundaries, OWASP 2026 mapping |
-| 10 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Branching, commits, PR gates, DCO/CLA |
-| 11 | [GOVERNANCE.md](./GOVERNANCE.md) | Council RACI, board-level kill criteria, compliance calendar |
+| 1 | [GOAL.md](./GOAL.md) | **North-Star Broad Goal & `/goal` Autonomous Execution Charter** (End-state definition of done across Local, Hybrid & Cloud) |
+| 2 | [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) | 5-minute compact context pack (load this first — humans and AI agents) |
+| 3 | [PLAN.md](./PLAN.md) | **Master Phase 0 → Phase 6 build plan** (Local-First, Hybrid VPC & Cloud topologies, LOC budgets, international standards) |
+| 4 | [SPEC.md](./SPEC.md) | Product + technical specification with acceptance criteria |
+| 5 | [CONSTRAINTS.md](./CONSTRAINTS.md) | Non-negotiable invariants, zero-bloat stack, anti-goals, hard stops |
+| 6 | [FLOW.md](./FLOW.md) | Local / Hybrid / Cloud flows, state machines, and engineering delivery flow |
+| 7 | [DECISIONS.md](./DECISIONS.md) | Architecture Decision Records (`ADR-0001`–`ADR-0018` in [`docs/adr/`](./docs/adr/README.md)) |
+| 8 | [STATUS.md](./STATUS.md) | Live Phase 0–6 ticket board (`T1.1`–`T6.5`), risks, uncertainty ledger |
+| 9 | [AGENTS.md](./AGENTS.md) | Operating contract for every AI coding agent (Antigravity, Claude, Codex, Cursor, Copilot, Gemini) |
+| 10 | [SECURITY.md](./SECURITY.md) | Vulnerability disclosure, trust boundaries, OWASP 2026 mapping |
+| 11 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Branching, commits, PR gates, DCO/CLA |
+| 12 | [GOVERNANCE.md](./GOVERNANCE.md) | Council RACI, board-level kill criteria, compliance calendar |
 
 Deep dives live in [`docs/`](./docs/README.md): system design, threat model, AI system card, eval spec, GTM & unit economics, runbooks, RFC/ADR templates.
 
