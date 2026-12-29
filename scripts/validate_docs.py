@@ -14,6 +14,8 @@ REQUIRED_ROOT_DOCS = [
     "LICENSE",
     "LICENSING.md",
     "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "Makefile",
     "README.md",
     "PROJECT_CONTEXT.md",
     "PLAN.md",
@@ -56,6 +58,19 @@ def main() -> int:
     for adr in adr_files:
         if adr.name not in decisions_txt:
             errors.append(f"Standalone ADR {adr.name} is not indexed in root DECISIONS.md")
+
+    rfc_files = sorted(p for p in (ROOT / "docs/rfcs").glob("[0-9][0-9][0-9][0-9]-*.md") if p.name != "0000-template.md")
+    if len(rfc_files) < 2:
+        errors.append(f"Expected >= 2 ratified RFC files in docs/rfcs/, found {len(rfc_files)}")
+
+    for subdir, min_count in (("docs/runbooks", 4), ("docs/governance", 4), ("tasks", 7)):
+        found = list((ROOT / subdir).glob("*.md"))
+        if len(found) < min_count:
+            errors.append(f"Expected >= {min_count} markdown docs in {subdir}/, found {len(found)}")
+
+    for test_dir in ("contract", "security", "evals", "chaos", "load"):
+        if not (ROOT / "tests" / test_dir).is_dir():
+            errors.append(f"Missing required Constitution §4.1 test suite directory: tests/{test_dir}/")
 
     md_files = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts]
     checked_links = 0

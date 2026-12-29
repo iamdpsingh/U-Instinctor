@@ -1,0 +1,53 @@
+apiVersion: uinstinctor.dev/v1
+kind: OpsRunbookCatalog
+runbooks:
+  - id: rb-webhook-5xx-fallback-switch
+    version: "1.0.0"
+    description: "Reroute transient 5xx webhook spikes to pre-registered internal fallback ingest endpoint (T2 idempotent)."
+    trigger:
+      anomaly_type: http_5xx_spike
+      min_error_rate_pct: 20.0
+    autonomy_tier: T2
+    action_name: fallback_route_switch
+    cooldown_seconds: 300
+    rollback_strategy:
+      compensating_action: restore_primary_route_pointer
+      max_rollback_seconds: 15
+    post_verify_slo:
+      window_seconds: 120
+      max_error_rate_pct: 2.0
+      max_p95_latency_ms: 800
+
+  - id: rb-schema-drift-dlq-quarantine
+    version: "1.0.0"
+    description: "Quarantine malformed upstream webhook payloads to tenant DLQ and open a T1 Shadow adapter PR (zero data loss)."
+    trigger:
+      anomaly_type: schema_drift
+      min_error_rate_pct: 1.0
+    autonomy_tier: T2
+    action_name: dlq_quarantine
+    cooldown_seconds: 300
+    rollback_strategy:
+      compensating_action: resume_direct_ingest_after_dryrun
+      max_rollback_seconds: 20
+    post_verify_slo:
+      window_seconds: 60
+      max_error_rate_pct: 0.5
+      max_p95_latency_ms: 500
+
+  - id: rb-bad-deploy-traffic-cutover
+    version: "1.0.0"
+    description: "High-impact blue/green traffic revert gated behind signed T3 human approval (TTL <= 15m)."
+    trigger:
+      anomaly_type: latency_slo_breach
+      min_error_rate_pct: 15.0
+    autonomy_tier: T3
+    action_name: traffic_cutover
+    cooldown_seconds: 600
+    rollback_strategy:
+      compensating_action: revert_blue_green_weight_pointer
+      max_rollback_seconds: 25
+    post_verify_slo:
+      window_seconds: 180
+      max_error_rate_pct: 1.0
+      max_p95_latency_ms: 400

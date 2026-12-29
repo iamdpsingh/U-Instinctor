@@ -1,0 +1,112 @@
+apiVersion: uinstinctor.dev/v1
+kind: ModelCatalog
+catalog_version: "2026.12.1"
+updated_at: "2026-12-30T00:00:00Z"
+
+# Wire model identifiers live EXCLUSIVELY in signed catalog configuration (never hardcoded in Rust/TS source — CONSTRAINTS.md §C6)
+models:
+  - alias: local_slm_default
+    provider_family: local_runtime
+    protocol: ollama_local
+    wire_model_id: "qwen2.5-coder:3b-instruct-q4_K_M"
+    regions: ["local", "us-east", "eu-central", "ap-south", "vpc-self-hosted"]
+    cost_per_1m_in_usd: 0.0
+    cost_per_1m_out_usd: 0.0
+    max_context_tokens: 16384
+    supports_json_schema: true
+    prior_quality_score: 0.74
+    zero_retention_dpa: true
+    spdx_or_commercial_license: "Apache-2.0"
+
+  - alias: primary_fast
+    provider_family: google
+    protocol: gemini_stream_sse
+    wire_model_id: "catalog-managed-flash-tier"
+    regions: ["us-east", "eu-central", "ap-south"]
+    cost_per_1m_in_usd: 0.15
+    cost_per_1m_out_usd: 0.60
+    max_context_tokens: 131072
+    supports_json_schema: true
+    prior_quality_score: 0.88
+    zero_retention_dpa: true
+    spdx_or_commercial_license: "Enterprise-Zero-Retention-DPA"
+
+  - alias: secondary_fast
+    provider_family: openai
+    protocol: openai_chat_sse
+    wire_model_id: "catalog-managed-mini-tier"
+    regions: ["us-east", "eu-central", "ap-south"]
+    cost_per_1m_in_usd: 0.15
+    cost_per_1m_out_usd: 0.60
+    max_context_tokens: 128000
+    supports_json_schema: true
+    prior_quality_score: 0.87
+    zero_retention_dpa: true
+    spdx_or_commercial_license: "Enterprise-Zero-Retention-DPA"
+
+  - alias: primary_reasoning
+    provider_family: anthropic
+    protocol: anthropic_messages_sse
+    wire_model_id: "catalog-managed-reasoning-primary"
+    regions: ["us-east", "eu-central", "ap-south"]
+    cost_per_1m_in_usd: 3.00
+    cost_per_1m_out_usd: 15.00
+    max_context_tokens: 200000
+    supports_json_schema: true
+    prior_quality_score: 0.96
+    zero_retention_dpa: true
+    spdx_or_commercial_license: "Enterprise-Zero-Retention-DPA"
+
+  - alias: secondary_reasoning
+    provider_family: google
+    protocol: gemini_stream_sse
+    wire_model_id: "catalog-managed-reasoning-secondary"
+    regions: ["us-east", "eu-central", "ap-south"]
+    cost_per_1m_in_usd: 1.25
+    cost_per_1m_out_usd: 10.00
+    max_context_tokens: 200000
+    supports_json_schema: true
+    prior_quality_score: 0.95
+    zero_retention_dpa: true
+    spdx_or_commercial_license: "Enterprise-Zero-Retention-DPA"
+
+capability_profiles:
+  triage_slm_fast:
+    alpha_quality: 0.45
+    beta_cost: 0.25
+    gamma_latency: 0.30
+    max_latency_ms: 400
+    max_cost_usd: 0.0005
+    fallback_chain: ["local_slm_default", "primary_fast", "secondary_fast"]
+
+  code_patch_fast:
+    alpha_quality: 0.55
+    beta_cost: 0.25
+    gamma_latency: 0.20
+    max_latency_ms: 4000
+    max_cost_usd: 0.02
+    fallback_chain: ["primary_fast", "secondary_fast", "local_slm_default"]
+
+  code_debug_deep:
+    alpha_quality: 0.70
+    beta_cost: 0.20
+    gamma_latency: 0.10
+    max_latency_ms: 12000
+    max_cost_usd: 0.15
+    fallback_chain: ["primary_reasoning", "secondary_reasoning", "local_slm_default"]
+
+  zero_prompt_assist:
+    alpha_quality: 0.50
+    beta_cost: 0.20
+    gamma_latency: 0.30
+    max_latency_ms: 2500
+    max_cost_usd: 0.03
+    fallback_chain: ["primary_fast", "secondary_fast", "local_slm_default"]
+
+  ops_rca:
+    alpha_quality: 0.65
+    beta_cost: 0.15
+    gamma_latency: 0.20
+    max_latency_ms: 6000
+    max_cost_usd: 0.08
+    fallback_chain: ["primary_fast", "secondary_fast", "local_slm_default"]

@@ -53,16 +53,18 @@ def main() -> int:
             print(f"FAIL: valid fixture rejected by {schema_rel}: {errs[0].message}", file=sys.stderr)
             return 1
 
-    # Validate starter_tenant_policy.yaml against tenant_policy.v1.schema.json
-    starter_policy = yaml.safe_load(
-        (ROOT / "infra/policies/starter_tenant_policy.yaml").read_text(encoding="utf-8")
-    )
-    policy_errs = list(
-        validators["schemas/policies/tenant_policy.v1.schema.json"].iter_errors(starter_policy)
-    )
-    if policy_errs:
-        print(f"FAIL: starter_tenant_policy.yaml invalid: {policy_errs[0].message}", file=sys.stderr)
-        return 1
+    # Validate starter_tenant_policy.yaml, starter_model_catalog.yaml, and starter_ops_runbooks.yaml
+    yaml_contract_pairs = [
+        ("infra/policies/starter_tenant_policy.yaml", "schemas/policies/tenant_policy.v1.schema.json"),
+        ("infra/policies/starter_model_catalog.yaml", "schemas/router/model_catalog.v1.schema.json"),
+        ("infra/policies/starter_ops_runbooks.yaml", "schemas/runbooks/ops_runbook.v1.schema.json"),
+    ]
+    for yaml_rel, schema_rel in yaml_contract_pairs:
+        doc = yaml.safe_load((ROOT / yaml_rel).read_text(encoding="utf-8"))
+        errs = list(validators[schema_rel].iter_errors(doc))
+        if errs:
+            print(f"FAIL: {yaml_rel} rejected by {schema_rel}: {errs[0].message}", file=sys.stderr)
+            return 1
 
     # Negative tests (must fail closed)
     for case in fixtures["invalid_cases"]:
