@@ -5,8 +5,8 @@ Every item here is **binding** on humans and AI agents. Violations block merge. 
 ## C1. Locked technology stack (Constitution §1.3)
 | Layer | Locked | Forbidden substitutes (non-exhaustive) |
 | :--- | :--- | :--- |
-| Edge agent & CLI `uinst` | Rust ≥ 1.82, `tokio`, `rusqlite`+SQLCipher, `notify`, `axum` (local IPC), `tree-sitter`, `rustls-platform-verifier` | Go/Python daemons, Electron, `openssl` (use rustls) |
-| Control plane & AI router | TypeScript ≥ 5.7, Node.js 22 LTS, Fastify 5, Zod, Drizzle ORM | Express, NestJS, Prisma, Python services |
+| Edge agent, CLI `uinst` & shared native core | Rust ≥ 1.82 (`tokio`, `aho-corasick`, `rusqlite`+SQLCipher, `moka`, `regorus` Rego v1, `notify`, `axum` local IPC, `tree-sitter`, `ed25519-dalek`, `rustls-platform-verifier`) + **`napi-rs` (`@uinst/native-core`)** (`ADR-0017`) | Go/Python daemons, Electron, `openssl`, duplicating Rust security logic in TS |
+| Control plane & AI router | TypeScript ≥ 5.7, Node.js 22 LTS, Fastify 5, Zod, Drizzle ORM, `@uinst/native-core`, unified HTTP/2+SSE `ProviderPort <= 250 LOC` (`ADR-0018`) | Express, NestJS, Prisma, Python services, 5 bloated vendor LLM SDKs |
 | VS Code extension | TypeScript, VS Code Extension API | — |
 | Web console | Next.js 15 App Router, Tailwind v4, Radix UI, TanStack Virtual | Other meta-frameworks / component kits |
 | DB + vectors | PostgreSQL 16 + `pgvector`, `FORCE ROW LEVEL SECURITY` | Separate vector DBs (Pinecone, Weaviate…) |
@@ -52,6 +52,8 @@ Adding any new runtime dependency category requires an ADR in `DECISIONS.md`.
 - Never hand-edit generated code.
 - No hardcoded model IDs, tenant IDs, secrets, or vendor URLs in source. Packs request **capability profiles** (`code_patch_fast`, `code_debug_deep`, `ops_rca`, `zero_prompt_assist`).
 - Every new execution path emits OTel GenAI spans (constants only from `packages/telemetry/src/semconv.ts`) and a structured audit entry. No PII, prompts, paths, or `event_id` in metric labels.
+- **Anti-bloat code density (`ADR-0018`):** `<= 300` non-test LOC per source file; `<= 50` LOC and cyclomatic complexity `<= 12` per function; zero single-implementation wrapper interfaces; write hot/security primitives (`edge-redactor`, `audit-chain`, `policy-eval`, `ast-slicer`) **once in Rust** (`ADR-0017`).
+- **Local-First zero-Docker invariant (`ADR-0016`):** `uinst` in `local` mode MUST run as a single `< 20 MB` static binary (`< 35 MB` idle RAM) with **zero** Docker, Postgres, Redis, NATS, or external OPA process required on the laptop.
 
 ## C7. Delivery
 - One ticket (`T<phase>.<n>`) and one domain boundary per PR (schema codegen excepted).

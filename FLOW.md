@@ -1,4 +1,19 @@
-# FLOW.md — Runtime Flows & Engineering Delivery Flow
+# FLOW.md — Local-First, Hybrid & Cloud Runtime Flows + Delivery Flow
+
+## 0. Topology Routing: Local-First (`local`) → Hybrid VPC (`hybrid`) → Cloud (`cloud`)
+
+```mermaid
+flowchart TD
+  SIG["Incoming Signal (stderr, save, IDE, webhook)"] --> RED["Rust edge-redactor (< 5 ms, sync, fail-closed)"]
+  RED --> WAL["Local SQLCipher WAL + moka exact cache (< 50 us)"]
+  WAL --> MODE{"Runtime Mode (ADR-0016)"}
+  MODE -- "local (Zero Docker / Offline / BYOK)" --> L_POL["Embedded Rust Rego v1 (< 150 us) + SQLite micro-USD budget"]
+  L_POL --> L_ACT["Local SLM / BYOK + Detached Worktree Verifier + Local JCS Audit"]
+  MODE -- "hybrid (Code stays on Laptop/VPC)" --> H_OUT["NATS Leafnode mTLS Outbox Sync (scrubbed AST slice / metadata only)"]
+  H_OUT --> C_CORE["Cloud Regional Cell (Fastify + @uinst/native-core + Redis Lua + PG16 FORCE RLS)"]
+  MODE -- "cloud (Signed SaaS Webhooks / Ops)" --> C_CORE
+  C_CORE --> C_ACT["Pareto Multi-Provider Router / Firecracker Sandbox / T2-T3 Ops Saga / WORM Audit"]
+```
 
 ## 1. End-to-end runtime spine
 

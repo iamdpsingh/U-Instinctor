@@ -72,7 +72,21 @@ def main() -> int:
             if not str(port_map).startswith("127.0.0.1:"):
                 return fail(f"docker-compose service '{svc_name}' port '{port_map}' must bind 127.0.0.1")
 
-    # 5. Secret & hardcoded vendor model ID scan across runtime configs/policies/schemas
+    # 5. Anti-bloat source file LOC ceiling check (ADR-0018: <= 300 non-test LOC/file unless ADR-waived)
+    code_exts = {".rs", ".ts", ".tsx", ".lua", ".rego"}
+    for src in ROOT.rglob("*"):
+        if not src.is_file() or any(p in src.parts for p in (".git", "node_modules", "target", "dist", "generated", "tests")):
+            continue
+        if src.suffix not in code_exts or src.name.endswith(("_test.rego", ".test.ts", ".spec.ts")):
+            continue
+        lines = [
+            ln for ln in src.read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.strip().startswith(("//", "#", "--"))
+        ]
+        if len(lines) > 300 and "ADR-0018-WAIVER" not in src.read_text(encoding="utf-8"):
+            return fail(f"{src.relative_to(ROOT)} has {len(lines)} code lines (> 300 LOC anti-bloat ceiling, ADR-0018)")
+
+    # 6. Secret & hardcoded vendor model ID scan across runtime configs/policies/schemas
     secret_pattern = re.compile(r"(AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{32,})")
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts:

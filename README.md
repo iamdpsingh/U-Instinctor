@@ -1,8 +1,8 @@
 # U-Instinctor
 
-> **One event-driven core. Three reflex packs. Zero prompts. Fail-closed by default.**
+> **One event-driven core. Three reflex packs. Local-First → Hybrid VPC → Multi-Tenant Cloud. Zero prompts. Fail-closed by default.**
 
-U-Instinctor is a multi-tenant, local-first **Sense → Instinct Core (Triage + Router) → Action** platform that unifies three products on one governed spine:
+U-Instinctor is a **Local-First**, hybrid- and cloud-scalable **Sense → Instinct Core (Triage + Router) → Action** platform (`< 20 MB` standalone Rust `uinst` binary with **zero Docker required locally**, scaling seamlessly to Hybrid VPC Leafnodes and Multi-Tenant Cloud Regional Cells) that unifies three products on one governed spine:
 
 | Reflex pack | What it does | Default autonomy |
 | :--- | :--- | :--- |
@@ -22,15 +22,16 @@ U-Instinctor is a multi-tenant, local-first **Sense → Instinct Core (Triage + 
 | # | Document | Purpose |
 | :-- | :--- | :--- |
 | 1 | [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) | 5-minute compact context pack (load this first — humans and AI agents) |
-| 2 | [SPEC.md](./SPEC.md) | Product + technical specification with acceptance criteria |
-| 3 | [CONSTRAINTS.md](./CONSTRAINTS.md) | Non-negotiable invariants, locked stack, anti-goals, hard stops |
-| 4 | [FLOW.md](./FLOW.md) | Runtime flows, state machines, and the engineering delivery flow |
-| 5 | [DECISIONS.md](./DECISIONS.md) | Architecture Decision Records (ADR log) |
-| 6 | [STATUS.md](./STATUS.md) | Phase/ticket board, risks, uncertainty ledger status |
-| 7 | [AGENTS.md](./AGENTS.md) | Operating contract for every AI coding agent (Antigravity, Claude, Codex, Cursor, Copilot, Gemini) |
-| 8 | [SECURITY.md](./SECURITY.md) | Vulnerability disclosure, trust boundaries, OWASP 2026 mapping |
-| 9 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Branching, commits, PR gates, DCO/CLA |
-| 10 | [GOVERNANCE.md](./GOVERNANCE.md) | Council RACI, board-level kill criteria, compliance calendar |
+| 2 | [PLAN.md](./PLAN.md) | **Master Phase 0 → Phase 6 build plan** (Local-First, Hybrid VPC & Cloud topologies, LOC budgets, international standards) |
+| 3 | [SPEC.md](./SPEC.md) | Product + technical specification with acceptance criteria |
+| 4 | [CONSTRAINTS.md](./CONSTRAINTS.md) | Non-negotiable invariants, zero-bloat stack, anti-goals, hard stops |
+| 5 | [FLOW.md](./FLOW.md) | Local / Hybrid / Cloud flows, state machines, and engineering delivery flow |
+| 6 | [DECISIONS.md](./DECISIONS.md) | Architecture Decision Records (`ADR-0001`–`ADR-0018`) |
+| 7 | [STATUS.md](./STATUS.md) | Live Phase 0–6 ticket board (`T1.1`–`T6.5`), risks, uncertainty ledger |
+| 8 | [AGENTS.md](./AGENTS.md) | Operating contract for every AI coding agent (Antigravity, Claude, Codex, Cursor, Copilot, Gemini) |
+| 9 | [SECURITY.md](./SECURITY.md) | Vulnerability disclosure, trust boundaries, OWASP 2026 mapping |
+| 10 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Branching, commits, PR gates, DCO/CLA |
+| 11 | [GOVERNANCE.md](./GOVERNANCE.md) | Council RACI, board-level kill criteria, compliance calendar |
 
 Deep dives live in [`docs/`](./docs/README.md): system design, threat model, AI system card, eval spec, GTM & unit economics, runbooks, RFC/ADR templates.
 
@@ -48,7 +49,7 @@ U-Instinctor/
 ├── infra/                             # SQL (FORCE RLS), OPA Rego (+tests), starter tenant policy
 ├── packages/policy-engine/lua/        # Atomic Redis budget reservation scripts
 ├── tests/contract/                    # Schema golden fixtures + contract tests
-├── tasks/                             # Ticket specs (Phase 1 queue T1.1–T1.10)
+├── tasks/                             # Complete agent-executable ticket specs Phases 1-6 (T1.1-T6.5)
 ├── scripts/                           # verify_all.sh (single CI gate) + validators
 └── docs/                              # Architecture, AI, security, governance, GTM, runbooks
 ```

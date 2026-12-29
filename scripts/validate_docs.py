@@ -16,6 +16,7 @@ REQUIRED_ROOT_DOCS = [
     "NOTICE",
     "README.md",
     "PROJECT_CONTEXT.md",
+    "PLAN.md",
     "SPEC.md",
     "CONSTRAINTS.md",
     "FLOW.md",

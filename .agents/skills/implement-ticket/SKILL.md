@@ -6,10 +6,10 @@ description: Execute a single U-Instinctor ticket (T<phase>.<n>) end-to-end as a
 # Skill: Implement Ticket (`T<phase>.<n>`)
 
 ## When to Use
-Invoke when picking up or implementing any ticket from [`STATUS.md`](../../../STATUS.md) and [`tasks/phase-1.md`](../../../tasks/phase-1.md).
+Invoke when picking up or implementing any ticket (`T1.1` → `T6.5`) from [`PLAN.md`](../../../PLAN.md), [`STATUS.md`](../../../STATUS.md), and [`tasks/README.md`](../../../tasks/README.md).
 
 ## Procedure
-1. **Load Compact Context First:** Read `PROJECT_CONTEXT.md`, `CONSTRAINTS.md`, and the target ticket block in `tasks/phase-1.md`. Read only the cited Constitution lines (`PROJECT_CONTEXT.md` §6).
+1. **Load Compact Context First:** Read `PROJECT_CONTEXT.md`, `CONSTRAINTS.md`, and the target ticket block in `tasks/phase-*.md`. Verify the ticket's **Max Non-Test LOC** ceiling (`<= 300 LOC/file`, `ADR-0018`) and Local/Hybrid/Cloud mode requirements (`ADR-0016`). Read only the cited Constitution lines (`PROJECT_CONTEXT.md` §6).
 2. **Pre-Edit Verification (Surface Assumptions):**
    - Confirm exact Ticket ID, Problem IDs (`P01–P60`), SPEC IDs (`R-*`), and single domain boundary (`schemas/`, `crates/<x>`, `packages/<x>`, `packs/<x>`, `apps/<x>`, `infra/`).
    - If a cross-boundary contract needs changing, stop and run the `schema-change` skill **first**.

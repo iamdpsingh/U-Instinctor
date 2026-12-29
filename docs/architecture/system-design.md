@@ -3,9 +3,12 @@
 > Owner: System Design Engineer · Reviewers: Principal Engineer, SRE, CISO, CFO (cost envelope).
 > Method: requirements → back-of-envelope → high-level design → deep dives → trade-offs (per installed `system-design` / `system-design-primer` references).
 
-## 1. Requirements recap
-- **Functional:** ingest signals (edge + webhooks) → redact → triage → route → act (T0–T3) → audit. See `SPEC.md`.
-- **Non-functional:** edge reflex p95 < 50 ms; triage p95 < 150 ms; router 99.95 %; rollback < 30 s; audit durability 99.9999 %; strict tenant isolation; regional residency; ≥ 75 % gross margin.
+## 1. Requirements recap & Local-First / Hybrid / Cloud Doctrine (`ADR-0016`, `ADR-0017`, `ADR-0018`)
+- **Functional:** ingest signals (edge + webhooks) → redact → triage → route → act (T0–T3) → audit across three seamless runtime modes:
+  1. **Mode 1 (`local` — Primary Standalone):** Single `< 20 MB` static Rust `uinst` binary (`< 35 MB` idle RAM, **zero Docker**) using embedded SQLCipher WAL, `moka` lock-free cache (`< 50 µs`), embedded pure-Rust Rego v1 (`< 150 µs`), OS Keychain, and local Ollama/llama.cpp/MLX + optional BYOK HTTPS.
+  2. **Mode 2 (`hybrid` — Edge/Customer VPC + Cloud Control Plane):** Source code, worktrees, and secrets never leave the laptop/VPC; only scrubbed AST slices, budgets, runbooks, PASETO tokens, and hash-chained audit digests sync via NATS JetStream Leafnode / mTLS.
+  3. **Mode 3 (`cloud` — Multi-Tenant Regional Cell):** Fastify 5 importing the exact Rust security/AST/Rego/JCS crates natively via **`napi-rs` (`@uinst/native-core`)** (`ADR-0017`), backed by PG16 `FORCE RLS` + `pgvector` HNSW, Redis 7 hash-tagged Lua, NATS JetStream R3, OPA 1.0, and Firecracker/gVisor sandboxes.
+- **Non-functional:** edge redaction p95 `< 5 ms` (full edge gate `< 50 ms`); embedded Rego `< 1 ms`; triage p95 `< 150 ms` local / `< 400 ms` cloud flash; router `99.95 %`; rollback `< 30 s`; audit durability `99.9999 %`; strict tenant isolation; regional residency; `>= 75 %` gross margin; anti-bloat density `<= 300 LOC/file` (`PLAN.md` §1.3).
 
 ## 2. Back-of-envelope capacity (Year-1 planning target — assumptions, revisit at G2)
 | Quantity | Assumption | Result |

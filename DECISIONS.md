@@ -19,6 +19,9 @@ Format: lightweight MADR. Status ∈ `Proposed | Accepted | Superseded | Depreca
 | 0013 | GitHub Actions hardening baseline | Accepted | 2026-12-30 | AppSec, DevOps |
 | 0014 | Merchant of Record selection (Paddle vs Lemon Squeezy) | Proposed | 2026-12-30 | CFO, CRO |
 | 0015 | Sequencing: Router + Dev Daemon monetize before Ops pack | Accepted | 2026-12-30 | CEO, CTO, CRO |
+| 0016 | Local-First primary topology with seamless Hybrid VPC & Cloud Cell modes | Accepted | 2026-12-30 | Founder, CTO, Principal FDE, System Design |
+| 0017 | Zero-duplication Rust native core (`napi-rs` + embedded Rego v1) | Accepted | 2026-12-30 | CTO, Principal Eng, AppSec |
+| 0018 | Anti-bloat LOC budgets, SDK-free `ProviderPort` & international standards bar | Accepted | 2026-12-30 | CTO, Principal Eng, QA/SRE |
 
 ---
 
@@ -93,4 +96,25 @@ Format: lightweight MADR. Status ∈ `Proposed | Accepted | Superseded | Depreca
 
 ## ADR-0015 — Commercial sequencing
 **Context.** Building all three packs before revenue is the largest capital risk (STATUS risk #1).
-**Decision.** Phase 1–2 target a sellable **Pro** SKU (Router + Dev Daemon) with paid design partners by end of Phase 2. Ops pack (Phase 3) starts only when ≥ 3 design-partner teams sign LOIs. See kill criteria in `GOVERNANCE.md`.
+**Decision.** Phase 1–2 target a sellable **Pro** SKU (Router + Dev Daemon) with paid design partners by end of Phase 2. Ops pack (Phase 4 in the expanded 6-phase `PLAN.md`) starts once Hybrid/Cloud spine (Phase 3) is green and design-partner teams validate demand. See kill criteria in `GOVERNANCE.md`.
+
+## ADR-0016 — Local-First primary topology with seamless Hybrid VPC & Cloud Cell modes
+**Context.** Requiring Docker (Postgres + Redis + NATS + OPA) on a developer laptop breaks local-first adoption, burns 2+ GiB RAM, and fails offline. Conversely, enterprises demand hybrid VPC execution (raw code/secrets stay on edge/VPC) or managed regional SaaS cells (`us-east`, `eu-central`, `ap-south`).
+**Decision.** Support three first-class runtime modes over one binary and schema contract (`PLAN.md` §1.1):
+1. **`local` (Primary / Default):** Single static Rust `uinst` binary (`< 20 MB`, `< 35 MB` idle RAM, **zero Docker**) embedding SQLCipher WAL (`~/.uinst/state.db`), `moka` lock-free cache (`< 50 µs`), SQLite atomic micro-USD budgets, embedded pure-Rust Rego v1 (`regorus`/WASM, `< 150 µs`), OS Keychain credential broker, and local Ollama/llama.cpp/MLX + optional BYOK HTTPS.
+2. **`hybrid` (Edge/VPC + Cloud Control Plane):** Code, detached worktrees, AST slicing, and raw secrets never leave the laptop or customer VPC; only scrubbed envelopes, runbooks, PASETO capabilities, budgets, and hash-chained audit digests sync via NATS JetStream Leafnode / mTLS (buffering offline in WAL outbox with strict `ttl_seconds` expiry).
+3. **`cloud` (Multi-Tenant Regional Cell):** Fastify 5 + `@uinst/native-core`, PostgreSQL 16 (`FORCE RLS` + `pgvector` HNSW), Redis 7 hash-tagged Lua, NATS JetStream R3, OPA 1.0, Firecracker/gVisor sandboxes, and out-of-band Credential-Injection Proxy.
+**Consequences.** Zero-friction developer install (`< 5 min` TTFV), 100% offline resilience, and instant CISO approval for hybrid/VPC deployments.
+
+## ADR-0017 — Zero-duplication Rust native core (`napi-rs` + embedded Rego v1)
+**Context.** Implementing `edge-redactor`, RFC 8785 JCS SHA-256 `audit-chain`, `tree-sitter` `ast-slicer`, and Rego policy evaluation separately in Rust (for edge) and TypeScript (for cloud control plane) doubles code volume and invites subtle security divergences.
+**Decision.** Implement `edge-redactor`, `audit-chain`, `policy-eval` (using `regorus` / OPA WASM over `infra/policies/autonomy.rego`), and `ast-slicer` **once in Rust crates** and expose them directly to Node.js 22 (`apps/control-plane`, `packages/*`) via **`napi-rs` (`@uinst/native-core`)**. Cloud OPA sidecars remain supported for dynamic enterprise bundle distribution, using the identical `autonomy.rego` source.
+**Consequences.** ~50% reduction in security-critical LOC, bit-for-bit parity across Local/Hybrid/Cloud, and sub-millisecond redaction/hashing/policy latency inside Node.js.
+
+## ADR-0018 — Anti-bloat LOC budgets, SDK-free `ProviderPort` & international standards bar
+**Context.** AI-generated and enterprise codebases frequently bloat into 100k+ lines of wrapper classes and heavy vendor SDKs, degrading latency, supply-chain security, and maintainability.
+**Decision.**
+1. Enforce strict density ceilings (`PLAN.md` §1.3): `<= 300 LOC` per source file, `<= 50 LOC` and cyclomatic complexity `<= 12` per function, and `~11,000` non-test LOC target across the entire platform. Ban single-implementation wrapper interfaces.
+2. Implement `ProviderPort` as a single unified HTTP/2 + SSE streaming adapter (`<= 250 LOC`) covering OpenAI-compatible, Anthropic, Gemini, Ollama, and vLLM APIs rather than importing five heavy vendor SDKs.
+3. Enforce international standards from Day 1: CloudEvents 1.0, OTel GenAI 2026, RFC 9457, RFC 8785 JCS, PASETO v4.public, OWASP LLM/Agentic 2026, ISO/IEC 42001 alignment, SLSA Build Level 3, CycloneDX 1.6 SBOM, and WCAG 2.2 AA.
+**Consequences.** Faster builds, minimal supply-chain attack surface, and auditable code any principal engineer can read in an afternoon.

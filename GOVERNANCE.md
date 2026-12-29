@@ -18,13 +18,13 @@ R = Responsible · A = Accountable · C = Consulted · I = Informed
 > Solo-founder reality: until hires land, Dhruv Pratap Singh holds all "A" roles. AI role agents (`.agents/roles/`) provide the "C" perspectives and must be run for every A-level decision; their outputs are recorded in the PR/RFC.
 
 ## 2. Stage-gate funding & kill criteria (CTO/CFO)
-| Gate | Evidence required | Kill / pivot trigger |
+| Gate | Evidence required (`PLAN.md` Phases 1–6) | Kill / pivot trigger |
 | :--- | :--- | :--- |
 | G0 → Phase 1 | 10 problem interviews (devs + SREs) confirming P02/P22/P23 pain; trademark search clear | < 5/10 confirm willingness to pay ≥ \$19/mo → re-scope to Router-only |
-| G1 → Phase 2 | Phase 1 exit gate green; 5 design partners using `uinst` weekly | p95 triage ≥ 150 ms after 2 optimization sprints → drop local SLM, cloud-flash only |
-| G2 → Phase 3 | ≥ 20 paying Pro users; Shadow accept-rate ≥ 40 %; gross margin ≥ 75 % on Pro cohort | Accept-rate < 25 % after 8 weeks → pause Ops, fix Dev Daemon quality |
-| G3 → Phase 4 | ≥ 3 team LOIs for Ops pack; 0 Sev1 in chaos suite | Any unresolved cross-tenant or sandbox-escape finding → freeze launch |
-| G4 → GA | Pen-test clean, SOC2 Type I readiness, counsel-approved DPA/ToS | Gross margin < 65 % at scale → re-price or remove frontier defaults |
+| G1 → Phase 2 | Phase 1 exit gate green (`< 20 MB` zero-Docker `uinst` binary, `< 5 ms` redaction, 0 canary leaks) | Embedded Rego/redaction misses `< 50 ms` gate after 2 sprints → strip heavy parsers |
+| G2 → Phase 3 | Phase 2 exit gate green (`Compile@1 >= 95%`); ≥ 20 paying Pro users; Shadow accept-rate ≥ 40 %; gross margin ≥ 75 % | Accept-rate < 25 % after 8 weeks → pause Cloud/Ops expansion, fix Dev Daemon quality |
+| G3 → Phase 4 | Phase 3 Hybrid + Cloud Control Plane green (0 RLS leaks, `99.95%` failover); ≥ 3 team LOIs for Self-Healing Ops | Any cross-tenant RLS or spend-cap overrun → freeze Phase 4 until resolved |
+| G4 → Phase 5–6 GA | Phase 4–6 exit gates green (`Safe-Action >= 99.5%`, `< 30s` rollback, pen-test clean, 1k ev/s load, repo split `T6.4`) | Gross margin < 65 % at scale → re-price or remove frontier defaults |
 
 Monthly: burn vs runway (target ≥ 18 months), CAC payback (< 12 months Team), NDR (target ≥ 120 % Team/Enterprise).
 

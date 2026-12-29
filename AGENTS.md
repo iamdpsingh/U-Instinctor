@@ -3,13 +3,13 @@
 Applies to **every** AI agent working in this repository: Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, and any multi-agent system built from `agents/`. Tool-specific files (`CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, `.windsurfrules`) only point here.
 
 ## 0. Load order (context budget)
-1. `PROJECT_CONTEXT.md` (always) → 2. `CONSTRAINTS.md` (always) → 3. the ticket in `tasks/` + `STATUS.md` row → 4. only the Constitution sections the ticket cites (line index in `PROJECT_CONTEXT.md` §6) → 5. relevant `.agents/skills/*/SKILL.md`.
+1. `PROJECT_CONTEXT.md` (always) → 2. `CONSTRAINTS.md` (always) → 3. `PLAN.md` + the ticket in `tasks/phase-*.md` + `STATUS.md` row → 4. only the Constitution sections the ticket cites (line index in `PROJECT_CONTEXT.md` §6) → 5. relevant `.agents/skills/*/SKILL.md`.
 Do not load the full Constitution or re-read files already in context.
 
 ## 1. Prime directives
 1. **Constitution authority.** `master_blueprint_U-Instinctor.md` + accepted ADRs are law. On conflict, stop and report; do not improvise.
 2. **Think before coding** (Karpathy): state assumptions, surface trade-offs, ask when ambiguous.
-3. **Simplicity first:** minimum code for the ticket; no speculative abstractions or config.
+3. **Simplicity & anti-bloat density (`ADR-0017`, `ADR-0018`):** minimum code for the ticket (`<= 300` non-test LOC/file, `<= 50` LOC/fn); write shared hot/security primitives (`edge-redactor`, `audit-chain`, `policy-eval`, `ast-slicer`) **once in Rust** and consume via `@uinst/native-core` (`napi-rs`); keep `local` mode zero-Docker (`ADR-0016`).
 4. **Surgical changes:** every changed line traces to the ticket. Don't refactor neighbors.
 5. **Goal-driven:** convert the ticket into verifiable checks; loop until `./scripts/verify_all.sh` is green.
 6. **Fail-closed, reversible, tenant-scoped, schema-first** — see `CONSTRAINTS.md`.

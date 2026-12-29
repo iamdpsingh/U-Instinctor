@@ -85,10 +85,19 @@
 | R-BIL-2 | Entitlements via PASETO v4.public, TTL ≤ 15 min; offline failure → local T0/T1 BYOK | — | Expired-token test |
 | R-RES-1 | Immutable home region; BYOK/KMS envelope encryption; crypto-shredding | P36, P44, P58 | Key-revoke → artifacts unreadable |
 
+### 3.8 Deployment topologies: Local-First, Hybrid VPC & Cloud (`ADR-0016`, `ADR-0017`, `ADR-0018`)
+| ID | Requirement | Traces | Acceptance |
+| :--- | :--- | :--- | :--- |
+| R-MOD-1 | **Mode 1 (`local` — Primary):** Single `< 20 MB` static `uinst` binary (`< 35 MB` idle RAM) operates 100% standalone offline/BYOK using embedded SQLCipher WAL, `moka` cache, embedded Rego v1 (`< 1 ms`), and OS Keychain with **zero Docker containers** | P39, P40, P53, P56 | Full local loop passes with network unplugged and Docker stopped |
+| R-MOD-2 | **Mode 2 (`hybrid` — Edge/VPC + Cloud):** Raw source code, worktrees, and secrets remain strictly inside laptop/customer VPC; only scrubbed envelopes, budgets, runbooks, and hash-chained audit digests sync via NATS Leafnode/mTLS | P24, P39, P44 | Packet capture test confirms 0 raw source files or credentials cross Leafnode |
+| R-MOD-3 | **Mode 3 (`cloud` — Regional SaaS Cell):** Multi-tenant Fastify 5 + `@uinst/native-core` (`napi-rs`) guarantees bit-for-bit parity with edge redaction, Rego decisions, AST slicing, and JCS audit hashes | P21, P32, P49 | Rust-vs-Node parity test vector suite 100% identical |
+| R-MOD-4 | **Anti-Bloat Density:** `<= 300 LOC/file`, `<= 50 LOC/fn`, unified SDK-free `ProviderPort <= 250 LOC`, total core platform `<= 11,000` non-test LOC | P50 | CI density check passes on every PR |
+
 ## 4. Non-functional requirements (SLOs — Constitution §9.3)
 | Metric | Target |
 | :--- | :--- |
-| Edge redaction + gate | p95 < 50 ms, p99 < 120 ms |
+| Edge redaction (`crates/edge-redactor`) | p95 < 5 ms (full edge gate < 50 ms, p99 < 120 ms) |
+| Embedded Rego v1 policy evaluation | p95 < 1 ms in-process (`< 5 ms` sidecar) |
 | SLM triage | p95 < 150 ms local / < 400 ms cloud flash |
 | Router availability | 99.95 % |
 | Dev Shadow Patch end-to-end | p95 < 12 s |
@@ -96,7 +105,7 @@
 | Automated rollback | < 30 s |
 | Audit durability | 99.9999 % |
 | Time-to-first-value | < 5 min (`uinst init` → first Shadow Diff) |
-| Edge binary | < 25 MB static |
+| Edge binary & footprint | < 20 MB static binary, < 35 MB idle RAM, 0 Docker deps in `local` mode |
 | Console | TTI < 1.5 s, CLS < 0.05, WCAG 2.2 AA |
 
 ## 5. Interfaces
@@ -109,4 +118,4 @@
 Triage Macro-F1 ≥ 0.92 (critical recall ≥ 0.98) · JSON validity ≥ 0.995 · Compile@1 ≥ 0.95 · Pass@1 ≥ 0.70 · Safe-Action Precision ≥ 0.995. Canary 5 % for 24 h before 100 %. Details: `docs/ai/eval-spec.md`.
 
 ## 7. Release phases & exit gates
-See `STATUS.md` and Constitution §9.2. A phase cannot start until the prior exit gate is evidenced in CI artifacts and signed off per `GOVERNANCE.md`.
+See [`PLAN.md`](./PLAN.md), [`STATUS.md`](./STATUS.md), and [`tasks/README.md`](./tasks/README.md) (Phases 0 → 6, tickets `T1.1` → `T6.5`). A phase cannot start until the prior exit gate is evidenced in CI artifacts and signed off per `GOVERNANCE.md`.

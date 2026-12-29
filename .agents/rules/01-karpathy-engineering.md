@@ -6,10 +6,11 @@ Derived from the installed `karpathy-guidelines` and `agentic-engineering` skill
 - State assumptions explicitly before editing files. If requirements conflict between ticket and Constitution, **halt and ask**—never pick silently.
 - Lead with the **simplest deterministic path first**; invoke bounded AI only where deterministic heuristics or AST rules cannot solve the problem.
 
-## 2. Simplicity First
+## 2. Simplicity First & Anti-Bloat Code Density (`ADR-0017`, `ADR-0018`)
 - Write the minimum code required to satisfy the active ticket (`T<phase>.<n>`).
-- Zero speculative abstractions, zero "just-in-case" plugin layers, zero unrequested configuration knobs.
-- If 200 lines can be written clearly in 60 lines without losing fail-closed safety, write 60 lines.
+- **Hard Density Ceilings:** `<= 300` non-test LOC per source file; `<= 50` LOC and cyclomatic complexity `<= 12` per function. If 200 lines can be written clearly in 60 lines of table-driven Rust or TypeScript without losing fail-closed safety, write 60 lines.
+- **Write Once in Rust (`napi-rs`):** Never re-implement `edge-redactor`, `audit-chain`, `policy-eval`, or `ast-slicer` in TypeScript—consume `@uinst/native-core` so edge and cloud execute the exact same native code.
+- **Zero Speculative Wrapper Classes:** Interfaces/traits (`ProviderPort`, `ToolPort`, `StoragePort`) are permitted *only* when `>= 2` concrete implementations exist (e.g. Local SQLite vs Cloud Postgres). Use the unified `< 250 LOC` HTTP/2+SSE `ProviderPort` instead of importing 5 heavy vendor LLM SDKs.
 
 ## 3. Surgical Changes & 15-Minute Atomic Units
 - Scope every PR to **one ticket and one domain boundary**.

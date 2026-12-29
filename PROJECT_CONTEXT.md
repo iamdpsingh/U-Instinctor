@@ -7,7 +7,7 @@ Enterprises suffer alert fatigue (73% had an outage from an ignored alert), AI a
 
 ## 2. Ten invariants you must never break
 1. **Constitution authority** — `master_blueprint_U-Instinctor.md` wins; changes need an RFC (`docs/rfcs/`).
-2. **Locked stack** — Rust 1.82+ edge, TS 5.7/Node 22 + Fastify 5/Zod/Drizzle, Next.js 15, PG16 + pgvector, Redis 7, NATS JetStream, OPA, Firecracker/gVisor, pnpm + Turborepo + Cargo.
+2. **Zero-Bloat Stack & Write-Once Rust Core (`ADR-0002`, `ADR-0016`, `ADR-0017`, `ADR-0018`)** — Rust 1.82+ native core (`edge-redactor`, `audit-chain`, `policy-eval` Rego v1 `regorus`/WASM, `ast-slicer` `tree-sitter`, `edge-wal` SQLCipher + `moka`) powers the **zero-Docker `< 20 MB` Local-First `uinst` binary** AND binds into Node 22 / Fastify 5 via **`napi-rs` (`@uinst/native-core`)**. Cloud scale uses PG16 `FORCE RLS` + `pgvector`, Redis 7 hash-tagged Lua, NATS JetStream Leafnodes, OPA 1.0, Firecracker/gVisor, Next.js 15. Max `300 LOC/file`, `50 LOC/fn`, SDK-free `ProviderPort <= 250 LOC`.
 3. **Schema-first** — contracts in `schemas/` → `tests/contract/` → codegen. Never hand-edit generated code. v1 is additive-only.
 4. **Tenancy 4-tuple everywhere** — `tenant_id, org_id, workspace_id, environment` on every row, key, subject, query, span.
 5. **Fail-closed** — any error in redaction, policy, budget, auth, or entitlement aborts and emits `policy.blocked`.
@@ -20,18 +20,20 @@ Enterprises suffer alert fatigue (73% had an outage from an ignored alert), AI a
 ## 3. Autonomy tiers
 `T0` observe/advise · `T1` shadow (default; 1-click accept) · `T2` allowlisted idempotent auto-exec with cooldown · `T3` signed human approval (TTL ≤ 15 min).
 
-## 4. Current phase
-**Phase 0 (Foundation)** complete on branch `feat/foundation-governance-agents-ci`. **Next: Phase 1 tickets T1.1 → T1.10** (see `STATUS.md`, `tasks/phase-1.md`).
+## 4. Current phase & three runtime modes
+- **Modes (`ADR-0016`):** `local` (Primary standalone `< 20 MB` binary, zero Docker, 100% offline/BYOK capable) → `hybrid` (code/secrets stay on laptop/VPC; scrubbed envelopes & audits sync via NATS Leafnode/mTLS) → `cloud` (multi-tenant regional SaaS cells `us-east | eu-central | ap-south`).
+- **Status:** **Phase 0 (Foundation)** complete on branch `feat/foundation-governance-agents-ci`. **Next: Master 6-Phase Build Plan (`PLAN.md`, tickets `T1.1` → `T6.5` in `tasks/`).**
 
 ## 5. Where things live
 | Need | Go to |
 | :--- | :--- |
+| **Master 6-phase plan (Local / Hybrid / Cloud)** | `PLAN.md`, `tasks/README.md` |
 | Requirements & acceptance | `SPEC.md` |
 | Invariants, stack, hard stops | `CONSTRAINTS.md` |
 | Runtime & delivery flows | `FLOW.md` |
 | Why a choice was made | `DECISIONS.md` |
 | Blueprint defects & corrections | `docs/blueprint-errata.md` |
-| What to do next | `STATUS.md`, `tasks/phase-1.md` |
+| What to do next | `STATUS.md`, `PLAN.md`, `tasks/phase-1.md`..`phase-6.md` |
 | How agents must behave | `AGENTS.md`, `.agents/rules/` |
 | Step-by-step procedures | `.agents/skills/*/SKILL.md`, `.agents/workflows/` |
 | Council role personas | `.agents/roles/` |

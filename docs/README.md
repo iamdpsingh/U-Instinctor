@@ -15,6 +15,7 @@
 | Legal & Privacy | [governance/legal-privacy-procurement.md](./governance/legal-privacy-procurement.md) — DPDP/GDPR/SOC2, open-core IP, vendor lock-in, statutory CS records | GC / CPO / CS / Procurement |
 | GTM & FinOps | [gtm/gtm-and-unit-economics.md](./gtm/gtm-and-unit-economics.md) — ICP, pricing, `>= 75%` margin COGS, 14-day FDE pilot | CRO / CFO / PMM / FDE |
 | Ops | [runbooks/incident-response.md](./runbooks/incident-response.md) — SEV1–4 matrix, kill switch, breach clocks, PIR | CISO / COO / SRE |
-| Execution | [../tasks/phase-1.md](../tasks/phase-1.md) — agent-executable ticket specs `T1.1` → `T1.10` | CTO / Principal FDE |
+| Master Plan | [../PLAN.md](../PLAN.md) — **Phase 0 → Phase 6** Local-First, Hybrid VPC & Cloud build plan, LOC budgets & international standards | CTO / Principal FDE |
+| Execution | [../tasks/README.md](../tasks/README.md) — complete agent-executable ticket specs `T1.1` → `T6.5` (`phase-1.md`..`phase-6.md`) | CTO / Principal FDE |
 | Process | [rfcs/0000-template.md](./rfcs/0000-template.md), [adr/0000-template.md](./adr/0000-template.md) | CTO |
 | Spec hygiene | [blueprint-errata.md](./blueprint-errata.md) | CTO |
