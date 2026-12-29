@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://u-instinctor.dev/schemas/policies/tenant_policy.v1.schema.json",
+  "title": "UInstinctorTenantPolicyV1",
+  "description": "Declarative tenant & workspace policy contract validating infra/policies/starter_tenant_policy.yaml (Constitution §4.1, §9.5, Erratum E12).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "residency", "security", "budgets", "router", "autonomy"],
+  "properties": {
+    "apiVersion": { "type": "string", "const": "uinstinctor.dev/v1" },
+    "kind": { "type": "string", "const": "TenantPolicy" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tenant_id", "workspace_id", "environment", "policy_version"],
+      "properties": {
+        "tenant_id": { "type": "string", "format": "uuid" },
+        "org_id": { "type": "string", "format": "uuid" },
+        "workspace_id": { "type": "string", "format": "uuid" },
+        "environment": { "type": "string", "enum": ["local", "dev", "staging", "prod"] },
+        "policy_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "residency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["region", "allow_cross_region_failover"],
+      "properties": {
+        "region": { "type": "string", "enum": ["us-east", "eu-central", "ap-south", "vpc-self-hosted"] },
+        "allow_cross_region_failover": { "type": "boolean" }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["redaction", "sandbox", "allowlisted_endpoints"],
+      "properties": {
+        "redaction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fail_closed", "entropy_threshold", "scrub_pii", "blocked_apps"],
+          "properties": {
+            "fail_closed": { "type": "boolean", "const": true },
+            "entropy_threshold": { "type": "number", "minimum": 3.0, "maximum": 6.0 },
+            "scrub_pii": { "type": "boolean" },
+            "blocked_apps": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        "sandbox": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["network_egress", "max_cpu_cores", "max_memory_mb", "timeout_seconds"],
+          "properties": {
+            "network_egress": { "type": "string", "const": "deny_all" },
+            "max_cpu_cores": { "type": "integer", "minimum": 1, "maximum": 8 },
+            "max_memory_mb": { "type": "integer", "minimum": 256, "maximum": 8192 },
+            "timeout_seconds": { "type": "integer", "minimum": 5, "maximum": 120 }
+          }
+        },
+        "allowlisted_endpoints": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workspace_daily_cap_usd", "tenant_monthly_cap_usd", "on_cap_exceeded", "overage_enabled"],
+      "properties": {
+        "workspace_daily_cap_usd": { "type": "number", "minimum": 0 },
+        "tenant_monthly_cap_usd": { "type": "number", "minimum": 0 },
+        "on_cap_exceeded": { "type": "string", "enum": ["downgrade_local_only", "hard_block_all"] },
+        "overage_enabled": { "type": "boolean" }
+      }
+    },
+    "router": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["triage_slm", "calibration_temperature", "profiles", "cache"],
+      "properties": {
+        "triage_slm": { "type": "string", "minLength": 1 },
+        "calibration_temperature": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+        "profiles": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["chain", "max_cost_per_call_usd"],
+            "properties": {
+              "chain": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "max_cost_per_call_usd": { "type": "number", "minimum": 0, "maximum": 50 }
+            }
+          }
+        },
+        "cache": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["exact_ttl_seconds", "semantic_similarity_min", "disable_semantic_for_t3"],
+          "properties": {
+            "exact_ttl_seconds": { "type": "integer", "minimum": 30, "maximum": 86400 },
+            "semantic_similarity_min": { "type": "number", "minimum": 0.9, "maximum": 1.0 },
+            "disable_semantic_for_t3": { "type": "boolean", "const": true }
+          }
+        }
+      }
+    },
+    "autonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_tier", "max_causation_depth", "resource_cooldown_seconds", "packs"],
+      "properties": {
+        "default_tier": { "type": "string", "enum": ["T0", "T1"] },
+        "max_causation_depth": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "resource_cooldown_seconds": { "type": "integer", "minimum": 60, "maximum": 86400 },
+        "packs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dev-daemon", "zero-prompt-router", "self-healing-ops"],
+          "properties": {
+            "dev-daemon": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tier", "require_sandbox_tests_pass"],
+              "properties": {
+                "tier": { "type": "string", "enum": ["T0", "T1"] },
+                "require_sandbox_tests_pass": { "type": "boolean", "const": true }
+              }
+            },
+            "zero-prompt-router": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tier", "allow_frontier_egress"],
+              "properties": {
+                "tier": { "type": "string", "enum": ["T0", "T1"] },
+                "allow_frontier_egress": { "type": "boolean" }
+              }
+            },
+            "self-healing-ops": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tier",
+                "allowed_t2_actions",
+                "require_t3_approval_actions",
+                "approval_timeout_seconds"
+              ],
+              "properties": {
+                "tier": { "type": "string", "enum": ["T0", "T1", "T2", "T3"] },
+                "allowed_t2_actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["webhook_retry", "cache_flush", "fallback_route_switch", "dlq_quarantine"]
+                  }
+                },
+                "require_t3_approval_actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": ["db_rollback", "traffic_cutover", "service_scale", "secret_rotation"]
+                  }
+                },
+                "approval_timeout_seconds": { "type": "integer", "minimum": 60, "maximum": 900 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

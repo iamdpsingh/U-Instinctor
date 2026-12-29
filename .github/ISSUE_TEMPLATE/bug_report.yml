@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a defect, regression, or invariant violation (never report security vulnerabilities here — see SECURITY.md)
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "> **Security notice:** Do **not** submit security vulnerabilities in public issues. Follow `SECURITY.md`."
+  - type: input
+    id: component
+    attributes:
+      label: Affected Domain Boundary / Pack
+      placeholder: "e.g., crates/edge-redactor, packages/ai-router, infra/policies"
+    validations:
+      required: true
+  - type: input
+    id: trace
+    attributes:
+      label: Related Problem ID / SPEC Requirement
+      placeholder: "e.g., P30, R-DEV-3"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Deterministic Reproduction Steps (Synthetic Data Only)
+      description: Never paste real API keys, customer code, or PII.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Fail-Closed Behavior
+    validations:
+      required: true

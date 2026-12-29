@@ -1,0 +1,24 @@
+name: Feature / Vertical-Slice Ticket Proposal
+description: Propose a bounded capability mapped to P01-P60 and >=75% gross-margin unit economics
+labels: ["enhancement"]
+body:
+  - type: input
+    id: problem_ids
+    attributes:
+      label: Target Problem IDs (P01–P60) & Persona
+      placeholder: "e.g., P02, P23 — Senior IC Developer"
+    validations:
+      required: true
+  - type: textarea
+    id: deterministic_slice
+    attributes:
+      label: Simplest Deterministic Vertical Slice First
+      description: Explain why deterministic code cannot solve this alone and where bounded AI is justified.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Margin (>=75%), Latency, Security & Tenancy Impact
+    validations:
+      required: true

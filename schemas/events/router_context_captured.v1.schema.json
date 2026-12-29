@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://u-instinctor.dev/schemas/events/router_context_captured.v1.schema.json",
+  "title": "RouterContextCapturedPayloadV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["active_app", "context_kind", "content_slice", "content_hash"],
+  "properties": {
+    "active_app": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "context_kind": { "type": "string", "enum": ["selection", "clipboard", "diagnostics", "file_slice"] },
+    "language_id": { "type": ["string", "null"], "maxLength": 32 },
+    "content_slice": { "type": "string", "maxLength": 24576 },
+    "content_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "explicit_user_hint": { "type": ["string", "null"], "maxLength": 512 }
+  }
+}

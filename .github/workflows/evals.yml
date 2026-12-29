@@ -1,0 +1,43 @@
+name: Evals — AI Routing, Prompt & Agent Promotion Gate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "agents/**"
+      - "docs/ai/**"
+      - "packages/ai-router/**"
+      - "packs/**"
+      - "tests/evals/**"
+      - ".github/workflows/evals.yml"
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-eval-gate:
+    name: Golden Agent & Contract Eval Gate (EVAL-1..5)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyyaml jsonschema
+      - name: Verify agent golden eval suites & prompt injection assertions
+        run: python scripts/validate_agents.py
+      - name: Run offline golden_v1 benchmark harness (auto-activates in T1.7)
+        run: |
+          if [[ -f "tests/evals/run_evals.py" ]]; then
+            python tests/evals/run_evals.py
+          else
+            echo "Agent golden eval schemas verified; runtime golden_v1 model benchmark activates in Ticket T1.7."
+          fi

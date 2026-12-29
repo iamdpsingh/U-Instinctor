@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://u-instinctor.dev/agents/schema/council_verdict.schema.json",
+  "title": "CouncilVerdictV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_ref",
+    "overall_decision",
+    "gross_margin_floor_preserved",
+    "fail_closed_verified",
+    "seat_votes",
+    "hard_vetoes",
+    "required_remediations"
+  ],
+  "properties": {
+    "artifact_ref": { "type": "string" },
+    "overall_decision": { "type": "string", "enum": ["APPROVE", "APPROVE_WITH_CONDITIONS", "BLOCK"] },
+    "gross_margin_floor_preserved": { "type": "boolean" },
+    "fail_closed_verified": { "type": "boolean" },
+    "seat_votes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["seat", "verdict", "rationale"],
+        "properties": {
+          "seat": { "type": "string" },
+          "verdict": { "type": "string", "enum": ["APPROVE", "CONDITIONAL", "VETO", "ABSTAIN"] },
+          "rationale": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "hard_vetoes": { "type": "array", "items": { "type": "string" } },
+    "required_remediations": { "type": "array", "items": { "type": "string" } }
+  }
+}

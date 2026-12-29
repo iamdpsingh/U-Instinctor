@@ -1,0 +1,14 @@
+---
+description: U-Instinctor binding constitution, locked tech stack, multi-tenant RLS, fail-closed security, and Karpathy surgical coding rules.
+globs: "**/*"
+alwaysApply: true
+---
+
+# U-Instinctor Cursor Agent Rules
+
+Read and obey [`AGENTS.md`](../../AGENTS.md), [`PROJECT_CONTEXT.md`](../../PROJECT_CONTEXT.md), and [`CONSTRAINTS.md`](../../CONSTRAINTS.md) before proposing or editing any file.
+
+- **Single source of truth:** `master_blueprint_U-Instinctor.md` + `DECISIONS.md` (ADRs). Do not duplicate or override invariants.
+- **Karpathy discipline:** Think before coding; state assumptions; write minimum surgical code for one ticket (`T<phase>.<n>`) in one domain boundary; define verifiable checks first.
+- **Invariants:** Schema-first (`schemas/` → `tests/contract/`); 4-tuple tenancy everywhere; fail-closed (`policy.blocked`); `rollback_handle` persisted to WAL before T1–T3 mutation; zero secrets in workers; zero hardcoded model IDs.
+- **Verification & Git safety:** Run `./scripts/verify_all.sh` before finishing. Never run `git push` or create remote PRs unless explicitly instructed by the owner.

@@ -1,0 +1,23 @@
+# U-Instinctor CODEOWNERS (Constitution & Security-Critical Paths)
+# Default owner across repository:
+*                                       @dpsingh
+
+# Constitution, Governance & Licensing (CTO / GC Gate)
+/master_blueprint_U-Instinctor.md       @dpsingh
+/LICENSE                                @dpsingh
+/LICENSING.md                           @dpsingh
+/CONSTRAINTS.md                         @dpsingh
+/DECISIONS.md                           @dpsingh
+/GOVERNANCE.md                          @dpsingh
+/SECURITY.md                            @dpsingh
+
+# Security-Critical Runtime & CI Paths (Require 2 approvals as team scales — CONTRIBUTING.md §4)
+/.github/                               @dpsingh
+/schemas/                               @dpsingh
+/infra/sql/                             @dpsingh
+/infra/policies/                        @dpsingh
+/packages/policy-engine/                @dpsingh
+/crates/edge-redactor/                  @dpsingh
+/agents/                                @dpsingh
+/.agents/                               @dpsingh
+/.antigravity/                          @dpsingh

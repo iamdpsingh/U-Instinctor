@@ -1,0 +1,112 @@
+# SPEC.md — U-Instinctor Product & Technical Specification (v1.0)
+
+> Derived from the Constitution. This document turns the blueprint into **testable requirements**. Each requirement has an ID (`R-*`), traces to Problem IDs (`P01–P60`), and lists acceptance criteria. Where SPEC and Constitution differ, the Constitution wins unless an ADR says otherwise.
+
+## 1. Goals & non-goals
+**Goals (v1, Phases 1–4):** one event spine; three reflex packs; multi-tenant SaaS + local/VPC edge; ≥ 75 % gross margin; OWASP LLM + Agentic 2026 coverage; immutable audit.
+**Non-goals:** see `CONSTRAINTS.md` §C9.
+
+## 2. Personas & jobs-to-be-done
+| Persona | JTBD | Primary surface | Tier |
+| :--- | :--- | :--- | :--- |
+| Solo developer | "When my build fails, give me a verified fix without copy-pasting stack traces." | CLI, VS Code, HUD | Free/Pro |
+| Staff engineer / team lead | "Stop burning tokens and leaking code into random AI tools." | Router policy, console | Team |
+| SRE / on-call | "Collapse alert storms into one incident and auto-fix the boring 5xx classes safely." | Ops pack, Slack approvals | Team |
+| CTO / VP Eng | "Govern every AI agent, cap spend, prove who changed what." | Console, audit exports | Enterprise |
+| Security auditor | "Verify redaction, tenancy isolation, and the audit chain independently." | `uinst audit verify`, exports | Enterprise |
+
+## 3. Functional requirements
+
+### 3.1 Instinct Core (spine)
+| ID | Requirement | Traces | Acceptance |
+| :--- | :--- | :--- | :--- |
+| R-CORE-1 | Every signal normalizes to `instinct_event.v1` (CloudEvents-aligned envelope) | P07, P48 | 100 % schema-valid at ingress; invalid → DLQ with reason |
+| R-CORE-2 | Idempotent ingestion keyed by `(tenant_id, idempotency_key)` + NATS `Nats-Msg-Id` 24 h dedup | P18 | Duplicate replay produces 0 extra side effects |
+| R-CORE-3 | Correlation & causation tracking with `causation_depth ≤ 3` | P38, P42 | Chaos loop test: 0 infinite loops |
+| R-CORE-4 | Per-workspace token-bucket ingress (`burst=100`, `20/s`), sheds low severity, never `critical` | P41, LLM06 | 1k ev/s burst: all `critical` preserved |
+| R-CORE-5 | Edge SQLite WAL (SQLCipher, `synchronous=FULL`) + transactional outbox | P53 | `SIGKILL` during write: 0 event loss |
+| R-CORE-6 | TTL expiry: stale events never execute after reconnect | P53, P59 | Expired events → `EXPIRED` audit outcome |
+| R-CORE-7 | Hardened DLQ replay: re-redact + TTL override + OPA dry-run | P59 | Toxic replay suite: 0 executions |
+
+### 3.2 Edge redaction (`crates/edge-redactor`)
+| ID | Requirement | Traces | Acceptance |
+| :--- | :--- | :--- | :--- |
+| R-RED-1 | Detect cloud keys, JWT, bearer, PEM, DB URIs, vendor API keys, entropy ≥ 4.5 (len ≥ 20), PII (email, phone, SSN/Aadhaar/PAN, Luhn cards, internal IPs) | P08, P24 | 0/50+ canary secrets leaked; PII recall ≥ 0.98 on fixture set |
+| R-RED-2 | Deterministic session-scoped placeholders (`<REDACTED_AWS_KEY_1>`), never re-hydrated in cloud storage | P24 | Placeholder stability test |
+| R-RED-3 | Stamp `redaction_state` + SHA-256 `scanner_digest`; downstream drops `unverified/blocked` | LLM02 | Ingress + egress drop tests |
+| R-RED-4 | p95 < 50 ms, p99 < 120 ms on 16 KiB payloads | P56 | Criterion benchmark in CI |
+
+### 3.3 Zero-Prompt AI Router (`packages/ai-router`, `packs/zero-prompt-router`)
+| ID | Requirement | Traces | Acceptance |
+| :--- | :--- | :--- | :--- |
+| R-RTR-1 | 3-stage noise gate (deterministic → calibrated SLM → frontier) filters ≥ 85 % noise before paid tokens | P22, P26 | Replay corpus noise-filter rate ≥ 0.85 |
+| R-RTR-2 | Pareto selection `argmax[αQ − βC/B − γL/Lmax]` over feasible models (latency, cost, residency hard constraints) | P26, P46 | Unit tests with fixed fixtures; residency violation impossible |
+| R-RTR-3 | Stage-2 temperature-scaled calibration, ECE ≤ 0.03; escalation band 0.15–0.80 | P54 | Calibration report on N ≥ 500 labeled events |
+| R-RTR-4 | AST slicing: ≤ 25 % raw size and ≤ 8,192 tokens | P47 | Slicer property tests |
+| R-RTR-5 | Exact cache (Redis, tenant-prefixed) + semantic cache (pgvector, FORCE RLS, cosine ≥ 0.94 + exact kind/lang/invalidation_key); disabled for T3 | P29, P32, P33 | Cross-tenant cache test: 0 hits; stale-after-commit: 0 |
+| R-RTR-6 | Health-scored fallback chains; circuit-break 60 s with half-open probes | P25 | Provider 429/503 chaos: availability ≥ 99.95 % |
+| R-RTR-7 | Capability profiles only; model catalog from remote config | P43 | Grep gate: 0 vendor model IDs in source |
+| R-RTR-8 | Drift: `json_valid_rate < 0.99` over 50 calls → quarantine model | P37 | Simulated drift → auto-demote < 15 min |
+
+### 3.4 Policy, budgets & autonomy (`packages/policy-engine`)
+| ID | Requirement | Traces | Acceptance |
+| :--- | :--- | :--- | :--- |
+| R-POL-1 | OPA Rego T0–T3 evaluator with deny-precedence, fail-closed default (ADR-0005) | P28, ASI02 | `opa test` 100 % pass incl. conflict cases |
+| R-POL-2 | Atomic Redis Lua pre-flight reservation + post-flight reconcile (ADR-0006) | P22, LLM06 | Concurrency test: never exceeds cap by > 0 |
+| R-POL-3 | 80 % warn / 100 % hard-block + downgrade | P22 | Cap stress test |
+| R-POL-4 | 300 s per-resource cooldown lock | P38 | Second trigger escalates instead of executing |
+| R-POL-5 | Global kill switch → org T0 in < 1 s | ASI10 | Timed integration test |
+
+### 3.5 Dev Daemon (Shadow Mode)
+| ID | Requirement | Traces | Acceptance |
+| :--- | :--- | :--- | :--- |
+| R-DEV-1 | Observers: debounced watcher (.gitignore/.uinstignore), PTY/ConPTY stderr, Git hooks, VS Code diagnostics | P02, P05 | Cross-OS fixtures (macOS, Linux, Windows) |
+| R-DEV-2 | Patches generated only in detached worktree in OS temp; ≤ 30 s, ≤ 2 GiB, no egress | P30, P55 | Working tree byte-identical during generation |
+| R-DEV-3 | Only lint+typecheck+targeted-tests-green patches reach `SHADOW_READY` | P30, LLM07 | Compile@1 ≥ 0.95, Pass@1 ≥ 0.70 |
+| R-DEV-4 | Apply verifies HEAD + file SHA-256, takes `git stash` rollback handle; 1-click Undo | P16, P60 | Undo restores exact pre-apply bytes |
+
+### 3.6 Self-Healing Ops
+| ID | Requirement | Traces | Acceptance |
+| :--- | :--- | :--- | :--- |
+| R-OPS-1 | Signed webhook ingestors (GitHub, PagerDuty, Stripe, custom) + OTel/Prometheus listeners | P03, P07 | Invalid signature → reject + audit |
+| R-OPS-2 | Dedup/correlation collapses N alerts → 1 incident saga | P01, P18 | ≥ 80 % noise reduction on replay corpus |
+| R-OPS-3 | YAML runbooks; T2 allowlist (`webhook_retry`, `cache_flush`, `fallback_route_switch`, `dlq_quarantine`); T3 (`db_rollback`, `traffic_cutover`, `service_scale`) need signed approval | P04, P28 | Safe-Action Precision ≥ 0.995 |
+| R-OPS-4 | Saga with compensating rollback; 60–300 s SLO post-verify | P16, P42 | Rollback < 30 s in chaos test |
+| R-OPS-5 | Schema-drift quarantine to tenant DLQ + T1 Shadow PR | P15 | 0 silent corruption |
+
+### 3.7 Audit, identity, billing, residency
+| ID | Requirement | Traces | Acceptance |
+| :--- | :--- | :--- | :--- |
+| R-AUD-1 | Hash-chained audit (`entry_hash = SHA256(prev_hash ‖ JCS(entry \ entry_hash))`, genesis = 64×`0`) (ADR-0007) | P19, P49 | 1-bit tamper detected by `verifyChain()` |
+| R-AUD-2 | DB-level append-only (UPDATE/DELETE/TRUNCATE blocked) | P19 | Mutation attempts raise |
+| R-ID-1 | OIDC/SAML SSO, SCIM 2.0, WebAuthn; revocation ≤ 60 s to edge | ASI03 | Deprovision test |
+| R-ID-2 | RBAC matrix per Constitution §1.7 | — | Policy unit tests per role × action |
+| R-BIL-1 | Metered dimensions per §1.8 into a unified usage ledger, < 1 % reconciliation drift | P35 | Reconciliation job test |
+| R-BIL-2 | Entitlements via PASETO v4.public, TTL ≤ 15 min; offline failure → local T0/T1 BYOK | — | Expired-token test |
+| R-RES-1 | Immutable home region; BYOK/KMS envelope encryption; crypto-shredding | P36, P44, P58 | Key-revoke → artifacts unreadable |
+
+## 4. Non-functional requirements (SLOs — Constitution §9.3)
+| Metric | Target |
+| :--- | :--- |
+| Edge redaction + gate | p95 < 50 ms, p99 < 120 ms |
+| SLM triage | p95 < 150 ms local / < 400 ms cloud flash |
+| Router availability | 99.95 % |
+| Dev Shadow Patch end-to-end | p95 < 12 s |
+| Ops T2 remediation | p95 < 15 s |
+| Automated rollback | < 30 s |
+| Audit durability | 99.9999 % |
+| Time-to-first-value | < 5 min (`uinst init` → first Shadow Diff) |
+| Edge binary | < 25 MB static |
+| Console | TTI < 1.5 s, CLS < 0.05, WCAG 2.2 AA |
+
+## 5. Interfaces
+- **Event contracts:** `schemas/events/*.v1.schema.json`, `schemas/audit/audit_entry.v1.schema.json`, `schemas/policies/tenant_policy.v1.schema.json`.
+- **Local IPC (edge ↔ VS Code):** UDS/named pipe, `X-UInst-Token`; `POST /v1/events/ingest`, `GET /v1/shadow/pending`, `POST /v1/shadow/:id/{apply,reject,undo}`, `GET /v1/stream/hud` (SSE).
+- **CLI:** `uinst init | status | shadow list|apply|undo | audit verify | cache flush`.
+- **Control plane (Phase 1 T1.10):** `POST /v1/ingest`, `POST /v1/route`, `GET /v1/entitlements`, `GET /healthz`, `GET /readyz`. REST conventions: `docs/architecture/api-guidelines.md`.
+
+## 6. Evaluation gates (Constitution §3.5)
+Triage Macro-F1 ≥ 0.92 (critical recall ≥ 0.98) · JSON validity ≥ 0.995 · Compile@1 ≥ 0.95 · Pass@1 ≥ 0.70 · Safe-Action Precision ≥ 0.995. Canary 5 % for 24 h before 100 %. Details: `docs/ai/eval-spec.md`.
+
+## 7. Release phases & exit gates
+See `STATUS.md` and Constitution §9.2. A phase cannot start until the prior exit gate is evidenced in CI artifacts and signed off per `GOVERNANCE.md`.

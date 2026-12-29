@@ -1,0 +1,49 @@
+name: AI Council Review — Advisory Multi-Role PR Audit
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  council-surface-routing:
+    name: Route PR Diff to 20+ YOE Council Seats
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compute touched boundaries & required Council sign-offs
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          CHANGED="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" || true)"
+
+          {
+            echo "## 🏛️ U-Instinctor 20+ YOE Council Automated Triage Report"
+            echo ""
+            echo "| Touched Surface | Required Council Seat (`agents/council/*` & `agents/engineering/*`) | Mandatory Skill Gate |"
+            echo "| :--- | :--- | :--- |"
+            echo "| All PRs | `cto-fde-commander` + `qa-sre-verifier` | `implement-ticket`, `pr-flow` |"
+            if echo "$CHANGED" | grep -Eq '^(schemas/|infra/sql/|docs/architecture/)'; then
+              echo "| Contracts / RLS / Topology | `system-data-architect` | `schema-change`, `system-design-review` |"
+            fi
+            if echo "$CHANGED" | grep -Eq '^(infra/policies/|packages/policy-engine/|crates/edge-redactor/|SECURITY\.md|\.github/)'; then
+              echo "| Security / OPA / Redaction / CI | `legal-privacy-ciso-guardian` + `security-owasp-auditor` (**2 approvals**) | `security-review` |"
+            fi
+            if echo "$CHANGED" | grep -Eq '^(packages/ai-router/|packs/|agents/|docs/ai/|tests/evals/)'; then
+              echo "| AI Routing / Evals / Agents | `frontier-ai-chief-scientist` + `aiml-agentic-engineer` | `eval-gate`, `agent-factory` |"
+            fi
+            if echo "$CHANGED" | grep -Eq '^(LICENSING\.md|LICENSE|GOVERNANCE\.md|docs/gtm/|docs/governance/)'; then
+              echo "| Licensing / Statutory / GTM | `executive-board-governor` + `gtm-revenue-architect` | `council-review` |"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"

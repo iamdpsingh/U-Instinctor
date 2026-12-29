@@ -1,0 +1,29 @@
+{
+  "$comment": "Declared least-privilege MCP intent per Constitution §4.5 and ADR-0010. Client JSON is NOT trusted as a security boundary; runtime enforcement lives in ToolPort, agent hooks, and OS permissions.",
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${WORKSPACE_ROOT}"],
+      "declaredIntent": {
+        "allowPaths": ["${WORKSPACE_ROOT}/**"],
+        "denyPaths": ["**/.env", "**/.env.*", "**/.ssh/**", "**/.aws/**", "**/secrets/**"]
+      }
+    },
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git", "--repository", "${WORKSPACE_ROOT}"],
+      "declaredIntent": {
+        "allowTools": ["git_status", "git_diff_unstaged", "git_diff_staged", "git_diff", "git_log", "git_show", "git_create_branch", "git_checkout", "git_add", "git_commit"],
+        "denyOperations": ["push", "push --force", "reset --hard", "tag -d", "clean -fd"]
+      }
+    },
+    "postgres_local_test": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgres://uinst_app@127.0.0.1:5432/uinst_dev"],
+      "declaredIntent": {
+        "environment": "local_dev_only",
+        "notes": "Connects strictly to 127.0.0.1 docker-compose.dev.yml DB; uinst_app role has NOBYPASSRLS."
+      }
+    }
+  }
+}

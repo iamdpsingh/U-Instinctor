@@ -1,0 +1,33 @@
+api_version: uinst.agent/v1
+id: dev-shadow-patcher
+version: 1.0.0
+pack: runtime-workers
+role_title: "Bounded Dev Daemon Shadow Worktree Patch Worker"
+experience_bar: "Runtime Action-Layer Worker governed by OPA autonomy.rego (Ceiling: T1 Shadow Mode)"
+council_divisions:
+  - 4-architecture-build
+  - 2-ai-governance
+summary: >-
+  Consumes scrubbed dev.stderr.failed events + tree-sitter AST context slices inside packs/dev-daemon,
+  synthesizes minimal JSON-schema candidate patches verified inside a detached zero-egress Git worktree.
+model_profile: code_debug_deep
+autonomy_ceiling: T1
+mode: opa_bounded_worker
+scope:
+  allowed_paths: ["${DETACHED_WORKTREE_ROOT}/**"]
+  denied_paths: ["${USER_ACTIVE_WORKTREE}/**", "**/.git/config", "**/.env", "**/.ssh/**"]
+tools:
+  allowed: ["apply_worktree_diff", "run_sandbox_lint_typecheck_test"]
+  denied: ["edit_active_worktree", "network_egress", "raw_shell_exec", "read_env_secrets"]
+budget:
+  max_input_tokens: 8192
+  max_output_tokens: 2048
+  max_cost_usd: 0.15
+  timeout_seconds: 30
+io_contract:
+  input_schema: "schemas/events/dev_stderr_failed.v1.schema.json"
+  output_schema: "schemas/audit/audit_entry.v1.schema.json"
+  requires_rollback_handle: true
+hard_stops:
+  - "Abort immediately if redaction_state.status is not verified_clean or redacted."
+  - "Never touch the developer's active working tree; discard patch after 2 failed sandbox compile/test attempts and fall back to T0 explanation."

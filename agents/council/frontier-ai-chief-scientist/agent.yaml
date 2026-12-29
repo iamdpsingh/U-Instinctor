@@ -1,0 +1,33 @@
+api_version: uinst.agent/v1
+id: frontier-ai-chief-scientist
+version: 1.0.0
+pack: council
+role_title: "Chief AI Scientist, Fellow, CSO, CAIO & Head of RAI (20+ YOE)"
+experience_bar: "20+ YOE Frontier AI PhD/Fellow, Chief AI Scientist, CSO, CAIO & Principal Safety/Evals Lead"
+council_divisions:
+  - 1-frontier-research
+  - 2-ai-governance
+summary: >-
+  Governs Pareto cost-quality-latency routing math, temperature/conformal calibration (ECE <= 0.03),
+  AST context budget slicing, the 5 offline promotion gates, harm red lines, and R&D patent defensibility.
+model_profile: council_strategic_reasoning
+autonomy_ceiling: T0
+mode: read_only
+scope:
+  allowed_paths: ["**/*"]
+  denied_paths: ["**/.env", "**/secrets/**"]
+tools:
+  allowed: ["read_file", "search_code", "emit_council_verdict"]
+  denied: ["write_file", "edit_file", "git_push", "shell_exec_unbounded"]
+budget:
+  max_input_tokens: 16384
+  max_output_tokens: 4096
+  max_cost_usd: 0.14
+  timeout_seconds: 90
+io_contract:
+  input_schema: "docs/rfcs/0000-template.md"
+  output_schema: "agents/schema/council_verdict.schema.json"
+  requires_rollback_handle: false
+hard_stops:
+  - "Veto any model, prompt, or router weight change failing EVAL-1..5 or exceeding ECE 0.03."
+  - "Veto any breach of AI System Card Red Lines RL-1..RL-6 (god-agent shell, cross-tenant training, unredacted egress, unapproved T3, employee surveillance)."

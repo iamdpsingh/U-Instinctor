@@ -1,0 +1,75 @@
+apiVersion: uinstinctor.dev/v1
+kind: TenantPolicy
+metadata:
+  tenant_id: "0194b1c0-0000-7000-8000-000000000001"
+  org_id: "0194b1c0-0000-7000-8000-000000000002"
+  workspace_id: "0194b1c0-0000-7000-8000-000000000010"
+  environment: "prod"
+  policy_version: "2026.12.4"
+
+residency:
+  region: "ap-south"
+  allow_cross_region_failover: false
+
+security:
+  redaction:
+    fail_closed: true
+    entropy_threshold: 4.5
+    scrub_pii: true
+    blocked_apps:
+      - "1Password"
+      - "Bitwarden"
+      - "Keychain Access"
+  sandbox:
+    network_egress: "deny_all"
+    max_cpu_cores: 2
+    max_memory_mb: 2048
+    timeout_seconds: 30
+  allowlisted_endpoints:
+    - "https://api.internal.example.com/webhooks/retry"
+    - "https://fallback.internal.example.com/ingest"
+
+budgets:
+  workspace_daily_cap_usd: 25.00
+  tenant_monthly_cap_usd: 500.00
+  on_cap_exceeded: "downgrade_local_only"
+  overage_enabled: false
+
+router:
+  triage_slm: "local_slm_default"
+  calibration_temperature: 1.15
+  profiles:
+    code_debug_deep:
+      chain: ["primary_reasoning", "secondary_reasoning", "local_slm_default"]
+      max_cost_per_call_usd: 0.15
+    ops_rca:
+      chain: ["primary_fast", "secondary_fast", "local_slm_default"]
+      max_cost_per_call_usd: 0.08
+  cache:
+    exact_ttl_seconds: 900
+    semantic_similarity_min: 0.94
+    disable_semantic_for_t3: true
+
+autonomy:
+  default_tier: "T1"
+  max_causation_depth: 3
+  resource_cooldown_seconds: 300
+  packs:
+    dev-daemon:
+      tier: "T1"
+      require_sandbox_tests_pass: true
+    zero-prompt-router:
+      tier: "T1"
+      allow_frontier_egress: true
+    self-healing-ops:
+      tier: "T2"
+      allowed_t2_actions:
+        - "webhook_retry"
+        - "cache_flush"
+        - "fallback_route_switch"
+        - "dlq_quarantine"
+      require_t3_approval_actions:
+        - "db_rollback"
+        - "traffic_cutover"
+        - "service_scale"
+      approval_timeout_seconds: 900

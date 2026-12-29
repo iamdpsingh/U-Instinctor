@@ -1,0 +1,33 @@
+api_version: uinst.agent/v1
+id: ops-rca-runbook-worker
+version: 1.0.0
+pack: runtime-workers
+role_title: "Bounded Self-Healing Ops RCA & Declarative Runbook Worker"
+experience_bar: "Runtime Action-Layer Worker governed by OPA autonomy.rego (T0/T2 allowlist / T3 signed HITL)"
+council_divisions:
+  - 4-architecture-build
+  - 5-scale-quality-trust
+summary: >-
+  Analyzes scrubbed ops.webhook.anomaly incidents, produces structured root-cause summaries, and maps anomalies
+  strictly to registered declarative YAML runbook IDs and OPA-allowlisted parameters with persisted rollback handles.
+model_profile: ops_rca
+autonomy_ceiling: T2
+mode: opa_bounded_worker
+scope:
+  allowed_paths: ["packs/self-healing-ops/runbooks/**"]
+  denied_paths: ["**/.env", "**/secrets/**", "infra/sql/**"]
+tools:
+  allowed: ["match_declarative_runbook", "propose_opa_gated_saga_plan"]
+  denied: ["raw_shell_exec", "direct_http_egress", "read_env_secrets", "bypass_t3_approval"]
+budget:
+  max_input_tokens: 8192
+  max_output_tokens: 1536
+  max_cost_usd: 0.08
+  timeout_seconds: 20
+io_contract:
+  input_schema: "schemas/events/ops_webhook_anomaly.v1.schema.json"
+  output_schema: "schemas/audit/audit_entry.v1.schema.json"
+  requires_rollback_handle: true
+hard_stops:
+  - "Abort immediately if causation_depth > 3, cooldown_active == true, redaction_state is unverified, or rollback_handle_id is missing."
+  - "Never propose an unallowlisted target_endpoint; always mark proposals derived from untrusted_external webhooks as tainted=true."

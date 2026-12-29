@@ -1,0 +1,40 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# Secrets & Local State (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+.uinst/
+*.db
+*.sqlite*
+
+# Rust / Cargo
+target/
+
+# Node / TypeScript / Next.js / Turborepo
+node_modules/
+.turbo/
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Python (test & validation tooling)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.coverage

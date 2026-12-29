@@ -1,0 +1,52 @@
+name: Release — Verified Tag, SBOM & Provenance Attestation
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  release-gate:
+    name: Full Release Gate, SBOM & Attestation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyyaml jsonschema
+
+      - uses: open-policy-agent/setup-opa@v2
+        with:
+          version: 1.0.0
+
+      - name: Run full verify_all.sh release gate
+        run: ./scripts/verify_all.sh
+
+      - name: Package contract & policy release bundle
+        run: |
+          mkdir -p dist
+          tar -czf "dist/u-instinctor-contracts-${GITHUB_REF_NAME}.tar.gz" \
+            LICENSE NOTICE LICENSING.md schemas/ infra/policies/ agents/
+
+      - name: Generate CycloneDX SBOM via Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: cyclonedx
+          output: dist/sbom.cdx.json
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-path: "dist/u-instinctor-contracts-${{ github.ref_name }}.tar.gz"

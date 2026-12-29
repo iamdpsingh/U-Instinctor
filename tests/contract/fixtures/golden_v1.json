@@ -1,0 +1,136 @@
+{
+  "valid_instinct_event": {
+    "spec_version": "1.0",
+    "event_id": "0194b1c0-0000-7000-8000-000000000101",
+    "idempotency_key": "idem-dev-stderr-20261230-0001",
+    "correlation_id": "0194b1c0-0000-7000-8000-000000000201",
+    "causation_id": null,
+    "causation_depth": 0,
+    "timestamp": "2026-12-30T00:00:00Z",
+    "tenancy": {
+      "tenant_id": "0194b1c0-0000-7000-8000-000000000001",
+      "org_id": "0194b1c0-0000-7000-8000-000000000002",
+      "workspace_id": "0194b1c0-0000-7000-8000-000000000010",
+      "environment": "dev",
+      "region": "ap-south"
+    },
+    "source": {
+      "pack": "dev-daemon",
+      "observer": "pty-stderr-hook",
+      "origin_uri": "file:///workspace/app/src/index.ts",
+      "trust_level": "user_local"
+    },
+    "kind": "dev.stderr.failed",
+    "severity": "error",
+    "redaction_state": {
+      "status": "redacted",
+      "policy_version": "2026.12.4",
+      "redacted_count": 1,
+      "scanner_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ttl_seconds": 900,
+    "budget_context": {
+      "max_cost_usd": 0.15,
+      "autonomy_ceiling": "T1",
+      "allow_frontier_egress": true
+    },
+    "payload": {
+      "repo_root_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "git_head_sha": "0123456789abcdef0123456789abcdef01234567",
+      "command": "pnpm test",
+      "exit_code": 1,
+      "stderr_tail": "TypeError: Cannot read properties of undefined (conn=<REDACTED_DB_URI_1>)",
+      "changed_files": ["src/index.ts"]
+    }
+  },
+  "valid_router_context": {
+    "active_app": "VSCode",
+    "context_kind": "diagnostics",
+    "language_id": "typescript",
+    "content_slice": "function parseToken(raw: string): Claims { return JSON.parse(raw); }",
+    "content_hash": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+    "explicit_user_hint": null
+  },
+  "valid_ops_webhook_anomaly": {
+    "service_name": "billing-webhook-ingestor",
+    "deploy_revision": "rev-2026.12.30-a1b2",
+    "anomaly_type": "http_5xx_spike",
+    "error_rate_pct": 38.4,
+    "affected_endpoint": "https://api.internal.example.com/webhooks/retry",
+    "sample_payload": { "status": 502, "upstream": "gateway" }
+  },
+  "valid_audit_entry_minimal_blueprint": {
+    "audit_id": "0194b1c0-0000-7000-8000-000000000901",
+    "sequence_num": 1,
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "timestamp": "2026-12-30T00:00:05Z",
+    "tenant_id": "0194b1c0-0000-7000-8000-000000000001",
+    "workspace_id": "0194b1c0-0000-7000-8000-000000000010",
+    "correlation_id": "0194b1c0-0000-7000-8000-000000000201",
+    "actor": { "type": "pack", "id": "dev-daemon" },
+    "action_kind": "shadow.patch.staged",
+    "autonomy_tier": "T1",
+    "policy_decision": "allow",
+    "redaction_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rollback_handle_id": "git-stash-0001",
+    "cost_usd": 0.0124,
+    "outcome": "success"
+  },
+  "valid_audit_entry_adr0007_extended": {
+    "audit_id": "0194b1c0-0000-7000-8000-000000000902",
+    "sequence_num": 2,
+    "prev_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "entry_hash": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+    "timestamp": "2026-12-30T00:00:09Z",
+    "tenant_id": "0194b1c0-0000-7000-8000-000000000001",
+    "org_id": "0194b1c0-0000-7000-8000-000000000002",
+    "workspace_id": "0194b1c0-0000-7000-8000-000000000010",
+    "environment": "prod",
+    "correlation_id": "0194b1c0-0000-7000-8000-000000000201",
+    "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "actor": { "type": "system", "id": "ai-router" },
+    "action_kind": "ops.webhook_retry",
+    "autonomy_tier": "T2",
+    "policy_decision": "allow",
+    "policy_rule_id": "t2_allowlisted_auto",
+    "policy_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model_id": "profile:ops_rca#primary_fast",
+    "redaction_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rollback_handle_id": "saga-rb-009",
+    "cost_usd": 0.0042,
+    "outcome": "success"
+  },
+  "invalid_cases": [
+    {
+      "name": "missing_tenancy_org_id",
+      "schema": "schemas/events/instinct_event.v1.schema.json",
+      "mutate_from": "valid_instinct_event",
+      "delete_path": ["tenancy", "org_id"]
+    },
+    {
+      "name": "causation_depth_above_schema_max",
+      "schema": "schemas/events/instinct_event.v1.schema.json",
+      "mutate_from": "valid_instinct_event",
+      "set_path": [["causation_depth"], 99]
+    },
+    {
+      "name": "exit_code_zero_in_dev_stderr_failed",
+      "schema": "schemas/events/dev_stderr_failed.v1.schema.json",
+      "payload": {
+        "repo_root_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "git_head_sha": "0123456789abcdef0123456789abcdef01234567",
+        "command": "cargo test",
+        "exit_code": 0,
+        "stderr_tail": "",
+        "changed_files": []
+      }
+    },
+    {
+      "name": "audit_sequence_zero_rejected",
+      "schema": "schemas/audit/audit_entry.v1.schema.json",
+      "mutate_from": "valid_audit_entry_minimal_blueprint",
+      "set_path": [["sequence_num"], 0]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+name: Policy — OPA Rego v1 Autonomy Verification
+
+on:
+  push:
+    branches: [main]
+    paths: ["infra/policies/**", "schemas/policies/**", ".github/workflows/policy.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["infra/policies/**", "schemas/policies/**", ".github/workflows/policy.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: policy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  opa-test:
+    name: OPA Strict Check, Format & Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: open-policy-agent/setup-opa@v2
+        with:
+          version: 1.0.0
+      - name: Check Rego formatting
+        run: opa fmt --fail infra/policies/
+      - name: Strict compile check
+        run: opa check --strict infra/policies/
+      - name: Execute autonomy T0-T3 & multi-violation conflict tests
+        run: opa test -v infra/policies/

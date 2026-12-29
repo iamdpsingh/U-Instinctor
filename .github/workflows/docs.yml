@@ -1,0 +1,45 @@
+name: Docs — Governance Completeness & Link Integrity
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/*.md", ".markdownlint.json", "scripts/validate_docs.py"]
+  pull_request:
+    branches: [main]
+    paths: ["**/*.md", ".markdownlint.json", "scripts/validate_docs.py"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Governance Docs & Internal Link Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/validate_docs.py
+
+  markdown:
+    name: Markdownlint Syntax Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v18
+        with:
+          globs: |
+            *.md
+            docs/**/*.md
+            tasks/**/*.md
+            .agents/**/*.md
+            agents/**/*.md
+            !master_blueprint_U-Instinctor.md
+          config: .markdownlint.json

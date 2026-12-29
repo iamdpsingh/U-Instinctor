@@ -1,0 +1,28 @@
+name: Agents — Multi-Agent Schema & Harness Gate
+
+on:
+  push:
+    branches: [main]
+    paths: ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".agents/**", ".antigravity/**", "agents/**", "scripts/validate_agents.py", ".github/workflows/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agents-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-agents:
+    name: Validate Portable Agents, Skills, Roles & Workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyyaml jsonschema
+      - run: python scripts/validate_agents.py

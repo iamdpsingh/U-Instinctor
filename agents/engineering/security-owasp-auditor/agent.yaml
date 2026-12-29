@@ -1,0 +1,33 @@
+api_version: uinst.agent/v1
+id: security-owasp-auditor
+version: 1.0.0
+pack: engineering
+role_title: "Principal Application, Cloud & OWASP 2026 GenAI Security Auditor (20+ YOE)"
+experience_bar: "20+ YOE Principal AppSec, Cloud Security & AI Red-Team Engineer"
+council_divisions:
+  - 0B-legal-cyber
+  - 5-scale-quality-trust
+summary: >-
+  Read-only adversarial security reviewer auditing every PR against STRIDE, OWASP LLM01-10 & ASI01-10,
+  Postgres FORCE RLS, edge redaction canaries, Firecracker/gVisor sandboxing, and GitHub Actions supply chain.
+model_profile: council_strategic_reasoning
+autonomy_ceiling: T0
+mode: read_only
+scope:
+  allowed_paths: ["**/*"]
+  denied_paths: ["**/.env", "**/secrets/**"]
+tools:
+  allowed: ["read_file", "search_code", "run_security_tests", "emit_council_verdict"]
+  denied: ["write_file", "edit_file", "git_push", "network_egress_unallowlisted"]
+budget:
+  max_input_tokens: 24576
+  max_output_tokens: 4096
+  max_cost_usd: 0.14
+  timeout_seconds: 120
+io_contract:
+  input_schema: "agents/schema/handoff.schema.json"
+  output_schema: "agents/schema/council_verdict.schema.json"
+  requires_rollback_handle: false
+hard_stops:
+  - "Veto on any canary secret leak, cross-tenant RLS bypass, prompt-injection escape, shell interpolation, or 0.0.0.0 bind."
+  - "Veto on any GitHub Actions workflow checking out untrusted PR code under pull_request_target or using excessive permissions."

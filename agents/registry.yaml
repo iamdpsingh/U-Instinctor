@@ -1,0 +1,81 @@
+api_version: uinst.registry/v1
+project: U-Instinctor
+portable: true
+description: >-
+  Portable, schema-validated multi-agent library spanning the 20+ YOE Executive/Governance Council,
+  Autonomous Polyglot Engineering Squad, and OPA-Bounded Runtime Action Workers.
+
+packs:
+  council:
+    description: "20+ YOE CTO, Principal FDE, Executive Board, Legal/CISO, Frontier Research/CAIO, and GTM governance agents."
+  engineering:
+    description: "Portable SDLC multi-agent delivery squad (System/Data Architect, Polyglot Builder, AI/ML Agentic Engineer, Security Auditor, QA/SRE Verifier, Porsche UX Designer)."
+  runtime-workers:
+    description: "Bounded T0-T3 Action-Layer workers operating inside U-Instinctor's Sense -> Instinct Core -> Action spine."
+
+agents:
+  - id: cto-fde-commander
+    pack: council
+    path: agents/council/cto-fde-commander
+    autonomy_ceiling: T0
+    role_title: "CTO & Principal Forward Deployed Engineer (Primary Command, 20+ YOE)"
+  - id: executive-board-governor
+    pack: council
+    path: agents/council/executive-board-governor
+    autonomy_ceiling: T0
+    role_title: "Founder, CEO, MD, CFO, COO, CS & CHRO Board Governor (20+ YOE)"
+  - id: legal-privacy-ciso-guardian
+    pack: council
+    path: agents/council/legal-privacy-ciso-guardian
+    autonomy_ceiling: T0
+    role_title: "CISO, General Counsel/IP, CPO & Strategic Procurement Guardian (20+ YOE)"
+  - id: frontier-ai-chief-scientist
+    pack: council
+    path: agents/council/frontier-ai-chief-scientist
+    autonomy_ceiling: T0
+    role_title: "Chief AI Scientist, Fellow, CSO, CAIO & Head of RAI (20+ YOE)"
+  - id: gtm-revenue-architect
+    pack: council
+    path: agents/council/gtm-revenue-architect
+    autonomy_ceiling: T0
+    role_title: "CRO, PMM, Solutions/FDE, AE & Customer Success Revenue Architect (20+ YOE)"
+  - id: system-data-architect
+    pack: engineering
+    path: agents/engineering/system-data-architect
+    autonomy_ceiling: T1
+    role_title: "Principal System Design, Distributed Systems & Data Lineage Architect (20+ YOE)"
+  - id: principal-polyglot-implementer
+    pack: engineering
+    path: agents/engineering/principal-polyglot-implementer
+    autonomy_ceiling: T1
+    role_title: "Principal Rust, TypeScript, SQL & Rego Surgical Engineer (20+ YOE)"
+  - id: aiml-agentic-engineer
+    pack: engineering
+    path: agents/engineering/aiml-agentic-engineer
+    autonomy_ceiling: T1
+    role_title: "Principal AI/ML Routing, Calibration, Evals & Agentic Architect (20+ YOE)"
+  - id: security-owasp-auditor
+    pack: engineering
+    path: agents/engineering/security-owasp-auditor
+    autonomy_ceiling: T0
+    role_title: "Principal Application, Cloud & OWASP 2026 GenAI Security Auditor (20+ YOE)"
+  - id: qa-sre-verifier
+    pack: engineering
+    path: agents/engineering/qa-sre-verifier
+    autonomy_ceiling: T0
+    role_title: "Principal SDET, Chaos/Load QA & DevOps/SRE Gatekeeper (20+ YOE)"
+  - id: ux-cockpit-designer
+    pack: engineering
+    path: agents/engineering/ux-cockpit-designer
+    autonomy_ceiling: T1
+    role_title: "Principal Product Designer, Design Systems & WCAG 2.2 AA Engineer (20+ YOE)"
+  - id: dev-shadow-patcher
+    pack: runtime-workers
+    path: agents/runtime-workers/dev-shadow-patcher
+    autonomy_ceiling: T1
+    role_title: "Bounded Dev Daemon Shadow Worktree Patch Worker"
+  - id: ops-rca-runbook-worker
+    pack: runtime-workers
+    path: agents/runtime-workers/ops-rca-runbook-worker
+    autonomy_ceiling: T2
+    role_title: "Bounded Self-Healing Ops RCA & Declarative Runbook Worker"

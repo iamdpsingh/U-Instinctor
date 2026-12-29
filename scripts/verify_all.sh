@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Single-command deterministic verification gate (Constitution §4.1, §4.3, §9.1)
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+echo "==> [1/6] Governance docs & internal markdown link integrity"
+python3 scripts/validate_docs.py
+
+echo "==> [2/6] Portable multi-agent manifests, workspace skills/roles & GitHub workflow security"
+python3 scripts/validate_agents.py
+
+echo "==> [3/6] Schema-first Draft 2020-12 contracts & golden fixtures"
+python3 tests/contract/test_schemas.py
+
+echo "==> [4/6] Static & cross-artifact security invariants (SQL FORCE RLS, OPA Rego v1, Redis Lua hash-tags, audit hash-chain)"
+python3 tests/security/test_static_invariants.py
+python3 tests/security/test_policy_and_budget_logic.py
+
+echo "==> [5/6] OPA Rego policy unit tests"
+if command -v opa >/dev/null 2>&1; then
+  opa check --strict infra/policies/
+  opa test -v infra/policies/
+else
+  echo "    (opa binary not installed locally; static Rego invariants verified above — full 'opa test' runs in .github/workflows/policy.yml)"
+fi
+
+echo "==> [6/6] Polyglot runtime workspaces (auto-enabled as Phase 1 tickets T1.1-T1.10 land)"
+if [[ -f "Cargo.toml" ]]; then
+  cargo fmt --all -- --check
+  cargo clippy --workspace --all-targets -- -D warnings
+  cargo test --workspace
+else
+  echo "    (Cargo.toml pending T1.1 — skipped)"
+fi
+
+if [[ -f "package.json" ]]; then
+  pnpm run lint
+  pnpm run typecheck
+  pnpm run test
+else
+  echo "    (package.json pending T1.1 — skipped)"
+fi
+
+echo "✅ U-Instinctor verify_all.sh gate PASSED."

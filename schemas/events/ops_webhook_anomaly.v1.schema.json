@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://u-instinctor.dev/schemas/events/ops_webhook_anomaly.v1.schema.json",
+  "title": "OpsWebhookAnomalyPayloadV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "service_name",
+    "deploy_revision",
+    "anomaly_type",
+    "error_rate_pct",
+    "affected_endpoint",
+    "sample_payload"
+  ],
+  "properties": {
+    "service_name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "deploy_revision": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "anomaly_type": {
+      "type": "string",
+      "enum": ["http_5xx_spike", "latency_slo_breach", "schema_drift", "webhook_timeout"]
+    },
+    "error_rate_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "affected_endpoint": { "type": "string", "minLength": 1, "maxLength": 512 },
+    "sample_payload": { "type": "object" }
+  }
+}

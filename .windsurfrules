@@ -1,0 +1,8 @@
+# Windsurf Agent Rules — U-Instinctor
+
+Canonical instructions live in `AGENTS.md`. Always load `PROJECT_CONTEXT.md` and `CONSTRAINTS.md` first.
+
+1. Respect the locked stack (`CONSTRAINTS.md` §C1) and schema-first contracts (`schemas/`).
+2. Enforce 4-tuple tenancy (`tenant_id`, `org_id`, `workspace_id`, `environment`), fail-closed `policy.blocked`, and persisted `rollback_handle` before any T1–T3 mutation.
+3. Follow Karpathy rules (`.agents/rules/01-karpathy-engineering.md`): surface assumptions, minimal surgical diffs, one ticket & one boundary per PR.
+4. Run `./scripts/verify_all.sh` before completion. Never run `git push`, force-push, or open PRs without explicit owner instruction.

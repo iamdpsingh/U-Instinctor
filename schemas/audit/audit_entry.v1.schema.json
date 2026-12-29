@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://u-instinctor.dev/schemas/audit/audit_entry.v1.schema.json",
+  "title": "UInstinctorAuditEntryV1",
+  "description": "Hash-chained audit entry (Constitution §5.3 + ADR-0007 additive fields). entry_hash = SHA256(prev_hash || RFC8785_JCS(entry_without_entry_hash)); genesis prev_hash = 64*'0'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audit_id",
+    "sequence_num",
+    "prev_hash",
+    "entry_hash",
+    "timestamp",
+    "tenant_id",
+    "workspace_id",
+    "correlation_id",
+    "actor",
+    "action_kind",
+    "autonomy_tier",
+    "policy_decision",
+    "redaction_digest",
+    "outcome"
+  ],
+  "properties": {
+    "audit_id": { "type": "string", "format": "uuid" },
+    "sequence_num": { "type": "integer", "minimum": 1 },
+    "prev_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "entry_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "org_id": { "type": "string", "format": "uuid" },
+    "workspace_id": { "type": "string", "format": "uuid" },
+    "environment": { "type": "string", "enum": ["local", "dev", "staging", "prod"] },
+    "correlation_id": { "type": "string", "format": "uuid" },
+    "trace_id": { "type": ["string", "null"], "pattern": "^[a-f0-9]{32}$" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string", "enum": ["system", "pack", "user", "approver"] },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "action_kind": { "type": "string", "minLength": 1 },
+    "autonomy_tier": { "type": "string", "enum": ["T0", "T1", "T2", "T3"] },
+    "policy_decision": { "type": "string", "enum": ["allow", "deny", "require_approval"] },
+    "policy_rule_id": { "type": "string" },
+    "policy_digest": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+    "model_id": { "type": ["string", "null"], "maxLength": 128 },
+    "redaction_digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "rollback_handle_id": { "type": ["string", "null"] },
+    "cost_usd": { "type": "number", "minimum": 0 },
+    "outcome": { "type": "string", "enum": ["success", "failed", "rolled_back", "blocked", "expired"] }
+  }
+}

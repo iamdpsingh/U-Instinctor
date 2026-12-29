@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://u-instinctor.dev/schemas/events/dev_stderr_failed.v1.schema.json",
+  "title": "DevStderrFailedPayloadV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["repo_root_hash", "git_head_sha", "command", "exit_code", "stderr_tail", "changed_files"],
+  "properties": {
+    "repo_root_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "git_head_sha": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "command": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "exit_code": { "type": "integer", "minimum": 1, "maximum": 255 },
+    "stderr_tail": { "type": "string", "maxLength": 16384 },
+    "changed_files": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "maxItems": 50
+    }
+  }
+}

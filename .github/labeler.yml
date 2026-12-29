@@ -1,0 +1,21 @@
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ["*.md", "docs/**"]
+schemas:
+  - changed-files:
+      - any-glob-to-any-file: ["schemas/**", "tests/contract/**"]
+security:
+  - changed-files:
+      - any-glob-to-any-file: ["SECURITY.md", "infra/sql/**", "infra/policies/**", "packages/policy-engine/**", "crates/edge-redactor/**", "tests/security/**"]
+agents:
+  - changed-files:
+      - any-glob-to-any-file: ["AGENTS.md", "CLAUDE.md", "GEMINI.md", ".agents/**", ".antigravity/**", "agents/**"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "scripts/**"]
+edge-rust:
+  - changed-files:
+      - any-glob-to-any-file: ["Cargo.toml", "crates/**", "apps/edge-agent/**"]
+control-plane-ts:
+  - changed-files:
+      - any-glob-to-any-file: ["package.json", "packages/**", "packs/**", "apps/control-plane/**", "apps/console-web/**", "apps/vscode-extension/**"]

@@ -1,0 +1,13 @@
+title = "U-Instinctor Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow documented local-only docker-compose bootstrap placeholders and blueprint documentation examples"
+paths = [
+  '''master_blueprint_U-Instinctor\.md$''',
+  '''\.env\.example$''',
+  '''docker-compose\.dev\.yml$''',
+  '''infra/sql/001_multi_tenant_rls\.sql$'''
+]

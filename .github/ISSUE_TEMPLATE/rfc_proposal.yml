@@ -1,0 +1,18 @@
+name: RFC / Constitution Amendment Proposal
+description: Propose an architectural or constitutional change requiring 20+ YOE Council sign-off (ADR-0001)
+labels: ["rfc", "governance"]
+body:
+  - type: input
+    id: sections
+    attributes:
+      label: Affected Constitution Sections / ADRs
+      placeholder: "e.g., §3.1, ADR-0005"
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Executive ROI, Failure Modes & Trade-Offs
+      description: Use docs/rfcs/0000-template.md for the full PR artifact.
+    validations:
+      required: true
