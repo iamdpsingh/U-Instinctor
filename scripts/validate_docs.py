@@ -49,6 +49,14 @@ def main() -> int:
     if "Copyright 2026 Dhruv Pratap Singh" not in license_txt or "Apache License" not in license_txt:
         errors.append("LICENSE must be Apache-2.0 bearing 'Copyright 2026 Dhruv Pratap Singh'")
 
+    adr_files = sorted(p for p in (ROOT / "docs/adr").glob("[0-9][0-9][0-9][0-9]-*.md") if p.name != "0000-template.md")
+    if len(adr_files) < 18:
+        errors.append(f"Expected >= 18 standalone ADR files in docs/adr/, found {len(adr_files)}")
+    decisions_txt = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
+    for adr in adr_files:
+        if adr.name not in decisions_txt:
+            errors.append(f"Standalone ADR {adr.name} is not indexed in root DECISIONS.md")
+
     md_files = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts]
     checked_links = 0
 

@@ -17,5 +17,6 @@
 | Ops | [runbooks/incident-response.md](./runbooks/incident-response.md) — SEV1–4 matrix, kill switch, breach clocks, PIR | CISO / COO / SRE |
 | Master Plan | [../PLAN.md](../PLAN.md) — **Phase 0 → Phase 6** Local-First, Hybrid VPC & Cloud build plan, LOC budgets & international standards | CTO / Principal FDE |
 | Execution | [../tasks/README.md](../tasks/README.md) — complete agent-executable ticket specs `T1.1` → `T6.5` (`phase-1.md`..`phase-6.md`) | CTO / Principal FDE |
-| Process | [rfcs/0000-template.md](./rfcs/0000-template.md), [adr/0000-template.md](./adr/0000-template.md) | CTO |
+| ADRs | [adr/README.md](./adr/README.md) — **18 standalone Architecture Decision Records** (`0001`–`0018`) + [`adr/0000-template.md`](./adr/0000-template.md) | CTO / Council |
+| Process | [rfcs/0000-template.md](./rfcs/0000-template.md) — RFC template with 20+ YOE Council sign-off table | CTO |
 | Spec hygiene | [blueprint-errata.md](./blueprint-errata.md) | CTO |
