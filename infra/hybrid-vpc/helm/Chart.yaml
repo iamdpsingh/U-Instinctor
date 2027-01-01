@@ -1,0 +1,6 @@
+apiVersion: v2
+name: uinst-vpc-runner
+description: U-Instinctor Hybrid Customer-VPC & Air-Gapped Runner Helm Chart (ADR-0016)
+type: application
+version: 0.3.0
+appVersion: "0.3.0"

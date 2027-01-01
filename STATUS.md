@@ -1,6 +1,6 @@
 # STATUS.md — Live Project Status & 6-Phase Execution Board
 
-_Last updated: 2027-01-01 · Owner: Dhruv Pratap Singh · Branch: `feat/phase-2-local-pro-product`_
+_Last updated: 2027-01-01 · Owner: Dhruv Pratap Singh · Branch: `feat/phase-3-hybrid-cloud-control-plane`_
 
 > **Master Build Plan:** [`PLAN.md`](./PLAN.md) · **Ticket Specs:** [`tasks/README.md`](./tasks/README.md) (`T1.1` → `T6.5`)
 > Agents: update this file in the **same PR** as the ticket you complete. Keep entries factual: what is merged, what is verified, by which command.
@@ -52,13 +52,13 @@ _Last updated: 2027-01-01 · Owner: Dhruv Pratap Singh · Branch: `feat/phase-2-
 
 | Ticket | Scope | Max LOC | State |
 | :--- | :--- | :---: | :---: |
-| `T3.1` | PG16 `FORCE RLS` Drizzle store + live cross-tenant SQL/`pgvector` attack suite | `450` | 🟡 DDL authored |
-| `T3.2` | Cloud `packages/policy-engine` (hash-tagged Redis Lua + `< 1s` Kill Switch) | `350` | 🟡 Lua authored |
-| `T3.3` | Cloud `packages/ai-router` (SDK-free `ProviderPort <= 250 LOC` + Pareto + `pgvector`) | `650` | ⬜ todo |
-| `T3.4` | NATS JetStream spine + Rust `edge-sync` Leafnode outbox relay + hardened DLQ | `500` | ⬜ todo |
-| `T3.5` | `packages/telemetry` (OTel GenAI 2026 `semconv.ts`) + WORM Merkle audit writer | `400` | ⬜ todo |
-| `T3.6` | `apps/control-plane` Fastify 5 API + PASETO v4 (`TTL <= 15m`) + usage ledger | `650` | ⬜ todo |
-| `T3.7` | `infra/hybrid-vpc/` Helm + Compose customer-VPC / air-gapped runner bundle | `300` | ⬜ todo |
+| `T3.1` | PG16 `FORCE RLS` Drizzle store + live cross-tenant SQL/`pgvector` attack suite | `450` | ✅ done (`349 LOC`, `0` cross-tenant reads + append-only triggers green) |
+| `T3.2` | Cloud `packages/policy-engine` (hash-tagged Redis Lua + `< 1s` Kill Switch) | `350` | ✅ done (`329 LOC`, 100-worker race `0` overrun + OPA `8/8` green) |
+| `T3.3` | Cloud `packages/ai-router` (SDK-free `ProviderPort <= 250 LOC` + Pareto + `pgvector`) | `650` | ✅ done (`472 LOC`, `ProviderPort 160 LOC`, failover + drift quarantine green) |
+| `T3.4` | NATS JetStream spine + Rust `edge-sync` Leafnode outbox relay + hardened DLQ | `500` | ✅ done (`344 LOC`, TLS 1.3/mTLS, expired-TTL & 3-gate DLQ green) |
+| `T3.5` | `packages/telemetry` (OTel GenAI 2026 `semconv`) + WORM Merkle audit writer | `400` | ✅ done (`221 LOC`, cardinality guard + Rust JCS Merkle anchor green) |
+| `T3.6` | `apps/control-plane` API + Ed25519 PASETO v4 (`TTL <= 15m`) + usage ledger | `650` | ✅ done (`397 LOC`, RFC 9457, 24h idempotency & Kill Switch API green) |
+| `T3.7` | `infra/hybrid-vpc/` Helm + Compose customer-VPC / air-gapped runner bundle | `300` | ✅ done (`196 LOC`, `readOnlyRootFilesystem`, default-deny NetworkPolicy green) |
 
 ### Phase 4 — Self-Healing Ops Engine, Credential Proxy & MicroVMs ([`tasks/phase-4.md`](./tasks/phase-4.md)) — _Unlocks Team (\$59/seat)_
 

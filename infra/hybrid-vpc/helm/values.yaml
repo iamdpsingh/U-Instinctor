@@ -1,0 +1,29 @@
+replicaCount: 2
+mode: hybrid
+airGapped: false
+homeRegion: vpc-self-hosted
+
+image:
+  repository: ghcr.io/iamdpsingh/u-instinctor-edge
+  tag: "0.3.0"
+  pullPolicy: IfNotPresent
+
+natsLeafnode:
+  enabled: true
+  cloudHubHost: "leaf.eu-central.uinstinctor.internal"
+  cloudHubPort: 7422
+  tlsMinVersion: "1.3"
+  mtlsSecretName: "uinst-leafnode-mtls"
+
+localSlm:
+  enabled: true
+  endpoint: "http://uinst-local-slm:11434"
+  port: 11434
+
+resources:
+  requests:
+    cpu: "250m"
+    memory: "256Mi"
+  limits:
+    cpu: "1000m"
+    memory: "512Mi"
