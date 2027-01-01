@@ -16,6 +16,8 @@ importers:
 
   packages/sandbox-runner: {}
 
+  packages/storage-pg: {}
+
   packs/dev-daemon:
     dependencies:
       '@uinst/native-core':
