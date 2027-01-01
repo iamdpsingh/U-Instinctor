@@ -18,4 +18,5 @@ export function loadNativeBridge(): {
   sealAuditEntryJson: (entryJson: string) => string;
   verifyAuditChainJson: (entriesJson: string) => boolean;
   evaluateAutonomyJson: (inputJson: string) => string;
+  sliceCodeContextJson: (language: string, source: string, focusLine: number, maxTokens: number) => string;
 } | null;

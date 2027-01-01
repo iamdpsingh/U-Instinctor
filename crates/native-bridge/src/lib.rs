@@ -21,6 +21,7 @@ pub fn native_core_info_json() -> napi::Result<String> {
             "edge_redactor_v1",
             "audit_chain_v1",
             "policy_eval_v1",
+            "ast_slicer_v1",
         ],
     };
     serde_json::to_string(&info)
@@ -76,6 +77,20 @@ pub fn evaluate_autonomy_json(input_json: String) -> napi::Result<String> {
         Err(_) => policy_eval::PolicyDecision::fail_closed("fail_closed_engine_error"),
     };
     serde_json::to_string(&decision)
+        .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
+}
+
+/// Slices source code to focal + 1-hop AST symbols under strict <=25% / <=8192 token budget.
+#[napi]
+pub fn slice_code_context_json(
+    language: String,
+    source: String,
+    focus_line: u32,
+    max_tokens: u32,
+) -> napi::Result<String> {
+    let res = ast_slicer::slice_code(&language, &source, focus_line as usize, max_tokens as usize)
+        .map_err(|err| napi::Error::from_reason(err.to_string()))?;
+    serde_json::to_string(&res)
         .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
 }
 

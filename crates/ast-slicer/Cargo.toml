@@ -1,0 +1,21 @@
+[package]
+name = "ast-slicer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Deterministic tree-sitter focal + 1-hop AST context slicer & stderr windowing (T1.7, Constitution §3.3)"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+tree-sitter.workspace = true
+tree-sitter-go.workspace = true
+tree-sitter-python.workspace = true
+tree-sitter-rust.workspace = true
+tree-sitter-typescript.workspace = true
+
+[lints]
+workspace = true

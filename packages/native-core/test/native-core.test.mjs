@@ -47,4 +47,15 @@ test("native-core loads compiled Rust napi-rs bridge and returns valid JSON meta
   );
   assert.equal(denied.allow, false);
   assert.equal(denied.reason, "config_drift_detected");
+
+  const sliced = JSON.parse(
+    bridge.sliceCodeContextJson(
+      "typescript",
+      "interface Cfg { max: number }\nfunction skip() { return 0; }\nfunction run(c: Cfg) { return c.max; }\n",
+      3,
+      2048,
+    ),
+  );
+  assert.equal(sliced.focal_symbol, "run");
+  assert.equal(sliced.slice.includes("interface Cfg"), true);
 });

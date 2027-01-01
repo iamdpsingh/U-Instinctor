@@ -12,6 +12,7 @@ description = "Zero-duplication Rust core bridge exposed to Node.js 22 as @uinst
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+ast-slicer = { path = "../ast-slicer" }
 audit-chain = { path = "../audit-chain" }
 edge-redactor = { path = "../edge-redactor" }
 policy-eval = { path = "../policy-eval" }
