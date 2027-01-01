@@ -8,13 +8,58 @@ importers:
 
   .: {}
 
+  apps/control-plane:
+    dependencies:
+      '@uinst/ai-router':
+        specifier: workspace:*
+        version: link:../../packages/ai-router
+      '@uinst/audit-ledger':
+        specifier: workspace:*
+        version: link:../../packages/audit-ledger
+      '@uinst/event-bus':
+        specifier: workspace:*
+        version: link:../../packages/event-bus
+      '@uinst/native-core':
+        specifier: workspace:*
+        version: link:../../packages/native-core
+      '@uinst/policy-engine':
+        specifier: workspace:*
+        version: link:../../packages/policy-engine
+      '@uinst/telemetry':
+        specifier: workspace:*
+        version: link:../../packages/telemetry
+
   apps/vscode-extension: {}
+
+  packages/ai-router: {}
+
+  packages/audit-ledger:
+    dependencies:
+      '@uinst/native-core':
+        specifier: workspace:*
+        version: link:../native-core
 
   packages/core-contracts: {}
 
+  packages/event-bus:
+    dependencies:
+      '@uinst/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+
   packages/native-core: {}
 
+  packages/policy-engine:
+    dependencies:
+      '@uinst/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+
   packages/sandbox-runner: {}
+
+  packages/storage-pg: {}
+
+  packages/telemetry: {}
 
   packs/dev-daemon:
     dependencies:

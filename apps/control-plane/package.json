@@ -1,0 +1,21 @@
+{
+  "name": "@uinst/control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/server.mjs",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "@uinst/ai-router": "workspace:*",
+    "@uinst/audit-ledger": "workspace:*",
+    "@uinst/event-bus": "workspace:*",
+    "@uinst/native-core": "workspace:*",
+    "@uinst/policy-engine": "workspace:*",
+    "@uinst/telemetry": "workspace:*"
+  },
+  "scripts": {
+    "lint": "node --check src/server.mjs src/paseto-v4.mjs src/problem-details.mjs src/metering.mjs",
+    "typecheck": "node -e \"import('node:fs').then(fs => { if (!fs.existsSync('src/index.d.ts')) process.exit(1); })\"",
+    "test": "node --test test/control-plane.test.mjs"
+  }
+}

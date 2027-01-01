@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-uinst-vpc-egress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: uinst-vpc-runner
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 8787
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: uinst-local-slm
+      ports:
+        - protocol: TCP
+          port: {{ .Values.localSlm.port }}
+    {{- if and .Values.natsLeafnode.enabled (not .Values.airGapped) }}
+    - ports:
+        - protocol: TCP
+          port: {{ .Values.natsLeafnode.cloudHubPort }}
+    {{- end }}
