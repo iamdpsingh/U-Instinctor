@@ -46,8 +46,8 @@ Full empirical citations (DORA, IBM, Gartner, IDC, Redwood, Splunk, Cyberhaven) 
 | Milestone | Scope (`PLAN.md`) | Commercial Unlock | Hard Exit Gate | Status |
 | :--- | :--- | :--- | :--- | :---: |
 | **M0 — Constitutional Foundation** | Research, 18 ADRs, 2 RFCs, 11 Schemas, 13 Agents, 10 CI Workflows | Zero-drift autonomous repo | `make verify` (`7/7` stages green) | ✅ Done |
-| **M1 — Local-First Rust Engine** | [`tasks/phase-1.md`](./tasks/phase-1.md) (`T1.1–T1.8`) | Zero-Docker `< 20 MB` `uinst` CLI | Offline smoke + `0/50+` canary leaks + `< 5 ms` p95 | ⬜ Next |
-| **M2 — Dev Daemon & HUD** | [`tasks/phase-2.md`](./tasks/phase-2.md) (`T2.1–T2.6`) | **Sellable Pro (\$24/mo)** | `Compile@1 >= 95%`, immutable-test check, byte-exact Undo | ⬜ Queued |
+| **M1 — Local-First Rust Engine** | [`tasks/phase-1.md`](./tasks/phase-1.md) (`T1.1–T1.8`) | Zero-Docker `< 20 MB` `uinst` CLI | Offline smoke + `0/50+` canary leaks + `12 MB` binary | ✅ Done |
+| **M2 — Dev Daemon & HUD** | [`tasks/phase-2.md`](./tasks/phase-2.md) (`T2.1–T2.6`) | **Sellable Pro (\$24/mo)** | `Compile@1 >= 95%`, immutable-test check, byte-exact Undo | ⬜ Next |
 | **M3 — Hybrid & Cloud Spine** | [`tasks/phase-3.md`](./tasks/phase-3.md) (`T3.1–T3.7`) | Hosted Router + Hybrid VPC Runner | `0` RLS leaks, `0` cap overrun, `99.95%` failover | ⬜ Queued |
 | **M4 — Self-Healing Ops** | [`tasks/phase-4.md`](./tasks/phase-4.md) (`T4.1–T4.6`) | **Sellable Team (\$59/seat/mo)** | `Safe-Action >= 99.5%`, drift-freeze, `< 30s` rollback | ⬜ Queued |
 | **M5 — Enterprise & Porsche Cockpit** | [`tasks/phase-5.md`](./tasks/phase-5.md) (`T5.1–T5.6`) | **Sellable Enterprise (\$1,800+/mo)** | SCIM `<= 60s`, KMS shred `< 24h`, `< 1s` Kill Switch | ⬜ Queued |

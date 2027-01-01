@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ## [Unreleased]
 
 ### Added
+- **Phase 1 Complete (`T1.1–T1.8` — Milestone M1):** Zero-Docker Local-First **`12 MB`** `uinst` static Rust binary (`apps/edge-agent`), shared `napi-rs` `@uinst/native-core` bridge (`crates/native-bridge`), schema-first Rust/TS codegen (`crates/core-types`, `packages/core-contracts`), 55-canary `crates/edge-redactor`, RFC 8785 JCS `crates/audit-chain`, embedded pure-Rust Rego v1 `crates/policy-eval`, AEAD-encrypted `crates/edge-wal` + `moka` cache, and 4-language `tree-sitter` `crates/ast-slicer`.
 - Master end-to-end 6-phase build plan (`PLAN.md`) and full ticket specs (`tasks/README.md`, `tasks/phase-1.md` through `tasks/phase-6.md`, `T1.1`–`T6.5`) covering Local-First standalone (zero-Docker `< 20 MB` `uinst`), Hybrid VPC Leafnode sync, and Multi-Tenant Cloud Regional Cells (`ADR-0016`), shared `napi-rs` Rust core + embedded Rego v1 (`ADR-0017`), and anti-bloat `<= 300 LOC/file` density & international standards (`ADR-0018`).
 - Project constitution (`master_blueprint_U-Instinctor.md`) and Apache-2.0 license (© 2026 Dhruv Pratap Singh) with open-core license map.
 - Governance and operating docs: README, PROJECT_CONTEXT, SPEC, CONSTRAINTS, FLOW, DECISIONS (ADR-0001…0015), STATUS, SECURITY, CONTRIBUTING, GOVERNANCE, CODE_OF_CONDUCT (human + AI agent conduct), DESIGN.

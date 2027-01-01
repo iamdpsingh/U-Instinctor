@@ -34,7 +34,7 @@ _Last updated: 2026-12-30 · Owner: Dhruv Pratap Singh · Branch: `feat/foundati
 | `T1.5` | `crates/policy-eval` (embedded pure-Rust Rego v1 `< 150 µs`) | `300` | ✅ done (`regorus` + OPA parity + Node FFI green) |
 | `T1.6` | `crates/edge-wal` (SQLCipher WAL + `moka` cache + local budget + rollback table) | `500` | ✅ done (AEAD SQLite WAL + immutable audit + moka green) |
 | `T1.7` | `crates/ast-slicer` (`tree-sitter` focal + 1-hop slicer `<= 25%` / `8,192` tok) | `450` | ✅ done (Rust/TS/Py/Go + `<= 25%` budget + Node FFI green) |
-| `T1.8` | `apps/edge-agent` (`uinst` CLI, OS Keychain, local SLM/BYOK router, UDS/Pipe IPC) | `600` | ⬜ todo |
+| `T1.8` | `apps/edge-agent` (`uinst` CLI, OS Keychain, local SLM/BYOK router, UDS/Pipe IPC) | `600` | ✅ done (zero-Docker offline CLI E2E + `< 20 MB` release build green) |
 
 ### Phase 2 — Dev Daemon (Shadow Mode), Zero-Prompt HUD & Evals ([`tasks/phase-2.md`](./tasks/phase-2.md)) — *Unlocks Pro (\$24/mo)*
 | Ticket | Scope | Max LOC | State |

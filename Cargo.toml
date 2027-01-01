@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "apps/edge-agent",
     "crates/ast-slicer",
     "crates/audit-chain",
     "crates/core-types",
@@ -44,6 +45,12 @@ tree-sitter-rust = "0.23"
 tree-sitter-typescript = "0.23"
 tree-sitter-python = "0.23"
 tree-sitter-go = "0.23"
+tokio = { version = "1.42", features = ["rt-multi-thread", "macros", "net", "signal", "sync"] }
+axum = "0.8"
+clap = { version = "4.5", features = ["derive"] }
+sysinfo = "0.33"
+uuid = { version = "1.11", features = ["v7"] }
+chrono = { version = "0.4", features = ["clock"] }
 
 [profile.release]
 opt-level = 3
