@@ -587,6 +587,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "edge-sync"
+version = "0.1.0"
+dependencies = [
+ "edge-wal",
+ "serde",
+ "thiserror 2.0.30",
+]
+
+[[package]]
 name = "edge-wal"
 version = "0.1.0"
 dependencies = [
