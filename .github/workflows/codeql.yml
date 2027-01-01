@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
+      actions: read
       contents: read
       security-events: write
     strategy:
@@ -35,3 +36,22 @@ jobs:
       - uses: github/codeql-action/analyze@v3
         with:
           category: "/language:${{ matrix.language }}"
+          output: sarif-results
+          upload: ${{ github.event.repository.private == false && 'always' || 'never' }}
+      - name: Enforce zero CodeQL error-level security findings
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          errors = []
+          for path in sorted(glob.glob("sarif-results/*.sarif")):
+              data = json.load(open(path, encoding="utf-8"))
+              for run in data.get("runs", []):
+                  for res in run.get("results", []):
+                      if res.get("level") == "error":
+                          errors.append((path, res.get("ruleId"), res.get("message", {}).get("text")))
+          if errors:
+              for e in errors:
+                  print("CODEQL ERROR:", e)
+              sys.exit(1)
+          print("OK: Zero CodeQL error-level findings.")
+          PY

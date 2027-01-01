@@ -3,9 +3,11 @@
 > Load this file **instead of** the full 1,000-line Constitution on routine turns. Open specific Constitution sections only when a task needs them (use the section index below).
 
 ## 1. One-paragraph thesis
+
 Enterprises suffer alert fatigue (73% had an outage from an ignored alert), AI agent sprawl (94% concerned), and ungoverned AI spend (two-thirds over budget). U-Instinctor replaces three separate products (dev auto-fixer, LLM gateway, self-healing ops) with **one** event spine: every signal → one CloudEvents v1 envelope → synchronous edge redaction → 3-stage noise gate → Pareto model router → OPA-governed action with a persisted rollback handle → hash-chained audit. Monetized open-core: free Rust edge daemon (trust) → Pro (\$19–29/mo) → Team (\$49–79/seat) → Enterprise (\$1.5k+/mo).
 
 ## 2. Ten invariants you must never break
+
 1. **Constitution authority** — `master_blueprint_U-Instinctor.md` wins; changes need an RFC (`docs/rfcs/`).
 2. **Zero-Bloat Stack & Write-Once Rust Core (`ADR-0002`, `ADR-0016`, `ADR-0017`, `ADR-0018`)** — Rust 1.82+ native core (`edge-redactor`, `audit-chain`, `policy-eval` Rego v1 `regorus`/WASM, `ast-slicer` `tree-sitter`, `edge-wal` SQLCipher + `moka`) powers the **zero-Docker `< 20 MB` Local-First `uinst` binary** AND binds into Node 22 / Fastify 5 via **`napi-rs` (`@uinst/native-core`)**. Cloud scale uses PG16 `FORCE RLS` + `pgvector`, Redis 7 hash-tagged Lua, NATS JetStream Leafnodes, OPA 1.0, Firecracker/gVisor, Next.js 15. Max `300 LOC/file`, `50 LOC/fn`, SDK-free `ProviderPort <= 250 LOC`.
 3. **Schema-first** — contracts in `schemas/` → `tests/contract/` → codegen. Never hand-edit generated code. v1 is additive-only.
@@ -18,13 +20,16 @@ Enterprises suffer alert fatigue (73% had an outage from an ignored alert), AI a
 10. **One ticket, one boundary per PR** — run `./scripts/verify_all.sh` before done.
 
 ## 3. Autonomy tiers
+
 `T0` observe/advise · `T1` shadow (default; 1-click accept) · `T2` allowlisted idempotent auto-exec with cooldown · `T3` signed human approval (TTL ≤ 15 min).
 
 ## 4. Current phase & three runtime modes
+
 - **Modes (`ADR-0016`):** `local` (Primary standalone `< 20 MB` binary, zero Docker, 100% offline/BYOK capable) → `hybrid` (code/secrets stay on laptop/VPC; scrubbed envelopes & audits sync via NATS Leafnode/mTLS) → `cloud` (multi-tenant regional SaaS cells `us-east | eu-central | ap-south`).
 - **Status:** **Phase 0 (Foundation)** complete on branch `feat/foundation-governance-agents-ci`. **Next: Master 6-Phase Build Plan (`PLAN.md`, tickets `T1.1` → `T6.5` in `tasks/`).**
 
 ## 5. Where things live
+
 | Need | Go to |
 | :--- | :--- |
 | **Broad North-Star Goal & `/goal` loop** | `GOAL.md`, `.agents/workflows/autonomous-goal-loop.md` |
@@ -44,6 +49,7 @@ Enterprises suffer alert fatigue (73% had an outage from an ignored alert), AI a
 | AI evals & model governance | `docs/ai/` |
 
 ## 6. Constitution section index (`master_blueprint_U-Instinctor.md`)
+
 | § | Topic | Approx. lines |
 | :-- | :--- | :--- |
 | 1.1–1.9 | Market, stack, pricing, tenancy, residency, RBAC, metering, autonomy | 10–111 |

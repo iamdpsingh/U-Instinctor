@@ -1,6 +1,7 @@
 # GOVERNANCE.md — Council, Decision Rights, Kill Criteria & Compliance Calendar
 
 ## 1. Decision rights (RACI)
+
 R = Responsible · A = Accountable · C = Consulted · I = Informed
 
 | Decision | Founder/CEO | CTO | Principal FDE | CFO | CISO | GC/IP | CAIO/RAI | CRO/PMM | CS |
@@ -18,6 +19,7 @@ R = Responsible · A = Accountable · C = Consulted · I = Informed
 > Solo-founder reality: until hires land, Dhruv Pratap Singh holds all "A" roles. AI role agents (`.agents/roles/`) provide the "C" perspectives and must be run for every A-level decision; their outputs are recorded in the PR/RFC.
 
 ## 2. Stage-gate funding & kill criteria (CTO/CFO)
+
 | Gate | Evidence required (`PLAN.md` Phases 1–6) | Kill / pivot trigger |
 | :--- | :--- | :--- |
 | G0 → Phase 1 | 10 problem interviews (devs + SREs) confirming P02/P22/P23 pain; trademark search clear | < 5/10 confirm willingness to pay ≥ \$19/mo → re-scope to Router-only |
@@ -29,6 +31,7 @@ R = Responsible · A = Accountable · C = Consulted · I = Informed
 Monthly: burn vs runway (target ≥ 18 months), CAC payback (< 12 months Team), NDR (target ≥ 120 % Team/Enterprise).
 
 ## 3. Compliance & statutory calendar (CS/GC — counsel to confirm for jurisdiction)
+
 | Cadence | Item |
 | :--- | :--- |
 | On incorporation | Founder IP assignment to company; trademark filings (Nice 9 & 42); domain registration |
@@ -39,6 +42,7 @@ Monthly: burn vs runway (target ≥ 18 months), CAC payback (< 12 months Team), 
 | Per incident | Post-incident review within 5 business days; regulator/customer notices per SECURITY.md |
 
 ## 4. Board resolution template (key hires, IP, OSS release)
+
 ```text
 RESOLVED THAT the Board approves <action> as described in <RFC/ADR id>,
 with budget not exceeding <amount>, subject to <conditions/kill criteria>,
@@ -47,6 +51,7 @@ Recorded: <date>, Quorum: <n>, Votes: For <n> / Against <n> / Abstain <n>.
 ```
 
 ## 5. AI governance
+
 - Model inventory and risk tiers: `docs/ai/model-inventory.md`. RAI harm taxonomy, red lines, and launch blocks: `docs/ai/ai-system-card.md`.
 - No model/prompt/routing change ships without the eval gates in `docs/ai/eval-spec.md`.
 - Red lines (launch blockers): training shared models on tenant data; any unredacted egress; any T3 action without signed approval; any cross-tenant retrieval.

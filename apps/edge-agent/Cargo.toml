@@ -1,0 +1,33 @@
+[package]
+name = "edge-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Standalone zero-Docker Local-First uinst CLI & UDS IPC daemon (T1.8, ADR-0016)"
+
+[[bin]]
+name = "uinst"
+path = "src/main.rs"
+
+[dependencies]
+ast-slicer = { path = "../../crates/ast-slicer" }
+axum.workspace = true
+chrono.workspace = true
+clap.workspace = true
+edge-redactor = { path = "../../crates/edge-redactor" }
+edge-wal = { path = "../../crates/edge-wal" }
+hex.workspace = true
+policy-eval = { path = "../../crates/policy-eval" }
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sysinfo.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

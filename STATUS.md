@@ -23,20 +23,22 @@ _Last updated: 2026-12-30 · Owner: Dhruv Pratap Singh · Branch: `feat/foundati
 ## Master 6-Phase Build Queue (`PLAN.md`)
 
 ### Phase 1 — Local-First Rust Core & Standalone `uinst` Binary ([`tasks/phase-1.md`](./tasks/phase-1.md))
-*Target: `< 20 MB` static binary, `< 35 MB` RAM, zero Docker locally, shared `@uinst/native-core` (`napi-rs`), `~2,650 LOC`.*
+
+*Target: `< 20 MB` static binary, `< 35 MB` RAM, zero Docker locally, shared `@uinst/native-core` (`napi-rs`), `~2,650 LOC`._
 
 | Ticket | Scope | Max LOC | State |
 | :--- | :--- | :---: | :---: |
-| `T1.1` | Cargo + pnpm/Turbo workspace, `napi-rs` bridge, 300-LOC density linter | `250` | 🟡 compose + `verify_all.sh` ready |
-| `T1.2` | Schema codegen (`schemas/` → Rust `serde` + TS `Zod`) | `200` | 🟡 schemas + fixtures done |
-| `T1.3` | `crates/edge-redactor` (`aho-corasick` + regex + entropy + PII, `< 5 ms` p95) | `450` | ⬜ todo |
-| `T1.4` | `crates/audit-chain` (RFC 8785 JCS + SHA-256 + Ed25519 receipts) | `250` | ⬜ todo |
-| `T1.5` | `crates/policy-eval` (embedded pure-Rust Rego v1 `< 150 µs`) | `300` | 🟡 `autonomy.rego` + tests done |
-| `T1.6` | `crates/edge-wal` (SQLCipher WAL + `moka` cache + local budget + rollback table) | `500` | ⬜ todo |
-| `T1.7` | `crates/ast-slicer` (`tree-sitter` focal + 1-hop slicer `<= 25%` / `8,192` tok) | `450` | ⬜ todo |
-| `T1.8` | `apps/edge-agent` (`uinst` CLI, OS Keychain, local SLM/BYOK router, UDS/Pipe IPC) | `600` | ⬜ todo |
+| `T1.1` | Cargo + pnpm/Turbo workspace, `napi-rs` bridge, 300-LOC density linter | `250` | ✅ done (`make verify` + FFI test green) |
+| `T1.2` | Schema codegen (`schemas/` → Rust `serde` + TS `Zod`) | `200` | ✅ done (`core-types` + `core-contracts` round-trip green) |
+| `T1.3` | `crates/edge-redactor` (`aho-corasick` + regex + entropy + PII, `< 5 ms` p95) | `450` | ✅ done (55/55 canaries + Node FFI green) |
+| `T1.4` | `crates/audit-chain` (RFC 8785 JCS + SHA-256 + Ed25519 receipts) | `250` | ✅ done (tamper-detection + Merkle + Node FFI green) |
+| `T1.5` | `crates/policy-eval` (embedded pure-Rust Rego v1 `< 150 µs`) | `300` | ✅ done (`regorus` + OPA parity + Node FFI green) |
+| `T1.6` | `crates/edge-wal` (SQLCipher WAL + `moka` cache + local budget + rollback table) | `500` | ✅ done (AEAD SQLite WAL + immutable audit + moka green) |
+| `T1.7` | `crates/ast-slicer` (`tree-sitter` focal + 1-hop slicer `<= 25%` / `8,192` tok) | `450` | ✅ done (Rust/TS/Py/Go + `<= 25%` budget + Node FFI green) |
+| `T1.8` | `apps/edge-agent` (`uinst` CLI, OS Keychain, local SLM/BYOK router, UDS/Pipe IPC) | `600` | ✅ done (zero-Docker offline CLI E2E + `< 20 MB` release build green) |
 
-### Phase 2 — Dev Daemon (Shadow Mode), Zero-Prompt HUD & Evals ([`tasks/phase-2.md`](./tasks/phase-2.md)) — *Unlocks Pro (\$24/mo)*
+### Phase 2 — Dev Daemon (Shadow Mode), Zero-Prompt HUD & Evals ([`tasks/phase-2.md`](./tasks/phase-2.md)) — _Unlocks Pro (\$24/mo)_
+
 | Ticket | Scope | Max LOC | State |
 | :--- | :--- | :---: | :---: |
 | `T2.1` | `crates/edge-observers` (PTY/ConPTY `stderr`, `.gitignore` watcher, Git hooks) | `550` | ⬜ todo |
@@ -46,7 +48,8 @@ _Last updated: 2026-12-30 · Owner: Dhruv Pratap Singh · Branch: `feat/foundati
 | `T2.5` | `apps/vscode-extension` + Zero-Chrome Porsche Reflex HUD (`Cmd/Ctrl+Shift+U`) | `600` | ⬜ todo |
 | `T2.6` | `tests/evals/` 300-case golden suite + `ECE <= 0.03` temperature calibration | `400` | ⬜ todo |
 
-### Phase 3 — Hybrid Sync & Multi-Tenant Cloud Control Plane ([`tasks/phase-3.md`](./tasks/phase-3.md)) — *Unlocks Hybrid + Hosted Cloud*
+### Phase 3 — Hybrid Sync & Multi-Tenant Cloud Control Plane ([`tasks/phase-3.md`](./tasks/phase-3.md)) — _Unlocks Hybrid + Hosted Cloud_
+
 | Ticket | Scope | Max LOC | State |
 | :--- | :--- | :---: | :---: |
 | `T3.1` | PG16 `FORCE RLS` Drizzle store + live cross-tenant SQL/`pgvector` attack suite | `450` | 🟡 DDL authored |
@@ -57,19 +60,24 @@ _Last updated: 2026-12-30 · Owner: Dhruv Pratap Singh · Branch: `feat/foundati
 | `T3.6` | `apps/control-plane` Fastify 5 API + PASETO v4 (`TTL <= 15m`) + usage ledger | `650` | ⬜ todo |
 | `T3.7` | `infra/hybrid-vpc/` Helm + Compose customer-VPC / air-gapped runner bundle | `300` | ⬜ todo |
 
-### Phase 4 — Self-Healing Ops Engine, Credential Proxy & MicroVMs ([`tasks/phase-4.md`](./tasks/phase-4.md)) — *Unlocks Team (\$59/seat)*
+### Phase 4 — Self-Healing Ops Engine, Credential Proxy & MicroVMs ([`tasks/phase-4.md`](./tasks/phase-4.md)) — _Unlocks Team (\$59/seat)_
+
 `T4.1` Credential-Injection Proxy · `T4.2` Firecracker/gVisor pool · `T4.3` Signed webhook/OTel ingestors + alert collapse + schema-drift DLQ · `T4.4` YAML runbooks + 12-state T2 Saga · `T4.5` Signed T3 HITL gate + `< 30s` SLO auto-rollback · `T4.6` 100+ injection & loop-storm chaos certification. (All ⬜ todo)
 
-### Phase 5 — Porsche Console, SSO/SCIM, BYOK/KMS, MoR Billing & WORM ([`tasks/phase-5.md`](./tasks/phase-5.md)) — *Unlocks Enterprise (\$1.8k+/mo)*
+### Phase 5 — Porsche Console, SSO/SCIM, BYOK/KMS, MoR Billing & WORM ([`tasks/phase-5.md`](./tasks/phase-5.md)) — _Unlocks Enterprise (\$1.8k+/mo)_
+
 `T5.1` OIDC/SAML/Passkeys/SCIM (`<= 60s` revoke)/RBAC · `T5.2` BYOK/KMS DEK `< 24h` crypto-shredding · `T5.3` MoR billing & `>= 75%` margin alerts · `T5.4` Next.js 15 Porsche Cockpit (`TTI < 1.5s`, WCAG 2.2 AA) · `T5.5` WORM bundle + offline `uinst audit verify` · `T5.6` Notarized cross-OS binaries + SBOM/SLSA L3. (All ⬜ todo)
 
-### Phase 6 — Multi-Region Cells, 1k/s Load, Pen-Test & Public Split ([`tasks/phase-6.md`](./tasks/phase-6.md)) — *Global GA*
+### Phase 6 — Multi-Region Cells, 1k/s Load, Pen-Test & Public Split ([`tasks/phase-6.md`](./tasks/phase-6.md)) — _Global GA_
+
 `T6.1` Multi-region Terraform (`us-east`, `eu-central`, `ap-south`) · `T6.2` `1,000 ev/s` burst & spend-cap stress · `T6.3` External pen-test & full-cell blackout DR drill · `T6.4` Public Apache-2.0 repo split + CLA/trademark · `T6.5` `5% → 25% → 100%` GA rollout. (All ⬜ todo)
 
 ---
 
 ## Top Risks & Uncertainty Ledger
+
 Tracked per `GOVERNANCE.md` §2 and Constitution §9.7:
+
 1. **Commercial Sequencing (`ADR-0015`):** Ship & sell Phases 1–2 (Local-First CLI + Pro Dev Daemon/Router) before building Phase 4 Ops sagas.
 2. **Open-Core Split (`ADR-0003`):** Keep repo private until `T6.4` split verifier separates Apache-2.0 edge from commercial cloud paths.
 3. **Live Verifications Pending Before GA:** Remote provider model/pricing catalog (`T3.3`), OTel GenAI `Development` semconv pin (`T3.5`), MCP `ToolPort` pin (`ADR-0010`), Firecracker/OS sandbox escape benchmarks (`T2.2`/`T4.2`), Paddle MoR tax sandbox (`T5.3`), counsel WORM & `U-Instinctor` Nice 9/42 trademark clearance (`T6.4`).

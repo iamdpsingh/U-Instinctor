@@ -6,6 +6,7 @@
 ---
 
 ## `T2.1` — Cross-OS Terminal, File & Git Observers (`crates/edge-observers`)
+
 - **Boundary:** `crates/edge-observers/`
 - **Max Non-Test LOC:** `<= 550 LOC`
 - **Traces:** `R-DEV-1`, `P02`, `P05`, `P12`, Constitution §6.5, §7
@@ -16,6 +17,7 @@
 - **Verification:** `cargo test -p edge-observers`
 
 ## `T2.2` — Detached Worktree & OS-Sandboxed Verifier (`packages/sandbox-runner` — Local Engine)
+
 - **Boundary:** `packages/sandbox-runner/`
 - **Max Non-Test LOC:** `<= 500 LOC`
 - **Traces:** `R-DEV-2`, `R-DEV-3`, `P06`, `P09`, `P30`, `P45`, `P55`, Constitution §7, §8.1
@@ -26,6 +28,7 @@
 - **Verification:** `pnpm --filter @uinst/sandbox-runner test` (verifies outbound network call fails closed inside worktree)
 
 ## `T2.3` — Dev Daemon 13-State Shadow Patch Engine (`packs/dev-daemon`)
+
 - **Boundary:** `packs/dev-daemon/`
 - **Max Non-Test LOC:** `<= 450 LOC`
 - **Traces:** `R-DEV-3`, `R-DEV-4`, `P16`, `P30`, `P50`, `P55`, `P60`, Constitution §5.10A
@@ -35,6 +38,7 @@
 - **Verification:** `pnpm --filter @uinst/pack-dev-daemon test` (proves active working tree is byte-untouched until Apply and restored byte-exact on Undo)
 
 ## `T2.4` — Zero-Prompt Context Slicer & Intent Pipeline (`packs/zero-prompt-router`)
+
 - **Boundary:** `packs/zero-prompt-router/`
 - **Max Non-Test LOC:** `<= 400 LOC`
 - **Traces:** `P20`, `P23`, `P24`, Constitution §6.6, §7
@@ -45,6 +49,7 @@
 - **Verification:** `pnpm --filter @uinst/pack-zero-prompt test`
 
 ## `T2.5` — VS Code Extension & Zero-Chrome Porsche Reflex HUD (`apps/vscode-extension`)
+
 - **Boundary:** `apps/vscode-extension/`
 - **Max Non-Test LOC:** `<= 600 LOC`
 - **Traces:** `P40`, `P60`, `DESIGN.md`, Constitution §5.7, §10
@@ -54,6 +59,7 @@
 - **Verification:** `pnpm --filter uinst-vscode test`
 
 ## `T2.6` — Golden Evaluation Suite v1 & Temperature Calibration (`tests/evals/`)
+
 - **Boundary:** `tests/evals/`
 - **Max Non-Test LOC:** `<= 400 LOC` (+ `golden_v1.jsonl` & `calibration_v1.jsonl` fixtures)
 - **Traces:** `R-RTR-3`, `P37`, `P54`, `docs/ai/eval-spec.md`, Constitution §3.2, §3.5

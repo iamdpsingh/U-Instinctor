@@ -1,0 +1,13 @@
+{
+  "name": "@uinst/native-core",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "TypeScript wrapper for uinst-native-bridge (Rust napi-rs native core, ADR-0017)",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "scripts": {
+    "build": "echo '@uinst/native-core wrapper ready (cargo build -p uinst-native-bridge builds .node binary)'",
+    "test": "node --test test/native-core.test.mjs"
+  }
+}

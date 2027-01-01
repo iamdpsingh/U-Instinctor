@@ -3,6 +3,7 @@
 > Engine first, cockpit last. UI work starts in Phase 4 (console) / Phase 2 (HUD, VS Code). These tokens are binding when it does.
 
 ## Principles
+
 1. **Zero decorative clutter** — every pixel conveys state or affords an action.
 2. **Sub-150 ms responsiveness** — optimistic UI only for reversible actions.
 3. **Driver control over autonomy** — autonomy dial, kill switch, and Undo always reachable by keyboard.
@@ -10,6 +11,7 @@
 5. **Never steal focus** while the user is typing.
 
 ## Tokens
+
 | Token | Dark | Light |
 | :--- | :--- | :--- |
 | `color.bg.canvas` (Deep Carbon) | `#0B0D10` | `#F8F9FA` |
@@ -28,6 +30,7 @@ Status colors are **semantic only** (observing / shadow-ready / circuit-tripped)
 - **Accessibility:** WCAG 2.2 AA in both themes; 100 % keyboard flows for HUD, T3 approvals, audit; ARIA live regions for streaming results; visible focus rings (2 px `accent.pulse`).
 
 ## Surfaces
+
 1. **Reflex HUD** (`Cmd/Ctrl+Shift+U`): Root cause → diff/answer → action bar `[Enter] Apply · [P] Open PR · [Esc] Dismiss · [Z] Undo` → telemetry footer.
 2. **CLI `uinst`:** high-contrast ANSI, no ASCII art, `--json` on every command for scripting.
 3. **VS Code:** CodeLens, ghost-diff decorations, status pulse (Emerald/Amber/Crimson).

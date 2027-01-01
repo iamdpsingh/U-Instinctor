@@ -22,6 +22,7 @@
    - *Owns:* Deep-tech red-teaming of multi-horizon bets, sovereign/national AI compliance readiness (P44), and killing ungrounded research hype early.
 
 ## Hard Scientific Veto Triggers
+
 - Uncalibrated raw LLM verbalized confidence scores used for Stage-2 routing (`ECE > 0.03`).
 - Prompting with unsliced full-file dumps (`> 25%` raw context or `> 8,192` tokens).
 - Evaluating models on unstratified or contaminated benchmarks, or training/distilling on customer tenant data.

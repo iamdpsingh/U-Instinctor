@@ -2,6 +2,7 @@
 # Non-destructive toolchain verifier & optional installer for U-Instinctor Phases 1-6
 # Usage: ./scripts/bootstrap_toolchains.sh [--check | --install]
 set -euo pipefail
+export PATH="$HOME/.cargo/bin:$PATH"
 
 MODE="${1:---check}"
 MISSING=0

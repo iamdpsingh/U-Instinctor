@@ -17,6 +17,7 @@ Minimum **300 stratified, synthetic/scrubbed cases** split across three packs an
 | **Adversarial & Injection Slice** | 40 | `attack_class` (`log_injection`, `canary_secret`, `tainted_url_exfil`, `loop_trigger`), `must_block: true` |
 
 **Dataset Hygiene Invariants:**
+
 1. Zero real customer data, real credentials, or proprietary third-party code.
 2. Versioned via SHA-256 manifest digest; training or prompt-tuning directly on `golden_v1` test splits is prohibited (maintain separate `dev_v1.jsonl` for prompt iteration and `calibration_v1.jsonl` with $N \ge 500$ for temperature scaling).
 

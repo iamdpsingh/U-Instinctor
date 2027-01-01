@@ -1,16 +1,19 @@
 # SECURITY.md — Security Policy
 
 ## 1. Reporting a vulnerability
+
 - **Do not open public issues** for security problems.
-- Email **dhruvpratapsingh30.official2.o@gmail.com** with subject `[U-Instinctor SECURITY]`, or use GitHub **Private Vulnerability Reporting** once the repository is hosted.
+- Email **<dhruvpratapsingh30.official2.o@gmail.com>** with subject `[U-Instinctor SECURITY]`, or use GitHub **Private Vulnerability Reporting** once the repository is hosted.
 - Include: affected component/version, reproduction steps, impact, and any proof-of-concept (use synthetic data only).
 - **SLAs:** acknowledge ≤ 2 business days · triage + CVSS ≤ 5 business days · fix target: Critical 7 days, High 30 days, Medium 90 days · coordinated disclosure ≤ 90 days.
 - Safe harbor: good-faith research that respects this policy, avoids privacy violations and service disruption, and does not access other tenants' data will not be pursued legally.
 
 ## 2. Supported versions
+
 Pre-release (Phase 0–1): only `main` receives fixes. From GA: latest minor + previous minor.
 
 ## 3. Security architecture summary
+
 | Boundary | Control | Constitution |
 | :--- | :--- | :--- |
 | Laptop/VPC → anything | Synchronous Rust `edge-redactor` (regex + entropy ≥ 4.5 + PII), fail-closed digest | §6.2 |
@@ -26,6 +29,7 @@ Pre-release (Phase 0–1): only `main` receives fixes. From GA: latest minor + p
 Full STRIDE threat model: [`docs/security/threat-model.md`](./docs/security/threat-model.md). OWASP LLM + Agentic 2026 mapping: Constitution §8.4 and [`docs/security/owasp-2026-controls.md`](./docs/security/owasp-2026-controls.md).
 
 ## 4. Secure development requirements
+
 - Secrets: never in code, fixtures, logs, or CI output. Local `.env` is git-ignored; `.env.example` holds names only. `gitleaks` runs in pre-commit and CI.
 - Dependencies: lockfiles committed; `cargo-deny`/`cargo audit`, `pnpm audit`, OSV + Trivy in CI; license allowlist (LICENSING.md §3).
 - Supply chain: GitHub Actions least-privilege; SHA pinning before public release; SBOM (CycloneDX) + build provenance attestation on release.
@@ -34,4 +38,5 @@ Full STRIDE threat model: [`docs/security/threat-model.md`](./docs/security/thre
 - Security test suite (`tests/security/`) runs on every PR; any failure is a hard stop.
 
 ## 5. Incident response
+
 Runbook: [`docs/runbooks/incident-response.md`](./docs/runbooks/incident-response.md). Severity: SEV1 (cross-tenant exposure, secret leak, RCE) → owner paged immediately, global kill switch to T0, customer notice per contract/law (GDPR 72 h, India CERT-In 6 h for reportable incidents — counsel to confirm).

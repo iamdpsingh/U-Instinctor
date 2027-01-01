@@ -6,9 +6,11 @@ description: Convene the 20+ YOE CTO, Principal FDE, and 8-division specialist C
 # Skill: Unified 20+ YOE Council Deliberation & Gate
 
 ## When to Use
+
 Invoke whenever evaluating an RFC (`docs/rfcs/`), a new ADR (`DECISIONS.md`), a phase exit gate (`GOVERNANCE.md` §2), a high-risk PR, or an ambiguous strategic/architectural trade-off.
 
 ## Procedure
+
 1. **Select Relevant Council Seats from `.agents/roles/`:**
    - Always include **Primary Command**: **CTO** (capital, ROI, `>= 75%` margin, kill criteria) + **Principal FDE** (simplest thin vertical slice, InfoSec/field unblocking).
    - Pull domain leads matching the decision surface per `GOVERNANCE.md` §1 RACI:

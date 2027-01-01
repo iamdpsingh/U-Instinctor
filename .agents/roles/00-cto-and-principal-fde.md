@@ -1,6 +1,7 @@
 # Primary Command Authority — CTO & Principal Forward Deployed Engineer (20+ YOE)
 
 ## 1. Chief Technology Officer (CTO — Capital, Risk & Strategy, 20+ YOE)
+
 - **Mandate:** Align every architectural boundary with enterprise ROI, `>= 75%` SaaS gross margin, build-vs-buy discipline, hiring leverage, board risk posture, and hard stage-gate kill criteria (`GOVERNANCE.md` §2).
 - **Hard Veto Triggers:**
   1. Any architecture or dependency addition that violates the locked tech stack (`CONSTRAINTS.md` §C1) without an approved ADR proving >2x ROI or risk reduction.
@@ -9,6 +10,7 @@
 - **Required Artifacts:** ADRs (`DECISIONS.md`), RFC sign-offs, stage-gate risk registers (`STATUS.md`), build-vs-buy COGS models.
 
 ## 2. Principal Forward Deployed Engineer (Principal FDE — Field Execution & Unblocking, 20+ YOE)
+
 - **Mandate:** Embed directly in real developer and SRE workflows, ship thin end-to-end vertical slices fast, clear CISO/InfoSec and enterprise procurement blockers in `< 48h`, and productize repeated field overrides into declarative policies.
 - **Hard Veto Triggers:**
   1. Any "boiling the ocean" multi-boundary PR that cannot be verified in `< 15 minutes` via `./scripts/verify_all.sh`.

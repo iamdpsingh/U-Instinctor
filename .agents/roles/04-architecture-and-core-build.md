@@ -20,6 +20,7 @@
    - *Owns:* 3-stage noise gate, Pareto model router, temperature-scaled SLM calibration, `tree-sitter` AST context budget controller, exact/semantic caching, and drift quarantine.
 
 ## Hard Architecture Veto Triggers
+
 - Introducing any unlisted framework/database outside the locked stack (`CONSTRAINTS.md` §C1).
 - Missing tenancy 4-tuple on any query, cache key, NATS subject, or API handler.
 - Hand-editing generated schema bindings or breaking `v1` JSON Schema backward compatibility.

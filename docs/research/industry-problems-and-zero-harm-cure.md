@@ -11,6 +11,7 @@
 Across 2025–2026 empirical industry studies, enterprises do **not** suffer from a shortage of AI tools—**90%+ of engineers and 96% of organizations already use AI**—yet software delivery stability, review queues, security breaches, and cloud AI budgets are actively deteriorating.
 
 Why? Because first-generation AI coding bots, LLM gateways, and AIOps self-healers **solve a local symptom by creating a systemic new problem**:
+
 - AI PR bots speed up typing, **creating a 2x PR review bottleneck and plausible "fake-fix" bugs**.
 - Cloud LLM gateways centralize routing, **creating a 50–300ms TTFT latency tax, a master-API-key honeypot, and retry-storm bill shocks**.
 - Autonomous AIOps agents auto-restart services, **creating infinite feedback restart storms and cascading outages on drifted infrastructure**.

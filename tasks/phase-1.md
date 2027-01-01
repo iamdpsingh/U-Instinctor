@@ -6,6 +6,7 @@
 ---
 
 ## `T1.1` — Polyglot Monorepo, `napi-rs` Native Bridge & Anti-Bloat Lint Gate
+
 - **Boundary:** Root workspace (`Cargo.toml`, `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, `crates/native-bridge/`)
 - **Max Non-Test LOC:** `<= 250 LOC`
 - **Traces:** `P09`, `P40`, `ADR-0017`, `ADR-0018`
@@ -16,6 +17,7 @@
 - **Verification:** `cargo check --workspace && pnpm turbo run build lint test && ./scripts/verify_all.sh`
 
 ## `T1.2` — Schema-First Codegen (`schemas/` → Rust `serde` + TypeScript `Zod`)
+
 - **Boundary:** `scripts/codegen_schemas.sh`, `crates/core-types/`, `packages/core-contracts/`
 - **Max Non-Test LOC:** `<= 200 LOC` (generator script; generated files marked read-only header)
 - **Traces:** `R-CORE-1`, `P07`, `P48`, `P54`
@@ -25,6 +27,7 @@
 - **Verification:** `./scripts/codegen_schemas.sh && git diff --exit-code && cargo test -p core-types && pnpm --filter @uinst/core-contracts test`
 
 ## `T1.3` — Sub-5ms Fail-Closed Edge Redactor (`crates/edge-redactor`)
+
 - **Boundary:** `crates/edge-redactor/` (+ `@uinst/native-core` binding)
 - **Max Non-Test LOC:** `<= 450 LOC`
 - **Traces:** `R-RED-1..4`, `P08`, `P24`, OWASP `LLM02`/`LLM08`
@@ -36,6 +39,7 @@
 - **Verification:** `cargo test -p edge-redactor`
 
 ## `T1.4` — RFC 8785 JCS Cryptographic Audit Chain (`crates/audit-chain`)
+
 - **Boundary:** `crates/audit-chain/` (+ `@uinst/native-core` binding)
 - **Max Non-Test LOC:** `<= 250 LOC`
 - **Traces:** `R-AUD-1`, `P19`, `P49`, `ADR-0007`
@@ -45,6 +49,7 @@
 - **Verification:** `cargo test -p audit-chain`
 
 ## `T1.5` — Embedded Pure-Rust Rego v1 Policy Evaluator (`crates/policy-eval`)
+
 - **Boundary:** `crates/policy-eval/` (+ `@uinst/native-core` binding)
 - **Max Non-Test LOC:** `<= 300 LOC`
 - **Traces:** `R-POL-1`, `P28`, `P41`, `ADR-0005`, `ADR-0016`, `ADR-0017`
@@ -54,6 +59,7 @@
 - **Verification:** `cargo test -p policy-eval`
 
 ## `T1.6` — Encrypted Local SQLCipher WAL, Lock-Free Cache & Budget Ledger (`crates/edge-wal`)
+
 - **Boundary:** `crates/edge-wal/`
 - **Max Non-Test LOC:** `<= 500 LOC`
 - **Traces:** `R-CORE-2`, `R-CORE-5`, `R-CORE-6`, `P22`, `P53`
@@ -64,6 +70,7 @@
 - **Verification:** `cargo test -p edge-wal`
 
 ## `T1.7` — `tree-sitter` Causal AST Context Slicer (`crates/ast-slicer`)
+
 - **Boundary:** `crates/ast-slicer/` (+ `@uinst/native-core` binding)
 - **Max Non-Test LOC:** `<= 450 LOC`
 - **Traces:** `R-RTR-4`, `P20`, `P47`, Constitution §3.3
@@ -73,6 +80,7 @@
 - **Verification:** `cargo test -p ast-slicer`
 
 ## `T1.8` — Standalone Local-First `uinst` Binary & IPC Daemon (`apps/edge-agent`)
+
 - **Boundary:** `apps/edge-agent/`
 - **Max Non-Test LOC:** `<= 600 LOC`
 - **Traces:** `P39`, `P40`, `P56`, `ADR-0016`, Constitution §5.7, §7, §10.1

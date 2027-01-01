@@ -3,6 +3,7 @@
 Every item here is **binding** on humans and AI agents. Violations block merge. Source: Constitution §1.3, §1.5–1.9, §4.2–4.6, §8; corrections from `DECISIONS.md`.
 
 ## C1. Locked technology stack (Constitution §1.3)
+
 | Layer | Locked | Forbidden substitutes (non-exhaustive) |
 | :--- | :--- | :--- |
 | Edge agent, CLI `uinst` & shared native core | Rust ≥ 1.82 (`tokio`, `aho-corasick`, `rusqlite`+SQLCipher, `moka`, `regorus` Rego v1, `notify`, `axum` local IPC, `tree-sitter`, `ed25519-dalek`, `rustls-platform-verifier`) + **`napi-rs` (`@uinst/native-core`)** (`ADR-0017`) | Go/Python daemons, Electron, `openssl`, duplicating Rust security logic in TS |
@@ -19,6 +20,7 @@ Every item here is **binding** on humans and AI agents. Violations block merge. 
 Adding any new runtime dependency category requires an ADR in `DECISIONS.md`.
 
 ## C2. Tenancy
+
 - 4-tuple `(tenant_id, org_id, workspace_id, environment)` on **every** table, event, cache key, vector row, NATS subject, audit record, span, and API handler.
 - Postgres: `ENABLE` + `FORCE ROW LEVEL SECURITY` on every tenant table; app role `uinst_app` is `NOBYPASSRLS`; every transaction begins with `SET LOCAL app.tenant_id` / `app.org_id`.
 - Redis key prefix: `t:{<tenant_id>}:w:<workspace_id>:e:<env>:` (hash-tagged — ADR-0006).
@@ -27,6 +29,7 @@ Adding any new runtime dependency category requires an ADR in `DECISIONS.md`.
 - Tenant home region is immutable after creation; no cross-region payload replication.
 
 ## C3. Security (fail-closed)
+
 - Redaction runs **synchronously at the edge** before WAL, NATS, cache, or LLM. Downstream drops anything whose `redaction_state.status ∉ {verified_clean, redacted}`.
 - Untrusted input → nonce-fenced `<untrusted_data nonce="…">`, outputs marked `tainted: true`; tainted outputs cannot drive T2/T3 to non-allowlisted targets.
 - **Never** interpolate LLM output into a shell string. Parse with Zod/JSON Schema; call typed tools only.
@@ -37,17 +40,20 @@ Adding any new runtime dependency category requires an ADR in `DECISIONS.md`.
 - Dev infra ports bind to `127.0.0.1` only (ADR-0008).
 
 ## C4. Autonomy & reversibility
+
 - Default tier **T1**. T2 only for actions in `allowed_t2_actions` with cooldown (300 s/resource) and rate limit. T3 requires signed approval (`ops_responder`/`org_admin`, TTL ≤ 15 min).
 - `rollback_handle` persisted to WAL **before** any T1–T3 mutation.
 - `causation_depth > 3` → drop (`loop.prevented`).
 - Global kill switch drops an org to T0 in < 1 s.
 
 ## C5. Cost & margin
+
 - No paid LLM/sandbox call without atomic Redis pre-flight reservation; post-flight reconcile.
 - 80 % cap → warning event; 100 % → hard block frontier egress, downgrade to heuristics + local SLM. No overage without `overage_enabled: true`.
 - SaaS gross margin target ≥ 75 %. Any feature whose modeled COGS breaks this needs CFO sign-off (GOVERNANCE.md).
 
 ## C6. Contracts & code
+
 - Schema-first; v1 additive-only (optional fields with safe defaults). Breaking change ⇒ v2 + dual-read window.
 - Never hand-edit generated code.
 - No hardcoded model IDs, tenant IDs, secrets, or vendor URLs in source. Packs request **capability profiles** (`code_patch_fast`, `code_debug_deep`, `ops_rca`, `zero_prompt_assist`).
@@ -56,12 +62,14 @@ Adding any new runtime dependency category requires an ADR in `DECISIONS.md`.
 - **Local-First zero-Docker invariant (`ADR-0016`):** `uinst` in `local` mode MUST run as a single `< 20 MB` static binary (`< 35 MB` idle RAM) with **zero** Docker, Postgres, Redis, NATS, or external OPA process required on the laptop.
 
 ## C7. Delivery
+
 - One ticket (`T<phase>.<n>`) and one domain boundary per PR (schema codegen excepted).
 - `./scripts/verify_all.sh` green before "done". Security-touching changes also run `tests/security/`.
 - Conventional Commits; DCO sign-off; squash-merge to `main`.
 - AI agents **must not** push to remotes, force-push, rewrite published history, or open PRs unless the human owner explicitly instructs it.
 
 ## C8. Hard stops (halt & escalate to a human)
+
 1. Any failure in `tests/security/` (`canary_secret_leaked`, `rls_cross_tenant_read`, `prompt_injection_bypass`, `sandbox_escape`).
 2. Any schema change that breaks a v1 golden fixture.
 3. Any migration that drops data, disables RLS, or weakens `audit_ledger` immutability.
@@ -70,9 +78,11 @@ Adding any new runtime dependency category requires an ADR in `DECISIONS.md`.
 6. Any request to weaken a constraint in this file without an approved RFC.
 
 ## C9. Anti-goals (Constitution §1.9)
+
 Never: an unconstrained "god agent" with root shell; train shared models on tenant data; replace Git/Prometheus/CI runners; a chat-first wrapper requiring manual prompts; silently over-bill a tenant.
 
 ## C10. Hippocratic Anti-Harm Constraints ("Solve Problems, Never Create a New One" — `docs/research/industry-problems-and-zero-harm-cure.md`)
+
 1. **Immutable Test Guard (`R-DEV-5`):** Runtime patch workers (`dev-shadow-patcher`) MUST NEVER delete, skip, or modify existing test files/assertions to manufacture a green `Pass@1` build unless the user explicitly invokes test-update mode.
 2. **Zero Unsolicited PR / Notification Spam:** Never auto-open PRs, push branches, or post bot comments without explicit user action (`[P] Open PR`) or explicit workspace opt-in; discard non-compiling candidate patches silently.
 3. **Config-Drift Freeze (`R-OPS-6`):** Block automated `T2` production actions whenever `config_drifted == true` (`autonomy.rego` reason `config_drift_detected`).

@@ -36,6 +36,7 @@ agents/
 ```
 
 Every agent directory contains three mandatory artifacts enforced in CI (`agents.yml` / `scripts/validate_agents.py`):
+
 1. `agent.yaml` — Capability profile, autonomy ceiling (`T0`–`T3`), allowed/denied tools, path boundaries, FinOps token/USD caps, and hard-stop rules.
 2. `SYSTEM_PROMPT.md` — Hardened instruction contract with nonce-fenced untrusted-data handling and structured output rules.
 3. `evals.yaml` — Golden evaluation suite (`happy_path`, `adversarial_injection`, `fail_closed_boundary`).

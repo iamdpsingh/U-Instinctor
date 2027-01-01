@@ -1,0 +1,19 @@
+[package]
+name = "edge-redactor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Sub-5ms fail-closed synchronous secret, Shannon entropy & PII edge scrubber (T1.3, OWASP LLM02)"
+
+[dependencies]
+hex.workspace = true
+regex.workspace = true
+serde.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

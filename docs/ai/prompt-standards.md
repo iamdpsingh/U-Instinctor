@@ -13,11 +13,13 @@ Prompts in U-Instinctor are **compiled security boundaries**, never ad-hoc f-str
    - Generate a fresh CSPRNG 128-bit hex nonce per request: `nonce = crypto.randomBytes(16).toString("hex")`.
    - Strip or escape any pre-existing closing tag substring matching the nonce inside the raw text.
    - Wrap every external log, `stderr_tail`, webhook sample, PR comment, or file slice:
+
      ```xml
      <untrusted_data nonce="9f86d081884c7d659a2feaa0c55ad015" source="ops.webhook.anomaly" redaction="redacted">
      ...scrubbed payload...
      </untrusted_data>
      ```
+
 4. **Structured Response Schema Enforcement:** Use provider-native constrained decoding / strict JSON Schema mode AND re-validate the returned payload through our local Zod / Draft 2020-12 validator before any field is read.
 
 ## 2. Taint Tracking Law
@@ -31,6 +33,7 @@ Prompts in U-Instinctor are **compiled security boundaries**, never ad-hoc f-str
 ## 3. Deterministic AST Context Slicing Budget (`<= 25%` & `<= 8,192` Tokens)
 
 Before calling Stage 2 or Stage 3:
+
 1. **Redaction First:** Verify `redaction_state.status in {"verified_clean", "redacted"}`. Abort immediately otherwise.
 2. **AST Focal Extraction (`tree-sitter`):**
    - Locate enclosing function/method/impl block around the stack frame line or cursor (`depth = 0`).

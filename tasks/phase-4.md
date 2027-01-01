@@ -6,6 +6,7 @@
 ---
 
 ## `T4.1` — Out-of-Band Credential-Injection Proxy (`apps/credential-proxy`)
+
 - **Boundary:** `apps/credential-proxy/`
 - **Max Non-Test LOC:** `<= 350 LOC`
 - **Traces:** `P51`, OWASP `ASI03`, Constitution §4.6
@@ -15,6 +16,7 @@
 - **Verification:** `cargo test -p credential-proxy` (or `pnpm --filter @uinst/credential-proxy test`)
 
 ## `T4.2` — Firecracker microVM / gVisor Cloud Sandbox Pool (`packages/sandbox-runner` — Cloud Engine)
+
 - **Boundary:** `packages/sandbox-runner/src/cloud/`
 - **Max Non-Test LOC:** `<= 500 LOC`
 - **Traces:** `P45`, OWASP `ASI04`/`ASI05`, Constitution §8.1
@@ -24,6 +26,7 @@
 - **Verification:** `pnpm --filter @uinst/sandbox-runner test:escape`
 
 ## `T4.3` — Signed Ops Ingestors, Causal Alert Correlator & Schema-Drift Quarantine
+
 - **Boundary:** `packs/self-healing-ops/src/ingest/`
 - **Max Non-Test LOC:** `<= 550 LOC`
 - **Traces:** `R-OPS-1`, `R-OPS-2`, `R-OPS-5`, `P01`, `P03`, `P10`, `P11`, `P14`, `P15`, `P18`
@@ -34,6 +37,7 @@
 - **Verification:** `pnpm --filter @uinst/pack-self-healing-ops test:ingest`
 
 ## `T4.4` — Declarative YAML Runbook Matcher & 12-State Saga Executor
+
 - **Boundary:** `packs/self-healing-ops/src/saga/`
 - **Max Non-Test LOC:** `<= 550 LOC`
 - **Traces:** `R-OPS-3`, `R-OPS-4`, `P04`, `P28`, `P38`, `P42`, `P52`, Constitution §5.10B, §6.7
@@ -44,6 +48,7 @@
 - **Verification:** `pnpm --filter @uinst/pack-self-healing-ops test:saga`
 
 ## `T4.5` — Signed `T3` HITL Approval Gate & `< 30s` Automatic SLO Rollback
+
 - **Boundary:** `packs/self-healing-ops/src/t3-and-verify/`
 - **Max Non-Test LOC:** `<= 450 LOC`
 - **Traces:** `R-OPS-3`, `R-OPS-4`, `P16`, `P28`, OWASP `ASI09`, Constitution §1.9, §5.10B
@@ -53,6 +58,7 @@
 - **Verification:** `pnpm --filter @uinst/pack-self-healing-ops test:rollback`
 
 ## `T4.6` — Full Chaos & Adversarial Prompt-Injection Red-Team Suite
+
 - **Boundary:** `tests/chaos/`, `tests/security/prompt_injection/`
 - **Max Non-Test LOC:** `<= 500 LOC`
 - **Traces:** `P27`, `P38`, `P42`, `P59`, Constitution §2.4, §9.3

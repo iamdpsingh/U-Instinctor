@@ -23,6 +23,7 @@
 6. **Breach Notification:** Confirmed unauthorized access to Customer Data notified without undue delay and **no later than 24 hours** (supporting Controller's 72h GDPR / 6h CERT-In obligations).
 
 ## 3. Technical & Organizational Security Measures (TOMs Exhibit — CISO)
+
 - **Tenant Isolation:** PostgreSQL 16 `FORCE ROW LEVEL SECURITY` (`NOBYPASSRLS`), `{tenant_id}` isolated Redis namespaces, per-tenant AES-256-GCM KMS DEKs (BYOK supported).
 - **Execution Isolation:** Firecracker microVMs / gVisor rootless sandboxes with read-only rootfs, `network_egress: deny_all`, and out-of-band Credential-Injection Proxy (zero secrets in worker memory).
 - **Auditability:** Tamper-evident RFC 8785 JCS SHA-256 hash-chained `audit_ledger` with WORM export and offline `uinst audit verify` tooling.

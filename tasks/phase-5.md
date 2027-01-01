@@ -6,6 +6,7 @@
 ---
 
 ## `T5.1` — Enterprise OIDC/SAML SSO, Passkeys, SCIM 2.0 & 5-Role RBAC
+
 - **Boundary:** `apps/control-plane/src/auth/`
 - **Max Non-Test LOC:** `<= 500 LOC`
 - **Traces:** `R-ID-1`, `R-ID-2`, OWASP `ASI03`, Constitution §1.7
@@ -16,6 +17,7 @@
 - **Verification:** `pnpm --filter @uinst/control-plane test:auth`
 
 ## `T5.2` — BYOK / Cloud KMS Envelope Encryption & `< 24h` Crypto-Shredding
+
 - **Boundary:** `packages/kms-vault/`
 - **Max Non-Test LOC:** `<= 400 LOC`
 - **Traces:** `R-RES-1`, `P36`, `P58`, Constitution §1.6
@@ -25,6 +27,7 @@
 - **Verification:** `pnpm --filter @uinst/kms-vault test` (verifies revoked KMS key renders ciphertext undecryptable immediately)
 
 ## `T5.3` — Merchant of Record Global Billing & `>= 75%` Margin Guardrails
+
 - **Boundary:** `apps/control-plane/src/billing/`
 - **Max Non-Test LOC:** `<= 400 LOC`
 - **Traces:** `R-BIL-1`, `R-BIL-2`, `P22`, `P35`, `ADR-0014`, Constitution §1.4, §1.8
@@ -34,6 +37,7 @@
 - **Verification:** `pnpm --filter @uinst/control-plane test:billing`
 
 ## `T5.4` — Next.js 15 Enterprise Porsche Cockpit (`apps/console-web`)
+
 - **Boundary:** `apps/console-web/`
 - **Max Non-Test LOC:** `<= 1,400 LOC`
 - **Traces:** `P31`, `P60`, OWASP `ASI09`/`ASI10`, `DESIGN.md`, Constitution §10
@@ -44,6 +48,7 @@
 - **Verification:** `pnpm --filter @uinst/console-web test && pnpm --filter @uinst/console-web test:e2e`
 
 ## `T5.5` — WORM Compliance Export Bundle & Standalone Offline Audit Verifier
+
 - **Boundary:** `packages/audit-ledger/src/worm/`, `apps/edge-agent/src/cmd/audit_verify.rs`
 - **Max Non-Test LOC:** `<= 300 LOC`
 - **Traces:** `P19`, `P36`, `P49`, Constitution §5.3, §9.7
@@ -53,6 +58,7 @@
 - **Verification:** `cargo test -p edge-agent audit_verify && pnpm --filter @uinst/audit-ledger test:worm`
 
 ## `T5.6` — Signed Cross-OS Binaries, Package Managers, SBOM & SLSA L3 Release
+
 - **Boundary:** `.github/workflows/release.yml`, `scripts/package_release.sh`
 - **Max Non-Test LOC:** `<= 250 LOC`
 - **Traces:** `P40`, `ADR-0013`, `ADR-0018`

@@ -1,0 +1,12 @@
+{
+  "name": "@uinst/core-contracts",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Schema-first generated TypeScript types & runtime validators from schemas/*.schema.json (T1.2)",
+  "type": "module",
+  "main": "./src/generated/index.mjs",
+  "types": "./src/generated/index.d.ts",
+  "scripts": {
+    "test": "node --test test/contracts.test.mjs"
+  }
+}
