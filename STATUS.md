@@ -28,7 +28,7 @@ _Last updated: 2026-12-30 · Owner: Dhruv Pratap Singh · Branch: `feat/foundati
 | Ticket | Scope | Max LOC | State |
 | :--- | :--- | :---: | :---: |
 | `T1.1` | Cargo + pnpm/Turbo workspace, `napi-rs` bridge, 300-LOC density linter | `250` | ✅ done (`make verify` + FFI test green) |
-| `T1.2` | Schema codegen (`schemas/` → Rust `serde` + TS `Zod`) | `200` | 🟡 schemas + fixtures done |
+| `T1.2` | Schema codegen (`schemas/` → Rust `serde` + TS `Zod`) | `200` | ✅ done (`core-types` + `core-contracts` round-trip green) |
 | `T1.3` | `crates/edge-redactor` (`aho-corasick` + regex + entropy + PII, `< 5 ms` p95) | `450` | ⬜ todo |
 | `T1.4` | `crates/audit-chain` (RFC 8785 JCS + SHA-256 + Ed25519 receipts) | `250` | ⬜ todo |
 | `T1.5` | `crates/policy-eval` (embedded pure-Rust Rego v1 `< 150 µs`) | `300` | 🟡 `autonomy.rego` + tests done |

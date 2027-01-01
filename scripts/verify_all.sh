@@ -12,8 +12,11 @@ python3 scripts/validate_docs.py
 echo "==> [2/7] Portable multi-agent manifests, workspace skills/roles & GitHub workflow security"
 python3 scripts/validate_agents.py
 
-echo "==> [3/7] Schema-first Draft 2020-12 contracts & golden fixtures"
+echo "==> [3/7] Schema-first Draft 2020-12 contracts, golden fixtures & codegen parity"
 python3 tests/contract/test_schemas.py
+if [[ -x "scripts/codegen_schemas.sh" ]]; then
+  ./scripts/codegen_schemas.sh
+fi
 
 echo "==> [4/7] Static & cross-artifact security invariants (SQL FORCE RLS, OPA Rego v1, Redis Lua hash-tags, 300-LOC gate, audit chain)"
 python3 tests/security/test_static_invariants.py
