@@ -12,6 +12,12 @@ importers:
 
   packages/ai-router: {}
 
+  packages/audit-ledger:
+    dependencies:
+      '@uinst/native-core':
+        specifier: workspace:*
+        version: link:../native-core
+
   packages/core-contracts: {}
 
   packages/event-bus:
@@ -31,6 +37,8 @@ importers:
   packages/sandbox-runner: {}
 
   packages/storage-pg: {}
+
+  packages/telemetry: {}
 
   packs/dev-daemon:
     dependencies:
