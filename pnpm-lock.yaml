@@ -8,6 +8,8 @@ importers:
 
   .: {}
 
+  apps/vscode-extension: {}
+
   packages/core-contracts: {}
 
   packages/native-core: {}

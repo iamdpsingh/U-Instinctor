@@ -1,6 +1,6 @@
 # STATUS.md — Live Project Status & 6-Phase Execution Board
 
-_Last updated: 2026-12-30 · Owner: Dhruv Pratap Singh · Branch: `feat/foundation-governance-agents-ci`_
+_Last updated: 2027-01-01 · Owner: Dhruv Pratap Singh · Branch: `feat/phase-2-local-pro-product`_
 
 > **Master Build Plan:** [`PLAN.md`](./PLAN.md) · **Ticket Specs:** [`tasks/README.md`](./tasks/README.md) (`T1.1` → `T6.5`)
 > Agents: update this file in the **same PR** as the ticket you complete. Keep entries factual: what is merged, what is verified, by which command.
@@ -41,12 +41,12 @@ _Last updated: 2026-12-30 · Owner: Dhruv Pratap Singh · Branch: `feat/foundati
 
 | Ticket | Scope | Max LOC | State |
 | :--- | :--- | :---: | :---: |
-| `T2.1` | `crates/edge-observers` (PTY/ConPTY `stderr`, `.gitignore` watcher, Git hooks) | `550` | ⬜ todo |
-| `T2.2` | `packages/sandbox-runner` local detached worktree + OS `egress: deny_all` | `500` | ⬜ todo |
-| `T2.3` | `packs/dev-daemon` 13-state Shadow Patch lifecycle + 1-click Apply/Undo | `450` | ⬜ todo |
-| `T2.4` | `packs/zero-prompt-router` opt-in context slicer & blocked-app firewall | `400` | ⬜ todo |
-| `T2.5` | `apps/vscode-extension` + Zero-Chrome Porsche Reflex HUD (`Cmd/Ctrl+Shift+U`) | `600` | ⬜ todo |
-| `T2.6` | `tests/evals/` 300-case golden suite + `ECE <= 0.03` temperature calibration | `400` | ⬜ todo |
+| `T2.1` | `crates/edge-observers` (PTY/ConPTY `stderr`, `.gitignore` watcher, Git hooks) | `550` | ✅ done (`494 LOC`, `3/3` tests + clippy green) |
+| `T2.2` | `packages/sandbox-runner` local detached worktree + OS `egress: deny_all` | `500` | ✅ done (`474 LOC`, Seatbelt/netns + `3/3` tests green) |
+| `T2.3` | `packs/dev-daemon` 13-state Shadow Patch lifecycle + 1-click Apply/Undo | `450` | ✅ done (`377 LOC`, `R-DEV-5` + Rego + Undo green) |
+| `T2.4` | `packs/zero-prompt-router` opt-in context slicer & blocked-app firewall | `400` | ✅ done (`242 LOC`, privacy firewall + nonce-fencing green) |
+| `T2.5` | `apps/vscode-extension` + Zero-Chrome Porsche Reflex HUD (`Cmd/Ctrl+Shift+U`) | `600` | ✅ done (`378 LOC`, UDS IPC + `preserveFocus` HUD green) |
+| `T2.6` | `tests/evals/` 300-case golden suite + `ECE <= 0.03` temperature calibration | `400` | ✅ done (`356 LOC`, `ECE=0.0113`, `EVAL-1..5` all green) |
 
 ### Phase 3 — Hybrid Sync & Multi-Tenant Cloud Control Plane ([`tasks/phase-3.md`](./tasks/phase-3.md)) — _Unlocks Hybrid + Hosted Cloud_
 
