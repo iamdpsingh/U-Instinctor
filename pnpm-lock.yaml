@@ -10,6 +10,8 @@ importers:
 
   apps/vscode-extension: {}
 
+  packages/ai-router: {}
+
   packages/core-contracts: {}
 
   packages/native-core: {}
