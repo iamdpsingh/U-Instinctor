@@ -1,0 +1,32 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .: {}
+
+  apps/vscode-extension: {}
+
+  packages/core-contracts: {}
+
+  packages/native-core: {}
+
+  packages/sandbox-runner: {}
+
+  packs/dev-daemon:
+    dependencies:
+      '@uinst/native-core':
+        specifier: workspace:*
+        version: link:../../packages/native-core
+      '@uinst/sandbox-runner':
+        specifier: workspace:*
+        version: link:../../packages/sandbox-runner
+
+  packs/zero-prompt-router:
+    dependencies:
+      '@uinst/native-core':
+        specifier: workspace:*
+        version: link:../../packages/native-core

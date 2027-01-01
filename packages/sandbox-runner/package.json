@@ -1,0 +1,19 @@
+{
+  "name": "@uinst/sandbox-runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "lint": "node --check src/index.mjs src/worktree.mjs src/confinement.mjs src/egress-guard.cjs",
+    "typecheck": "node -e \"import('node:fs').then(fs => { if (!fs.existsSync('src/index.d.ts')) process.exit(1); })\"",
+    "test": "node --test test/sandbox-runner.test.mjs"
+  }
+}

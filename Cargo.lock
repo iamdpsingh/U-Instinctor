@@ -566,6 +566,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "edge-observers"
+version = "0.1.0"
+dependencies = [
+ "ast-slicer",
+ "edge-redactor",
+ "serde",
+ "thiserror 2.0.30",
+]
+
+[[package]]
 name = "edge-redactor"
 version = "0.1.0"
 dependencies = [

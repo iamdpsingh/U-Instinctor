@@ -1,0 +1,35 @@
+{
+  "name": "uinst-vscode",
+  "displayName": "U-Instinctor Reflex HUD",
+  "description": "Zero-Chrome Porsche Reflex HUD, semantic status pulse, CodeLens, and non-focus-stealing Shadow Diffs for Local-First U-Instinctor.",
+  "version": "0.1.0",
+  "publisher": "u-instinctor",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=22.0.0"
+  },
+  "main": "./src/extension.mjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      { "command": "uinst.openReflexHud", "title": "U-Instinctor: Open Reflex HUD" },
+      { "command": "uinst.applyShadowPatch", "title": "U-Instinctor: Apply Shadow Patch" },
+      { "command": "uinst.openDraftPr", "title": "U-Instinctor: Open Draft PR Branch" },
+      { "command": "uinst.undoLastPatch", "title": "U-Instinctor: Undo Last Patch" },
+      { "command": "uinst.dismissHud", "title": "U-Instinctor: Dismiss Reflex HUD" }
+    ],
+    "keybindings": [
+      { "command": "uinst.openReflexHud", "key": "ctrl+shift+u", "mac": "cmd+shift+u" }
+    ]
+  },
+  "scripts": {
+    "lint": "node --check src/extension.mjs src/hud-renderer.mjs src/ipc-client.mjs",
+    "typecheck": "node -e \"import('node:fs').then(fs => { if (!fs.existsSync('src/extension.d.ts')) process.exit(1); })\"",
+    "test": "node --test test/extension.test.mjs"
+  }
+}
