@@ -32,7 +32,7 @@ _Last updated: 2026-12-30 · Owner: Dhruv Pratap Singh · Branch: `feat/foundati
 | `T1.3` | `crates/edge-redactor` (`aho-corasick` + regex + entropy + PII, `< 5 ms` p95) | `450` | ✅ done (55/55 canaries + Node FFI green) |
 | `T1.4` | `crates/audit-chain` (RFC 8785 JCS + SHA-256 + Ed25519 receipts) | `250` | ✅ done (tamper-detection + Merkle + Node FFI green) |
 | `T1.5` | `crates/policy-eval` (embedded pure-Rust Rego v1 `< 150 µs`) | `300` | ✅ done (`regorus` + OPA parity + Node FFI green) |
-| `T1.6` | `crates/edge-wal` (SQLCipher WAL + `moka` cache + local budget + rollback table) | `500` | ⬜ todo |
+| `T1.6` | `crates/edge-wal` (SQLCipher WAL + `moka` cache + local budget + rollback table) | `500` | ✅ done (AEAD SQLite WAL + immutable audit + moka green) |
 | `T1.7` | `crates/ast-slicer` (`tree-sitter` focal + 1-hop slicer `<= 25%` / `8,192` tok) | `450` | ⬜ todo |
 | `T1.8` | `apps/edge-agent` (`uinst` CLI, OS Keychain, local SLM/BYOK router, UDS/Pipe IPC) | `600` | ⬜ todo |
 

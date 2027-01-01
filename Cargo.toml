@@ -4,6 +4,7 @@ members = [
     "crates/audit-chain",
     "crates/core-types",
     "crates/edge-redactor",
+    "crates/edge-wal",
     "crates/native-bridge",
     "crates/policy-eval",
 ]
@@ -33,6 +34,10 @@ sha2 = "0.10"
 hex = "0.4"
 regex = "1.11"
 regorus = "0.2"
+rusqlite = { version = "0.32", features = ["bundled"] }
+aes-gcm = "0.10"
+rand = "0.8"
+moka = { version = "0.12", features = ["sync"] }
 
 [profile.release]
 opt-level = 3

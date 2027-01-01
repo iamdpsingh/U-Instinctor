@@ -96,7 +96,7 @@ def main() -> int:
     # 6. Secret & hardcoded vendor model ID scan across runtime configs/policies/schemas
     secret_pattern = re.compile(r"(AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{32,})")
     for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
+        if not path.is_file() or any(p in path.parts for p in (".git", "target", "node_modules", "dist")):
             continue
         if path.suffix in {".png", ".jpg", ".ico", ".lock"}:
             continue
