@@ -5,6 +5,7 @@ members = [
     "crates/ast-slicer",
     "crates/audit-chain",
     "crates/core-types",
+    "crates/edge-observers",
     "crates/edge-redactor",
     "crates/edge-wal",
     "crates/native-bridge",
@@ -17,7 +18,7 @@ edition = "2021"
 rust-version = "1.82"
 license = "Apache-2.0"
 authors = ["Dhruv Pratap Singh"]
-repository = "https://github.com/dpsingh/U-Instinctor"
+repository = "https://github.com/iamdpsingh/U-Instinctor"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
