@@ -1,0 +1,16 @@
+{
+  "name": "@uinst/policy-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "@uinst/native-core": "workspace:*"
+  },
+  "scripts": {
+    "lint": "node --check src/index.mjs src/budget-client.mjs",
+    "typecheck": "node -e \"import('node:fs').then(fs => { if (!fs.existsSync('src/index.d.ts')) process.exit(1); })\"",
+    "test": "node --test test/policy-engine.test.mjs"
+  }
+}
