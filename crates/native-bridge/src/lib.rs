@@ -16,9 +16,30 @@ pub fn native_core_info_json() -> napi::Result<String> {
     let info = NativeCoreInfo {
         crate_name: "uinst-native-bridge",
         version: env!("CARGO_PKG_VERSION"),
-        capabilities: vec!["bridge_v1"],
+        capabilities: vec!["bridge_v1", "edge_redactor_v1"],
     };
     serde_json::to_string(&info)
+        .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
+}
+
+/// Synchronously scrubs secrets, high-entropy assignments, and PII via `crates/edge-redactor`.
+#[napi]
+pub fn redact_text_json(
+    input: String,
+    policy_version: String,
+    scrub_pii: bool,
+) -> napi::Result<String> {
+    let cfg = edge_redactor::RedactionConfig {
+        policy_version,
+        scrub_pii,
+        ..edge_redactor::RedactionConfig::default()
+    };
+    let mut session = edge_redactor::RedactionSession::new(cfg)
+        .map_err(|err| napi::Error::from_reason(err.to_string()))?;
+    let output = session
+        .redact(&input)
+        .map_err(|err| napi::Error::from_reason(err.to_string()))?;
+    serde_json::to_string(&output)
         .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
 }
 

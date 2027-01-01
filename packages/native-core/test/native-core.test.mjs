@@ -7,5 +7,14 @@ test("native-core loads compiled Rust napi-rs bridge and returns valid JSON meta
   assert.ok(bridge, "expected compiled uinst-native-bridge dynamic library under target/");
   const parsed = JSON.parse(bridge.nativeCoreInfoJson());
   assert.equal(parsed.crate_name, "uinst-native-bridge");
-  assert.ok(parsed.capabilities.includes("bridge_v1"));
+  assert.ok(parsed.capabilities.includes("edge_redactor_v1"));
+
+  const scrubbed = JSON.parse(
+    bridge.redactTextJson("connect postgres://u:s3cr3t@10.1.2.3:5432/prod for dev@acme.io", "2026.12.4", true),
+  );
+  assert.equal(scrubbed.status, "redacted");
+  assert.ok(scrubbed.redacted_count >= 2);
+  assert.equal(scrubbed.scrubbed.includes("s3cr3t"), false);
+  assert.equal(scrubbed.scrubbed.includes("dev@acme.io"), false);
+  assert.equal(scrubbed.scanner_digest.length, 64);
 });

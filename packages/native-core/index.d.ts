@@ -4,4 +4,15 @@ export interface NativeCoreInfo {
   capabilities: string[];
 }
 
-export function loadNativeBridge(): { nativeCoreInfoJson: () => string } | null;
+export interface RedactionOutput {
+  scrubbed: string;
+  status: "verified_clean" | "redacted" | "blocked";
+  policy_version: string;
+  redacted_count: number;
+  scanner_digest: string;
+}
+
+export function loadNativeBridge(): {
+  nativeCoreInfoJson: () => string;
+  redactTextJson: (input: string, policyVersion: string, scrubPii: boolean) => string;
+} | null;
