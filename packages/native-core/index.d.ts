@@ -17,4 +17,5 @@ export function loadNativeBridge(): {
   redactTextJson: (input: string, policyVersion: string, scrubPii: boolean) => string;
   sealAuditEntryJson: (entryJson: string) => string;
   verifyAuditChainJson: (entriesJson: string) => boolean;
+  evaluateAutonomyJson: (inputJson: string) => string;
 } | null;

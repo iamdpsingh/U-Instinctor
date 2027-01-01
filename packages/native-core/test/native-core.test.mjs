@@ -30,4 +30,21 @@ test("native-core loads compiled Rust napi-rs bridge and returns valid JSON meta
   assert.equal(e1.entry_hash.length, 64);
   assert.equal(bridge.verifyAuditChainJson(JSON.stringify([e1])), true);
   assert.equal(bridge.verifyAuditChainJson(JSON.stringify([{ ...e1, outcome: "blocked" }])), false);
+
+  const denied = JSON.parse(
+    bridge.evaluateAutonomyJson(
+      JSON.stringify({
+        requested_tier: "T2",
+        action_name: "cache_flush",
+        rollback_handle_id: "rb-1",
+        cooldown_active: false,
+        tainted: false,
+        config_drifted: true,
+        event: { causation_depth: 1, redaction_state: { status: "verified_clean" } },
+        policy: { autonomy: { max_causation_depth: 3, packs: { "self-healing-ops": { allowed_t2_actions: ["cache_flush"] } } } },
+      }),
+    ),
+  );
+  assert.equal(denied.allow, false);
+  assert.equal(denied.reason, "config_drift_detected");
 });

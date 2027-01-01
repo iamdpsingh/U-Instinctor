@@ -14,6 +14,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 audit-chain = { path = "../audit-chain" }
 edge-redactor = { path = "../edge-redactor" }
+policy-eval = { path = "../policy-eval" }
 napi = { version = "2.16", default-features = false, features = ["napi8", "serde-json"] }
 napi-derive = "2.16"
 serde.workspace = true

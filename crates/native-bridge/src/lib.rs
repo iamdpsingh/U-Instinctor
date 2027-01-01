@@ -16,7 +16,12 @@ pub fn native_core_info_json() -> napi::Result<String> {
     let info = NativeCoreInfo {
         crate_name: "uinst-native-bridge",
         version: env!("CARGO_PKG_VERSION"),
-        capabilities: vec!["bridge_v1", "edge_redactor_v1", "audit_chain_v1"],
+        capabilities: vec![
+            "bridge_v1",
+            "edge_redactor_v1",
+            "audit_chain_v1",
+            "policy_eval_v1",
+        ],
     };
     serde_json::to_string(&info)
         .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
@@ -59,6 +64,19 @@ pub fn verify_audit_chain_json(entries_json: String) -> napi::Result<bool> {
     let entries: Vec<serde_json::Value> = serde_json::from_str(&entries_json)
         .map_err(|err| napi::Error::from_reason(format!("invalid json: {err}")))?;
     Ok(audit_chain::verify_chain(&entries).is_ok())
+}
+
+/// Evaluates `autonomy.rego` in-process via pure-Rust `regorus` (fail-closed).
+#[napi]
+pub fn evaluate_autonomy_json(input_json: String) -> napi::Result<String> {
+    let val: serde_json::Value = serde_json::from_str(&input_json)
+        .map_err(|err| napi::Error::from_reason(format!("invalid json: {err}")))?;
+    let decision = match policy_eval::PolicyEvaluator::embedded() {
+        Ok(eval) => eval.evaluate_fail_closed(&val),
+        Err(_) => policy_eval::PolicyDecision::fail_closed("fail_closed_engine_error"),
+    };
+    serde_json::to_string(&decision)
+        .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
 }
 
 #[cfg(test)]
