@@ -40,7 +40,7 @@ deny_candidates contains {"priority": 5, "reason": "tainted_unallowlisted_target
 
 deny_candidates contains {"priority": 6, "reason": "missing_taint_attestation"} if {
 	input.requested_tier in {"T2", "T3"}
-	not is_boolean(input.tainted)
+	not has_valid_taint
 }
 
 deny_candidates contains {"priority": 7, "reason": "config_drift_detected"} if {
@@ -55,7 +55,15 @@ deny_candidates contains {"priority": 8, "reason": "cooldown_active"} if {
 
 deny_candidates contains {"priority": 9, "reason": "missing_cooldown_state"} if {
 	input.requested_tier in {"T2", "T3"}
-	not is_boolean(input.cooldown_active)
+	not has_valid_cooldown
+}
+
+has_valid_taint if {
+	is_boolean(input.tainted)
+}
+
+has_valid_cooldown if {
+	is_boolean(input.cooldown_active)
 }
 
 has_valid_rollback_handle if {

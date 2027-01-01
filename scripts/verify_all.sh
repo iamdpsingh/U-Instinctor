@@ -4,6 +4,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 echo "==> [1/7] Governance docs & internal markdown link integrity"
 python3 scripts/validate_docs.py
@@ -23,8 +24,8 @@ python3 tests/evals/run_evals.py
 
 echo "==> [6/7] OPA Rego policy unit tests"
 if command -v opa >/dev/null 2>&1; then
-  opa check --strict infra/policies/
-  opa test -v infra/policies/
+  opa check --strict infra/policies/autonomy.rego infra/policies/autonomy_test.rego
+  opa test -v --ignore='*.yaml' infra/policies/
 else
   echo "    (opa binary not installed locally; static Rego invariants verified above — full 'opa test' runs in .github/workflows/policy.yml)"
 fi
@@ -33,6 +34,7 @@ echo "==> [7/7] Polyglot runtime workspaces (auto-enabled as Phase 1 tickets T1.
 if [[ -f "Cargo.toml" ]]; then
   cargo fmt --all -- --check
   cargo clippy --workspace --all-targets -- -D warnings
+  cargo build --workspace
   cargo test --workspace
 else
   echo "    (Cargo.toml pending T1.1 — skipped)"

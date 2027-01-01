@@ -26,8 +26,8 @@ jobs:
         with:
           version: 1.0.0
       - name: Check Rego formatting
-        run: opa fmt --fail infra/policies/
+        run: opa fmt --fail infra/policies/autonomy.rego infra/policies/autonomy_test.rego
       - name: Strict compile check
-        run: opa check --strict infra/policies/
+        run: opa check --strict infra/policies/autonomy.rego infra/policies/autonomy_test.rego
       - name: Execute autonomy T0-T3 & multi-violation conflict tests
-        run: opa test -v infra/policies/
+        run: opa test -v --ignore='*.yaml' infra/policies/
