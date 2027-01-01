@@ -22,3 +22,9 @@ importers:
       '@uinst/sandbox-runner':
         specifier: workspace:*
         version: link:../../packages/sandbox-runner
+
+  packs/zero-prompt-router:
+    dependencies:
+      '@uinst/native-core':
+        specifier: workspace:*
+        version: link:../../packages/native-core
