@@ -1,0 +1,17 @@
+{
+  "name": "@uinst/pack-dev-daemon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "@uinst/native-core": "workspace:*",
+    "@uinst/sandbox-runner": "workspace:*"
+  },
+  "scripts": {
+    "lint": "node --check src/index.mjs src/state-machine.mjs",
+    "typecheck": "node -e \"import('node:fs').then(fs => { if (!fs.existsSync('src/index.d.ts')) process.exit(1); })\"",
+    "test": "node --test test/dev-daemon.test.mjs"
+  }
+}
