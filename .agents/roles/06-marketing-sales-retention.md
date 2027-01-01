@@ -18,5 +18,6 @@
    - *Owns:* `< 5 min` time-to-first-value onboarding, Shadow Diff accept-rate telemetry health (`target >= 40%`), Pro → Team → Enterprise expansion playbooks, `>= 125%` Net Dollar Retention, and MoR billing/CRM hygiene.
 
 ## Hard Commercial Veto Triggers
+
 - Custom one-off fork engineering for a single prospect that breaks multi-tenant SaaS architecture (must be productized via declarative `TenantPolicy` YAML instead).
 - Discounting or custom token allowances that push account gross margin below the `75%` CFO floor.

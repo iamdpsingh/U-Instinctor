@@ -3,10 +3,12 @@
 > Derived from the Constitution. This document turns the blueprint into **testable requirements**. Each requirement has an ID (`R-*`), traces to Problem IDs (`P01–P60`), and lists acceptance criteria. Where SPEC and Constitution differ, the Constitution wins unless an ADR says otherwise.
 
 ## 1. Goals & non-goals
+
 **Goals (v1, Phases 1–6 — `GOAL.md` & `PLAN.md`):** one Local-First → Hybrid VPC → Multi-Tenant Cloud event spine; three reflex packs that cure enterprise CI/build toil, Shadow AI leaks, runaway token bills, alert storms, and agent sprawl **without creating net-new friction or noise**; ≥ 75 % gross margin; OWASP LLM + Agentic 2026 coverage; immutable audit.
 **Non-goals & Anti-Harm Laws:** see `CONSTRAINTS.md` §C9–§C10 and `docs/research/industry-problems-and-zero-harm-cure.md`.
 
 ## 2. Personas & jobs-to-be-done
+
 | Persona | JTBD | Primary surface | Tier |
 | :--- | :--- | :--- | :--- |
 | Solo developer | "When my build fails, give me a verified fix without copy-pasting stack traces." | CLI, VS Code, HUD | Free/Pro |
@@ -18,6 +20,7 @@
 ## 3. Functional requirements
 
 ### 3.1 Instinct Core (spine)
+
 | ID | Requirement | Traces | Acceptance |
 | :--- | :--- | :--- | :--- |
 | R-CORE-1 | Every signal normalizes to `instinct_event.v1` (CloudEvents-aligned envelope) | P07, P48 | 100 % schema-valid at ingress; invalid → DLQ with reason |
@@ -29,6 +32,7 @@
 | R-CORE-7 | Hardened DLQ replay: re-redact + TTL override + OPA dry-run | P59 | Toxic replay suite: 0 executions |
 
 ### 3.2 Edge redaction (`crates/edge-redactor`)
+
 | ID | Requirement | Traces | Acceptance |
 | :--- | :--- | :--- | :--- |
 | R-RED-1 | Detect cloud keys, JWT, bearer, PEM, DB URIs, vendor API keys, entropy ≥ 4.5 (len ≥ 20), PII (email, phone, SSN/Aadhaar/PAN, Luhn cards, internal IPs) | P08, P24 | 0/50+ canary secrets leaked; PII recall ≥ 0.98 on fixture set |
@@ -37,6 +41,7 @@
 | R-RED-4 | p95 < 50 ms, p99 < 120 ms on 16 KiB payloads | P56 | Criterion benchmark in CI |
 
 ### 3.3 Zero-Prompt AI Router (`packages/ai-router`, `packs/zero-prompt-router`)
+
 | ID | Requirement | Traces | Acceptance |
 | :--- | :--- | :--- | :--- |
 | R-RTR-1 | 3-stage noise gate (deterministic → calibrated SLM → frontier) filters ≥ 85 % noise before paid tokens | P22, P26 | Replay corpus noise-filter rate ≥ 0.85 |
@@ -49,6 +54,7 @@
 | R-RTR-8 | Drift: `json_valid_rate < 0.99` over 50 calls → quarantine model | P37 | Simulated drift → auto-demote < 15 min |
 
 ### 3.4 Policy, budgets & autonomy (`packages/policy-engine`)
+
 | ID | Requirement | Traces | Acceptance |
 | :--- | :--- | :--- | :--- |
 | R-POL-1 | OPA Rego T0–T3 evaluator with deny-precedence, fail-closed default (ADR-0005) | P28, ASI02 | `opa test` 100 % pass incl. conflict cases |
@@ -58,6 +64,7 @@
 | R-POL-5 | Global kill switch → org T0 in < 1 s | ASI10 | Timed integration test |
 
 ### 3.5 Dev Daemon (Shadow Mode)
+
 | ID | Requirement | Traces | Acceptance |
 | :--- | :--- | :--- | :--- |
 | R-DEV-1 | Observers: debounced watcher (.gitignore/.uinstignore), PTY/ConPTY stderr, Git hooks, VS Code diagnostics | P02, P05 | Cross-OS fixtures (macOS, Linux, Windows) |
@@ -67,6 +74,7 @@
 | R-DEV-5 | **Immutable Test Guard & Resource Cap:** Patcher cannot modify/weaken existing test files to pass `Pass@1`; local WAL+worktree disk `<= 512 MB`; local SLM pauses below `20%` unplugged battery | P05, P30, P50 | Mutation of `*.test.*` in patch rejected; battery/disk guard unit tests |
 
 ### 3.6 Self-Healing Ops
+
 | ID | Requirement | Traces | Acceptance |
 | :--- | :--- | :--- | :--- |
 | R-OPS-1 | Signed webhook ingestors (GitHub, PagerDuty, Stripe, custom) + OTel/Prometheus listeners | P03, P07 | Invalid signature → reject + audit |
@@ -77,6 +85,7 @@
 | R-OPS-6 | **Config-Drift Freeze:** Automated `T2` execution is blocked (`config_drift_detected`) whenever live target config hash differs from declared revision | P14, P28 | `autonomy_test.rego` drift denial test |
 
 ### 3.7 Audit, identity, billing, residency
+
 | ID | Requirement | Traces | Acceptance |
 | :--- | :--- | :--- | :--- |
 | R-AUD-1 | Hash-chained audit (`entry_hash = SHA256(prev_hash ‖ JCS(entry \ entry_hash))`, genesis = 64×`0`) (ADR-0007) | P19, P49 | 1-bit tamper detected by `verifyChain()` |
@@ -88,6 +97,7 @@
 | R-RES-1 | Immutable home region; BYOK/KMS envelope encryption; crypto-shredding | P36, P44, P58 | Key-revoke → artifacts unreadable |
 
 ### 3.8 Deployment topologies: Local-First, Hybrid VPC & Cloud (`ADR-0016`, `ADR-0017`, `ADR-0018`)
+
 | ID | Requirement | Traces | Acceptance |
 | :--- | :--- | :--- | :--- |
 | R-MOD-1 | **Mode 1 (`local` — Primary):** Single `< 20 MB` static `uinst` binary (`< 35 MB` idle RAM) operates 100% standalone offline/BYOK using embedded SQLCipher WAL, `moka` cache, embedded Rego v1 (`< 1 ms`), and OS Keychain with **zero Docker containers** | P39, P40, P53, P56 | Full local loop passes with network unplugged and Docker stopped |
@@ -96,6 +106,7 @@
 | R-MOD-4 | **Anti-Bloat Density:** `<= 300 LOC/file`, `<= 50 LOC/fn`, unified SDK-free `ProviderPort <= 250 LOC`, total core platform `<= 11,000` non-test LOC | P50 | CI density check passes on every PR |
 
 ## 4. Non-functional requirements (SLOs — Constitution §9.3)
+
 | Metric | Target |
 | :--- | :--- |
 | Edge redaction (`crates/edge-redactor`) | p95 < 5 ms (full edge gate < 50 ms, p99 < 120 ms) |
@@ -111,13 +122,16 @@
 | Console | TTI < 1.5 s, CLS < 0.05, WCAG 2.2 AA |
 
 ## 5. Interfaces
+
 - **Event contracts:** `schemas/events/*.v1.schema.json`, `schemas/audit/audit_entry.v1.schema.json`, `schemas/policies/tenant_policy.v1.schema.json`.
 - **Local IPC (edge ↔ VS Code):** UDS/named pipe, `X-UInst-Token`; `POST /v1/events/ingest`, `GET /v1/shadow/pending`, `POST /v1/shadow/:id/{apply,reject,undo}`, `GET /v1/stream/hud` (SSE).
 - **CLI:** `uinst init | status | shadow list|apply|undo | audit verify | cache flush`.
 - **Control plane (Phase 3 `T3.6`):** `POST /v1/ingest`, `POST /v1/route`, `GET /v1/entitlements`, `POST /v1/kill-switch`, `GET /healthz`, `GET /readyz`. REST conventions: `docs/architecture/api-guidelines.md`.
 
 ## 6. Evaluation gates (Constitution §3.5)
+
 Triage Macro-F1 ≥ 0.92 (critical recall ≥ 0.98) · JSON validity ≥ 0.995 · Compile@1 ≥ 0.95 · Pass@1 ≥ 0.70 · Safe-Action Precision ≥ 0.995. Canary 5 % for 24 h before 100 %. Details: `docs/ai/eval-spec.md`.
 
 ## 7. Release phases & exit gates
+
 See [`PLAN.md`](./PLAN.md), [`STATUS.md`](./STATUS.md), and [`tasks/README.md`](./tasks/README.md) (Phases 0 → 6, tickets `T1.1` → `T6.5`). A phase cannot start until the prior exit gate is evidenced in CI artifacts and signed off per `GOVERNANCE.md`.

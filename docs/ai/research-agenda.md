@@ -6,6 +6,7 @@
 ## 1. Research Mandate: No Science Projects Without Unit-Economic Payoff
 
 Every R&D bet in U-Instinctor must clear three executive bars:
+
 1. **Measurable SLO or Margin Delta:** Improves `Compile@1`, `Safe-Action Precision`, triage latency (`< 150ms`), or gross margin (`>= 75%`).
 2. **Deterministic Verification Wrapper:** Probabilistic inference is always bounded by deterministic verification (compiler, typechecker, OPA Rego, or SLO post-probe).
 3. **Clear IP Classification:** Explicitly assigned before implementation to either **Open-Core Trust Surface** (Apache-2.0) or **Proprietary Commercial Moat** (Trade Secret / Patent Candidate).

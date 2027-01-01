@@ -21,6 +21,7 @@ Every tier is structurally engineered with deterministic pre-flight guardrails s
 | **Enterprise** | `\$1,800+ / mo` annual commit | VPC/Edge runner, BYOK/KMS, SSO/SCIM, 1–7yr WORM audit | Dedicated NATS account + PG RLS/cell + S3 Object Lock = **`< \$350` base** (often BYOK LLM = \$0 token COGS) | **80%–88%** | Annual prepaid MSA; custom SLA & seat/event commits |
 
 ### Board Financial Gates (CFO / CEO)
+
 - **Target Blended SaaS Gross Margin:** `>= 77%` (floor `75%`; hard pricing review if trailing-30d cohort drops `< 72%`).
 - **CAC Payback Target:** `< 3 months` on self-serve Pro/Team PLG; `< 9 months` on AE/FDE-assisted Enterprise.
 - **Net Dollar Retention (NDR) Target:** `>= 125%` driven by Pro → Team seat expansion + Self-Healing Ops pack activation.

@@ -14,6 +14,7 @@
    - *Owns:* Zero-drift documentation (`scripts/validate_docs.py`), clickable relative links, OpenAPI/IPC references, `< 5 min` `uinst init` quickstarts, and operator incident runbooks.
 
 ## Hard Quality & Security Veto Triggers
+
 - Merging code with failing or skipped `tests/contract/` or `tests/security/` checks.
 - Using `pull_request_target` with untrusted PR code checkout, binding dev containers to `0.0.0.0`, or using unpinned `:latest` container images.
 - Emitting raw prompts, file paths, PII, or `event_id` into Prometheus metric labels.

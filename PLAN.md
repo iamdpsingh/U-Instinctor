@@ -8,6 +8,7 @@
 ## 1. Executive System Design: Why This Stack & Topology Wins Globally
 
 To meet **international enterprise & developer-tooling standards** without bloat, latency, or operational fragility, `U-Instinctor` runs **one unified codebase across three runtime modes** (`local`, `hybrid`, `cloud`), eliminating two fatal industry anti-patterns:
+
 1. *Anti-Pattern Eliminated #1 — "Fake Local" Daemons Requiring Docker on Laptops:* Free/Pro developers and air-gapped engineers must NEVER need Docker, Postgres, Redis, NATS, or an OPA container running locally just to get compile-verified Shadow Fixes and secret-scrubbed routing.
 2. *Anti-Pattern Eliminated #2 — Writing Security & Core Logic Twice (Rust + TypeScript Drift):* Re-implementing redaction, Rego evaluation, AST slicing, and JCS SHA-256 hash-chaining separately in Rust and TypeScript doubles lines of code and creates lethal edge-vs-cloud security mismatches.
 
@@ -109,6 +110,7 @@ flowchart LR
 ## 3. Detailed Phase-by-Phase Execution Blueprint
 
 ### Phase 1 — Local-First Rust Core & Standalone `uinst` Binary ([`tasks/phase-1.md`](./tasks/phase-1.md))
+
 *Objective: Build the high-speed Rust core once, expose it to Node via `napi-rs`, and ship a zero-Docker `uinst` binary that already delivers local secret redaction, Rego policy enforcement, SQLCipher WAL durability, AST slicing, and local/BYOK routing.*
 
 - **`T1.1` Polyglot Workspace + `napi-rs` Bridge + Anti-Bloat Linters:** Root `Cargo.toml` (`#![forbid(unsafe_code)]`, `clippy::pedantic`, LTO release profile), `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, and `crates/native-bridge` (`napi-rs` binding into `@uinst/native-core`) + file-length/complexity CI check.
@@ -121,6 +123,7 @@ flowchart LR
 - **`T1.8` `apps/edge-agent` (`uinst` CLI & Local Daemon, `<= 600 LOC`):** `uinst init | status | route | audit verify | cache flush`, hardware tier detector (`Tier L <12GB`, `Tier M 12–24GB`, `Tier H 32GB+`), OS Keychain Credential Broker, Stage 1–2–3 local Ollama/llama.cpp + BYOK HTTP/2 streaming client, UDS `0600` / Named Pipe IPC server (`X-UInst-Token`), and `rustls-platform-verifier` corporate proxy support.
 
 ### Phase 2 — Dev Daemon (Shadow Mode), Zero-Prompt HUD & Eval Harness ([`tasks/phase-2.md`](./tasks/phase-2.md))
+
 *Objective: Turn the Local-First engine into an addictive, sellable **Pro (\$24/mo)** developer product that catches terminal/IDE failures passively and hands back only compile-and-test-verified diffs.*
 
 - **`T2.1` `crates/edge-observers` (`<= 550 LOC`):** Shell `preexec`/`precmd` + `portable-pty` / Windows ConPTY `stderr` capture, `.gitignore`/`.uinstignore` debounced watcher (auto-delegating to VS Code/`watchman` above 25k files), and Git hook bridge.
@@ -131,6 +134,7 @@ flowchart LR
 - **`T2.6` Golden Eval & Calibration Suite (`tests/evals/`, `<= 400 LOC`):** 300 stratified cases (`golden_v1.jsonl`), 500-event temperature-scaling fitter (`ECE <= 0.03`), and automated `EVAL-1..5` CI gate.
 
 ### Phase 3 — Hybrid Sync & Multi-Tenant Cloud Control Plane ([`tasks/phase-3.md`](./tasks/phase-3.md))
+
 *Objective: Connect Local-First edge daemons to a multi-tenant Cloud/VPC Control Plane without ever sacrificing local autonomy or tenant isolation.*
 
 - **`T3.1` PostgreSQL 16 `FORCE RLS` Data Layer & Attack Suite (`<= 450 LOC`):** Drizzle ORM tenancy-transaction helper (`SET LOCAL app.tenant_id / org_id` under `NOBYPASSRLS`), monthly `audit_ledger` partition manager, and live cross-tenant SQL + `pgvector` attack tests (`0` cross-tenant rows).
@@ -142,6 +146,7 @@ flowchart LR
 - **`T3.7` Hybrid VPC / Self-Hosted Helm & Compose Bundle:** 1-command customer-VPC runner deployment (code & sandboxes stay inside customer VPC; control-plane sync optional or air-gapped).
 
 ### Phase 4 — Self-Healing Ops Engine, Credential Proxy & MicroVMs ([`tasks/phase-4.md`](./tasks/phase-4.md))
+
 *Objective: Launch the high-ACV **Team (\$59/seat/mo)** differentiation—safe, bounded, reversible production remediation.*
 
 - **`T4.1` Credential-Injection Proxy (`<= 350 LOC`):** Out-of-band egress proxy injecting short-lived scoped tokens only to tenant `allowlisted_endpoints`; workers hold **zero** secrets in env or RAM.
@@ -152,6 +157,7 @@ flowchart LR
 - **`T4.6` Chaos & Adversarial Security Certification (`tests/chaos/`, `tests/security/`):** 100+ log/PR/header prompt-injection attacks (`>= 99%` block), feedback-loop storm injection (`0` infinite loops), and `< 30s` failed-saga rollback chaos tests.
 
 ### Phase 5 — Porsche Enterprise Cockpit, Identity, BYOK/KMS & Billing ([`tasks/phase-5.md`](./tasks/phase-5.md))
+
 *Objective: Unlock **Enterprise (\$1,800+/mo)** deals and global self-serve checkout with Porsche-grade UX and statutory compliance.*
 
 - **`T5.1` Enterprise SSO, Passkeys, SCIM 2.0 & RBAC (`<= 500 LOC`):** SAML 2.0 / OIDC SSO, WebAuthn, SCIM `/Users` & `/Groups` (`<= 60s` edge revocation), and 5-role RBAC matrix (`viewer`, `developer`, `ops_responder`, `security_auditor`, `org_admin`).
@@ -162,6 +168,7 @@ flowchart LR
 - **`T5.6` Cross-OS Signed Packaging & Marketplace Release:** Notarized macOS `universal2` + Homebrew, Linux static `musl` + `.deb`/`.rpm`, Windows Authenticode + `winget`, VS Code Marketplace & OpenVSX, CycloneDX 1.6 SBOM + SLSA L3 attestations.
 
 ### Phase 6 — Multi-Region Cells, Load Certification, Pen-Test & GA ([`tasks/phase-6.md`](./tasks/phase-6.md))
+
 *Objective: Prove global operational resilience, execute the open-core repo split, and scale commercial revenue.*
 
 - **`T6.1` Multi-Region Terraform Cells (`infra/terraform/`):** Reproducible `us-east`, `eu-central`, `ap-south` isolated cells + read-replicated global tenant-to-region routing table (zero cross-region payload replication).

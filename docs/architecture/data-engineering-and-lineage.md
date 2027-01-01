@@ -19,6 +19,7 @@ flowchart LR
 ```
 
 ### Hard Data-Layer Contracts
+
 1. **Zero Raw Data Past TB1:** Unredacted payloads exist only in transient process memory inside `edge-redactor` (`< 10ms`) and are zeroized immediately after scrubbing. Neither `edge-wal`, NATS, Postgres, Redis, nor WORM archives ever receive unredacted payloads.
 2. **Row & Column Access Propagation:**
    - **Row-Level:** Enforced at the PostgreSQL engine via `ENABLE` + `FORCE ROW LEVEL SECURITY` on every tenant table (`tenants`, `events_outbox`, `semantic_cache`, `audit_ledger`) using `current_setting('app.tenant_id', true)::uuid`.
@@ -35,6 +36,7 @@ flowchart LR
 ## 3. Zero-Downtime Embedding Migration (`pgvector`)
 
 Per Constitution §3.4, vector spaces across different embedding models or versions are mathematically incompatible:
+
 1. Every row in `semantic_cache` stores `embedding_model_id` and `embedding_dim`.
 2. Every similarity query MUST include `WHERE tenant_id = current_setting('app.tenant_id', true)::uuid AND embedding_model_id = $current_model AND invalidation_key = $head_or_rev`.
 3. **Migration Cutover SOP:**
@@ -44,5 +46,6 @@ Per Constitution §3.4, vector spaces across different embedding models or versi
 ## 4. Right-to-Erasure & Crypto-Shredding SLA (`< 24h`, P58)
 
 When a tenant offboards or exercises statutory erasure (GDPR Art. 17 / India DPDP Act):
+
 1. Flush `t:{<tenant_id>}:*` keys in Redis and delete tenant rows in `semantic_cache` and `events_outbox`.
 2. Destroy or revoke the tenant's KMS KEK/DEK vault entry, cryptographically shredding all encrypted payload blobs across backups and WORM exports within `< 24h` while preserving non-PII statutory billing invoice totals as required by tax law.

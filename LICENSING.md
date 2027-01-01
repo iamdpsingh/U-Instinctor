@@ -28,6 +28,7 @@ the copyright holder. Unauthorized use is prohibited.
 ```
 
 ## 3. Rules
+
 1. **Do not publish** this repository while commercial code is present. Split per ADR-0003 first.
 2. Contributions require DCO sign-off and acceptance of the Contributor License Agreement (see `CONTRIBUTING.md`).
 3. Third-party code must be license-compatible: allowed = Apache-2.0, MIT, BSD-2/3, ISC, MPL-2.0 (file-level), Unicode, Zlib. **Forbidden without GC approval:** GPL/AGPL/LGPL, SSPL, BUSL, Commons Clause, "non-commercial" licenses. Enforced by `security.yml` (license scan).

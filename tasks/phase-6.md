@@ -6,6 +6,7 @@
 ---
 
 ## `T6.1` — Multi-Region Cell Infrastructure-as-Code (`infra/terraform/`)
+
 - **Boundary:** `infra/terraform/`
 - **Traces:** `R-RES-1`, `P36`, `P44`, `P52`, `docs/architecture/system-design.md` §3
 - **Deliverables:**
@@ -14,6 +15,7 @@
 - **Verification:** `terraform fmt -check -recursive infra/terraform && terraform validate`
 
 ## `T6.2` — 1,000 Events/Sec Burst, SLO & FinOps Stress Certification (`tests/load/`)
+
 - **Boundary:** `tests/load/`
 - **Traces:** `R-CORE-4`, `P22`, `P41`, Constitution §9.3
 - **Deliverables:**
@@ -22,6 +24,7 @@
 - **Verification:** `pnpm test:load`
 
 ## `T6.3` — External Penetration Test, Sandbox Escape Audit & Full-Cell DR GameDay
+
 - **Boundary:** `docs/runbooks/`, `tests/security/`
 - **Traces:** `P32`, `P45`, `P53`, `P59`, `GOVERNANCE.md` §2 Gate G4
 - **Deliverables:**
@@ -30,6 +33,7 @@
 - **Verification:** Signed GameDay & Pen-Test evidence archived in WORM compliance bundle.
 
 ## `T6.4` — Open-Core Public Repository Split, Trademark & CLA Activation (`ADR-0003`)
+
 - **Boundary:** Release governance & repository split tooling (`scripts/verify_open_core_split.py`)
 - **Traces:** `P39`, `ADR-0003`, `LICENSING.md`, Constitution §1.4, §9.7
 - **Deliverables:**
@@ -38,6 +42,7 @@
 - **Verification:** `python3 scripts/verify_open_core_split.py` (guarantees zero proprietary files in public tree)
 
 ## `T6.5` — Staged Production GA Rollout (`5% → 25% → 100%`) & FDE Enterprise Launch
+
 - **Boundary:** Production release & GTM activation
 - **Traces:** `docs/ai/eval-spec.md` §4, `docs/gtm/gtm-and-unit-economics.md` §3
 - **Deliverables:**

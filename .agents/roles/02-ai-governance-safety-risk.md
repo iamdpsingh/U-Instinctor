@@ -14,6 +14,7 @@
    - *Owns:* Binding statutory AI/data rules (residency pinning, zero-training provider DPAs, model weight SPDX licensing, right-to-erasure crypto-shredding) into enforceable OPA Rego and router filters.
 
 ## Hard Safety Veto Triggers
+
 - Any prompt, weight, or model catalog promotion lacking a green `EVAL-1..5` report.
 - Enabling semantic cache on T3 high-impact Ops sagas.
 - Missing `<untrusted_data nonce="...">` framing or missing `tainted: true` propagation on external logs/webhooks.

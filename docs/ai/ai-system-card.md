@@ -11,10 +11,13 @@ U-Instinctor is an **event-driven reflex system**, not an open-ended conversatio
 2. **Bounded Action-Layer Workers:** Synthesize candidate code diffs inside detached Git worktrees (`packs/dev-daemon`), generate zero-prompt developer answers (`packs/zero-prompt-router`), or draft root-cause analyses and map failure signatures to declarative YAML runbooks (`packs/self-healing-ops`).
 
 ### Primary Intended Users
+
 Software engineers, SREs, platform teams, security auditors, and engineering leaders operating under explicit workspace policies.
 
 ### Out-of-Scope & Prohibited Uses (Red Lines)
+
 The following are **hard launch blockers** and architectural red lines:
+
 - **RL-1 (No God-Agent Shell):** Never grant an LLM raw, unconstrained shell execution or ambient root/admin privileges on developer laptops or production servers.
 - **RL-2 (Zero Cross-Tenant Learning):** Never train, fine-tune, or share semantic/exact caches across `tenant_id` boundaries.
 - **RL-3 (Zero Unredacted Egress):** Never transmit payloads to any model (local or cloud) if `redaction_state.status` is `unverified` or `blocked`.

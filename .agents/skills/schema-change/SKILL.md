@@ -6,9 +6,11 @@ description: Evolve or add cross-boundary JSON Schema Draft 2020-12 contracts in
 # Skill: Schema-First Contract Evolution
 
 ## When to Use
+
 Invoke before modifying any event payload, audit entry, policy config, or cross-service type across Rust (`crates/`, `apps/edge-agent`) and TypeScript (`packages/`, `packs/`, `apps/`).
 
 ## Procedure
+
 1. **Check Backward-Compatibility Law (`CONSTRAINTS.md` §C6):**
    - Within `v1`, **only additive, optional properties with safe defaults** are permitted.
    - Renaming, deleting, tightening enums/bounds, or adding new `required` keys is a **breaking change** requiring a new `.v2.schema.json` file, an ADR in `DECISIONS.md`, and a dual-read migration window.

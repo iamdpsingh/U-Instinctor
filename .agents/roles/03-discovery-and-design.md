@@ -14,6 +14,7 @@
    - *Owns:* Translating enterprise FinOps, RBAC (`viewer`, `developer`, `ops_responder`, `security_auditor`, `org_admin`), SCIM lifecycle, and WORM compliance requirements into unambiguous JSON Schemas and acceptance fixtures.
 
 ## Hard Product & UX Veto Triggers
+
 - Requiring a user to write a manual multi-sentence chat prompt for top-20 recurring build/ops workflows (violates Zero-Prompt thesis, `P23`).
 - Decorative animations `> 120ms`, bouncy springs, non-semantic status colors, or modal popups stealing editor focus.
 - Surfacing any AI diff without a visible 1-click `Undo` / `Reject` control and cost/redaction strip.

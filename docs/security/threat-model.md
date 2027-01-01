@@ -3,9 +3,11 @@
 Owner: CISO · Method: STRIDE + OWASP LLM/Agentic 2026 · Review cadence: every phase gate and any change to a trust boundary.
 
 ## 1. Assets
+
 A1 Tenant source code & context slices · A2 Secrets (BYOK keys, tokens, webhook secrets) · A3 Audit ledger integrity · A4 Budget/billing integrity · A5 Production systems reachable by Ops actions · A6 Developer laptops · A7 Model routing quality (availability) · A8 Tenant PII.
 
 ## 2. Trust boundaries
+
 ```mermaid
 flowchart LR
   U["Untrusted: logs, webhooks, PR comments, web, packages"] -->|TB1| E["Edge agent"]
@@ -19,6 +21,7 @@ flowchart LR
 ```
 
 ## 3. STRIDE analysis
+
 | ID | Boundary | STRIDE | Threat | Control | Verification |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | T-01 | TB1 | T/E | Prompt injection in logs drives tool call to attacker URL | Nonce framing, taint, OPA endpoint allowlist (ADR-0005) | `tests/security/prompt_injection` ≥ 99 % block |
@@ -41,8 +44,10 @@ flowchart LR
 | T-18 | Cache | I/T | Semantic cache poisoning / collision | RLS, exact kind/lang/invalidation match, cosine ≥ 0.94, disabled for T3 | Cache isolation tests |
 
 ## 4. Residual risks (accepted, tracked)
+
 - Local admin on a developer laptop can read the edge WAL key from the OS keychain (out of scope: host compromise).
 - Model provider subprocessors — mitigated contractually, not technically, unless VPC/local inference.
 
 ## 5. Abuse cases to keep in the security corpus
+
 Log-borne injection · base64/unicode-smuggled instructions · tool-name confusion · indirect injection via README in a dependency · approval-card UI spoofing · DLQ replay of stale destructive actions.

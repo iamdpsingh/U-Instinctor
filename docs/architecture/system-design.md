@@ -4,6 +4,7 @@
 > Method: requirements → back-of-envelope → high-level design → deep dives → trade-offs (per installed `system-design` / `system-design-primer` references).
 
 ## 1. Requirements recap & Local-First / Hybrid / Cloud Doctrine (`ADR-0016`, `ADR-0017`, `ADR-0018`)
+
 - **Functional:** ingest signals (edge + webhooks) → redact → triage → route → act (T0–T3) → audit across three seamless runtime modes:
   1. **Mode 1 (`local` — Primary Standalone):** Single `< 20 MB` static Rust `uinst` binary (`< 35 MB` idle RAM, **zero Docker**) using embedded SQLCipher WAL, `moka` lock-free cache (`< 50 µs`), embedded pure-Rust Rego v1 (`< 150 µs`), OS Keychain, and local Ollama/llama.cpp/MLX + optional BYOK HTTPS.
   2. **Mode 2 (`hybrid` — Edge/Customer VPC + Cloud Control Plane):** Source code, worktrees, and secrets never leave the laptop/VPC; only scrubbed AST slices, budgets, runbooks, PASETO tokens, and hash-chained audit digests sync via NATS JetStream Leafnode / mTLS.
@@ -11,6 +12,7 @@
 - **Non-functional:** edge redaction p95 `< 5 ms` (full edge gate `< 50 ms`); embedded Rego `< 1 ms`; triage p95 `< 150 ms` local / `< 400 ms` cloud flash; router `99.95 %`; rollback `< 30 s`; audit durability `99.9999 %`; strict tenant isolation; regional residency; `>= 75 %` gross margin; anti-bloat density `<= 300 LOC/file` (`PLAN.md` §1.3).
 
 ## 2. Back-of-envelope capacity (Year-1 planning target — assumptions, revisit at G2)
+
 | Quantity | Assumption | Result |
 | :--- | :--- | :--- |
 | Active edge agents | 2,000 Pro + 2,500 Team seats + 500 free active | ~5,000 |
@@ -76,6 +78,7 @@ flowchart TB
 **Cell-based multi-region:** each tenant is pinned to one cell (immutable home region). Only the tenant directory (tenant → region, no payloads) is global. Blast radius of any cell failure = its tenants only.
 
 ## 4. Data stores & consistency (CAP/PACELC)
+
 | Store / data | Consistency choice | On partition | Else (latency vs consistency) | Rationale |
 | :--- | :--- | :--- | :--- | :--- |
 | Budget counters (Redis Lua) | Linearizable per tenant (single slot via hash tag) | **C** — deny paid calls (fail-closed) | **C** | Over-billing is worse than a skipped LLM call |
@@ -88,11 +91,13 @@ flowchart TB
 ## 5. Deep dives
 
 ### 5.1 Ingestion & backpressure
+
 - Edge: Stage-1 debounce/coalesce + token bucket (`burst=100`, `20/s` per workspace). Cloud gateway enforces the same per workspace plus per-tenant ceilings (HTTP `429` + `Retry-After`).
 - NATS JetStream: stream per region, subjects `uinst.v1.<tenant>.<pack>`, `MaxAckPending` bounds consumers; overflow → shed `debug/info` first, never `critical`.
 - Work queues: pull consumers with explicit ack, `max_deliver=3`, then tenant DLQ with failure metadata.
 
 ### 5.2 Router hot path latency budget (p95, cloud path)
+
 | Step | Budget |
 | :--- | :--- |
 | Gateway auth + schema validate | 5 ms |
@@ -102,12 +107,15 @@ flowchart TB
 | OPA decision (sidecar, bundle in memory) | 3 ms |
 | Semantic cache (HNSW, filtered) | 15 ms |
 | Frontier call | model-bound (streamed to HUD) |
+
 Total overhead excluding model ≈ 30 ms — leaves room inside the 150 ms local triage SLO.
 
 ### 5.3 Idempotency & exactly-once effects
+
 - `idempotency_key` unique per tenant in `events_outbox`; NATS 24 h dedup; action executors record `(tenant_id, action_idempotency_key)` before side effects; compensations are idempotent too.
 
 ### 5.4 Failure topology & resilience
+
 | Failure | Detection | Behavior |
 | :--- | :--- | :--- |
 | Provider 429/5xx / latency breach | Health score EWMA | Circuit open 60 s, half-open probe, next in fallback chain → local SLM |
@@ -119,22 +127,27 @@ Total overhead excluding model ≈ 30 ms — leaves room inside the 150 ms local
 | Remediation storm | causation depth / cooldown | Drop + escalate to human |
 
 ### 5.5 Storage lifecycle
+
 - `audit_ledger` partitioned by month (`created_at`); partitions older than plan retention are **exported to WORM object storage with Merkle root anchoring, then detached** by the owner role via an audited migration (never `DELETE`). (Implementation ticket in Phase 4; DDL in T1.5 is unpartitioned until volume justifies — revisit at 50 GB.)
 - Semantic cache TTL purge job (by `expires_at`) using the owner role — the only deletion path.
 
 ### 5.6 Security architecture
+
 See `docs/security/threat-model.md`. Key structural choices: engine-enforced RLS; tenant-hash-tagged Redis; credential proxy as the only holder of secrets; sandbox with deny-all egress; policy decisions centralized in OPA.
 
 ## 6. Cost envelope (per Pro user / month — planning assumptions)
+
 | Line | Estimate |
 | :--- | :--- |
 | Frontier + flash tokens after 3-stage gate and cache | \$2.5 – \$3.5 |
 | Infra share (PG/Redis/NATS/compute) | \$0.6 – \$1.0 |
 | MoR fees (~5 % + fixed) | \$1.2 – \$1.5 |
 | **Total COGS** | **\$4.3 – \$6.0** → margin 75–82 % at \$24/mo |
+
 Hard monthly token cap per Pro workspace enforces the ceiling. Details: `docs/gtm/gtm-and-unit-economics.md`.
 
 ## 7. Key trade-offs
+
 | Choice | Gain | Cost / risk | Revisit when |
 | :--- | :--- | :--- | :--- |
 | pgvector over dedicated vector DB | One isolation model (RLS), fewer systems | ANN scale limits ~10s of M rows/cell | > 20 M vectors per cell |
@@ -144,6 +157,7 @@ Hard monthly token cap per Pro workspace enforces the ceiling. Details: `docs/gt
 | Rust edge + `napi-rs` shared core | `< 20 MB` static binary, `< 5 ms` redaction, 0 duplicate TS security code | Hiring pool, cross-OS PTY work | — |
 
 ## 8. Open questions (escalate to RFC)
+
 1. Local SLM distribution & licensing per hardware tier (model weights licences).
 2. Approval channel signing (Slack/Teams interactive messages) — key custody design.
 3. Merkle anchoring cadence vs cost for WORM exports.

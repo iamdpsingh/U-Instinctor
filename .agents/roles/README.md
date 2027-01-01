@@ -17,6 +17,7 @@ Every role file in this directory defines an executive, scientific, legal, secur
 | [`06-marketing-sales-retention.md`](./06-marketing-sales-retention.md) | **6. Marketing, Sales & Retention** | Product Marketing Manager (PMM) · Growth/Demand Gen · SDR/BDR · Solutions/Field Eng (SE/FDE) · Account Executive (AE) · Customer Success & RevOps | ICP positioning, battlecards, PLG Pro-to-Team funnel, 14-day pilot closes, `< 5 min` TTFV, `>= 125%` NDR |
 
 ## Universal Council Operating Protocol
+
 1. **Default Path First:** Deterministic code before bounded AI; single vertical slice before platform sprawl.
 2. **Failure Modes Before Proposals:** Surface financial, statutory, security, data, latency, IP, regulatory, and COGS risks upfront.
 3. **Concrete Artifacts Only:** Output schemas, SQL, Rego, Lua, Mermaid diagrams, eval assertions, or board resolutions.

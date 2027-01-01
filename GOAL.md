@@ -56,6 +56,8 @@ Full empirical citations (DORA, IBM, Gartner, IDC, Redwood, Splunk, Cyberhaven) 
 ---
 
 ## 5. Continuous `/goal` Execution Protocol
+
 Autonomous sessions operate via [`.agents/workflows/autonomous-goal-loop.md`](./.agents/workflows/autonomous-goal-loop.md):
+
 1. Pre-flight `./scripts/bootstrap_toolchains.sh --check && make verify`.
 2. Execute `T1.1` → `T6.5` sequentially: **Single-Writer TDD Generator** (`<= 300 LOC/file`) → `make verify` → **Independent Read-Only Adversarial Evaluator** (`security-owasp-auditor` + `qa-sre-verifier` checking both security AND the 10 Anti-Harm Guarantees) → DCO-signed local commit (`git commit -s`, never pushing without explicit owner instruction) → 3-strike loop freeze on repeated failure.

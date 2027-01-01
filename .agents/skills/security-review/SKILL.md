@@ -6,9 +6,11 @@ description: Perform a fail-closed STRIDE and OWASP 2026 LLM/Agentic security au
 # Skill: Fail-Closed Security & OWASP 2026 Audit
 
 ## When to Use
+
 Invoke on **every** change touching `crates/edge-redactor`, `packages/policy-engine`, `packages/ai-router`, `packages/sandbox-runner`, `infra/sql`, `infra/policies`, `.github/workflows`, auth/SSO/KMS, or prompt templates.
 
 ## Mandatory Audit Gates
+
 1. **Redaction Gate (`LLM02`/`LLM08`):** Is `redaction_state.status in {"verified_clean", "redacted"}` checked at *both* ingress and LLM egress? Zero raw payloads logged at `INFO`/`ERROR`?
 2. **Prompt Injection & Taint (`LLM01`/`ASI01`):** Are external inputs wrapped in CSPRNG 128-bit `<untrusted_data nonce="...">` tags with tag-breakout escaping? Are outputs marked `tainted: true` and restricted to `allowlisted_endpoints` in `autonomy.rego`?
 3. **Output & Execution Safety (`LLM10`/`ASI05`):** Zero string interpolation into shell/SQL? Strict JSON Schema/Zod parsing? Sandbox configured with RO rootfs, `egress: deny_all`, `cpu=2`, `mem=2GiB`, `pids=128`, `timeout=30s`?

@@ -6,9 +6,11 @@ description: Audit distributed systems changes against U-Instinctor capacity mod
 # Skill: System & Data Design Review
 
 ## When to Use
+
 Invoke when designing or reviewing services, queues, schemas, SQL migrations, caching layers, or multi-region topologies (`docs/architecture/system-design.md`).
 
 ## Checklist
+
 1. **Back-of-Envelope & Latency Envelope:** Does the hot path stay within budget (Edge redaction+gate `< 50ms` p95; local triage `< 150ms` / cloud flash `< 400ms`; overhead ex-model `<= 30ms`)?
 2. **Tenancy & Cell Isolation:** Are `(tenant_id, org_id, workspace_id, environment)` enforced at the storage engine (`FORCE RLS`, `t:{<tenant_id>}:*` hash-tagged Redis keys, `uinst.v1.<tenant>.<pack>` NATS subjects, immutable `home_region` cell)?
 3. **CAP/PACELC Under Partition:**

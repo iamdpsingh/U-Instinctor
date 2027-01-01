@@ -6,9 +6,11 @@ description: Validate AI routing weights, prompts, calibration temperatures, mod
 # Skill: AI Evaluation & Calibration Promotion Gate
 
 ## When to Use
+
 Invoke before merging or promoting any change to prompts (`docs/ai/prompt-standards.md`, `agents/**/SYSTEM_PROMPT.md`), Pareto weights $(\alpha, \beta, \gamma)$, Stage-2 calibration temperature $T$, model fallback catalogs, or `tree-sitter` AST context slicing.
 
 ## Procedure
+
 1. **Verify Dataset & Schema Hygiene:**
    - Confirm agent eval cases (`agents/**/evals.yaml`) and golden suite (`tests/evals/golden_v1.jsonl`, `N >= 300`) validate cleanly via `python3 scripts/validate_agents.py` and contain zero real secrets/customer code.
 2. **Check the 5 Offline Hard Thresholds (`docs/ai/eval-spec.md`):**

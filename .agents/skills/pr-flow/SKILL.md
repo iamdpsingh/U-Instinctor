@@ -6,9 +6,11 @@ description: Perform pre-commit self-review, traceability verification, Conventi
 # Skill: Local Branch, Self-Review & PR Preparation Flow
 
 ## When to Use
+
 Invoke when implementation is complete and ready to commit locally on a feature branch for review.
 
 ## Procedure
+
 1. **Branch Naming Check:** Ensure you are on `<type>/<ticket>-<slug>` (e.g., `feat/T1.3-edge-redactor`), never committing directly to `main`.
 2. **Single-Boundary Diff Audit:**
    - Run `git status --short` and `git diff --stat`.

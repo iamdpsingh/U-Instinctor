@@ -4,6 +4,7 @@
 > **Authority:** [`../../GOAL.md`](../../GOAL.md), [`../../PLAN.md`](../../PLAN.md), [`../../CONSTRAINTS.md`](../../CONSTRAINTS.md)
 
 ## Why Generator ≠ Evaluator Is Mandatory
+
 Single agents grading their own code suffer from pathological optimism—rationalizing skipped edge cases or bloated abstractions. In long-running `/goal` sessions, **generation** and **evaluation** MUST run as distinct adversarial phases on every ticket (`T1.1` → `T6.5`).
 
 ```mermaid

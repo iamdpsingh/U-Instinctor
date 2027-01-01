@@ -6,6 +6,7 @@
 ---
 
 ## `T3.1` — PostgreSQL 16 `FORCE RLS` Store & Live Cross-Tenant Attack Suite
+
 - **Boundary:** `infra/sql/`, `packages/storage-pg/`, `tests/security/rls_isolation.test.ts`
 - **Max Non-Test LOC:** `<= 450 LOC`
 - **Traces:** `R-AUD-2`, `P19`, `P32`, OWASP `LLM09`/`ASI06`, `ADR-0004`, `ADR-0007`
@@ -16,6 +17,7 @@
 - **Verification:** `pnpm test:security:rls`
 
 ## `T3.2` — Cloud Policy Engine, Hash-Tagged Redis Lua Budgets & `< 1s` Kill Switch
+
 - **Boundary:** `packages/policy-engine/`
 - **Max Non-Test LOC:** `<= 350 LOC`
 - **Traces:** `R-POL-1..5`, `P22`, `P28`, `P38`, OWASP `LLM06`/`ASI02`, `ADR-0005`, `ADR-0006`
@@ -26,6 +28,7 @@
 - **Verification:** `opa test -v infra/policies/ && pnpm --filter @uinst/policy-engine test` (includes 100-worker race test)
 
 ## `T3.3` — SDK-Free `ProviderPort` & Pareto Multi-Provider AI Router (`packages/ai-router`)
+
 - **Boundary:** `packages/ai-router/`
 - **Max Non-Test LOC:** `<= 650 LOC` (`ProviderPort <= 250 LOC`)
 - **Traces:** `R-RTR-1..8`, `P22`, `P25`, `P26`, `P29`, `P33`, `P37`, `P43`, `P46`, `ADR-0018`
@@ -37,6 +40,7 @@
 - **Verification:** `pnpm --filter @uinst/ai-router test`
 
 ## `T3.4` — NATS JetStream Multi-Tenant Spine & Hybrid Edge-to-Cloud Sync
+
 - **Boundary:** `packages/event-bus/`, `crates/edge-sync/`
 - **Max Non-Test LOC:** `<= 500 LOC`
 - **Traces:** `R-CORE-2..7`, `P07`, `P18`, `P53`, `P59`, `ADR-0016`, Constitution §5.9
@@ -47,6 +51,7 @@
 - **Verification:** `cargo test -p edge-sync && pnpm --filter @uinst/event-bus test`
 
 ## `T3.5` — Centralized OTel GenAI 2026 Telemetry & Hash-Chained Audit Writer
+
 - **Boundary:** `packages/telemetry/`, `packages/audit-ledger/`
 - **Max Non-Test LOC:** `<= 400 LOC`
 - **Traces:** `R-AUD-1`, `P19`, `P31`, `P49`, Constitution §9.4
@@ -56,6 +61,7 @@
 - **Verification:** `pnpm --filter @uinst/telemetry test && pnpm --filter @uinst/audit-ledger test`
 
 ## `T3.6` — Fastify 5 Control Plane API & PASETO v4 Entitlements (`apps/control-plane`)
+
 - **Boundary:** `apps/control-plane/`
 - **Max Non-Test LOC:** `<= 650 LOC`
 - **Traces:** `R-ID-2`, `R-BIL-1..2`, `ADR-0012`, `docs/architecture/api-guidelines.md`
@@ -66,6 +72,7 @@
 - **Verification:** `pnpm --filter @uinst/control-plane test`
 
 ## `T3.7` — Hybrid Customer-VPC / Air-Gapped Runner Deployment Pack
+
 - **Boundary:** `infra/hybrid-vpc/`
 - **Max Non-Test LOC:** `<= 300 LOC` (Helm chart + hardened Compose)
 - **Traces:** `P39`, `P44`, `ADR-0016`

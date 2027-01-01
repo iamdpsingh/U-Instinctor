@@ -15,6 +15,7 @@ U-Instinctor translates statutory privacy regimes (**GDPR**, **India DPDP Act 20
 | **D4 — Commercial & Billing Records** | Org legal name, billing email, tax/GST/VAT ID, aggregated usage counters | Global billing ledger + MoR | Statutory tax retention (typically 7–8 years per jurisdiction) |
 
 ### Privacy-by-Design Controls
+
 - **Explicit Consent & Minimized Collection:** Desktop active-window and clipboard observers in `packs/zero-prompt-router` are **opt-in** and enforce a hard local deny-list (`1Password`, `Bitwarden`, `Keychain Access`, incognito windows, banking/HR domains).
 - **Zero Cross-Border Leakage:** Control-plane routing rejects any target endpoint or model provider outside the tenant's pinned `home_region` unless `allow_cross_region_failover: true` is explicitly executed in writing by `org_admin`.
 
@@ -30,6 +31,7 @@ U-Instinctor translates statutory privacy regimes (**GDPR**, **India DPDP Act 20
 ## 3. Strategic Procurement & Third-Party LLM Vendor Lock-In Policy
 
 No external LLM API, cloud sandbox provider, or Merchant of Record enters production without clearing Procurement's 5-point gate:
+
 1. **Zero-Lock-In Architecture:** Must integrate solely behind `ProviderPort` / `ToolPort` adapters with an active, eval-certified secondary vendor in the fallback chain.
 2. **Commercial Terms:** Enterprise API tier with **zero training on customer prompts/outputs**, clear per-1M token ceiling, rate-limit SLA, and IP indemnification pass-through where commercially available.
 3. **Security & Residency:** Current SOC2 Type II / ISO 27001 report, regional endpoint pinning matching our cells (`us-east`, `eu-central`, `ap-south`), and TLS 1.3+ egress.
@@ -39,6 +41,7 @@ No external LLM API, cloud sandbox provider, or Merchant of Record enters produc
 ## 4. Corporate Secretary (CS) Statutory Record Checklist
 
 Maintain in corporate minute book upon entity incorporation:
+
 - Certificate of Incorporation, Charter/MoA/AoA, and Founder IP Assignment Deed.
 - Board Resolution Register (using template in [`GOVERNANCE.md`](../../GOVERNANCE.md) §4) for: (a) Open-Core Apache-2.0 boundary approval, (b) KMS/Security Policy adoption, (c) Enterprise MSA & DPA standard form approval, (d) Annual budget & cloud vendor commitments.
 - Statutory compliance calendar (ROC annual filings, tax/GST/VAT reconciliation via MoR statements, director disclosures, and statutory audit readiness).

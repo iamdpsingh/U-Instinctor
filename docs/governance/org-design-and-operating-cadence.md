@@ -13,10 +13,12 @@
 | **G4 (Phases 5–6 GA)** | `\$50k+` MRR, multi-region Enterprise expansion | **Hire #3:** Principal AppSec / SRE Lead · **Hire #4:** Founding Account Executive | Automated SOC2/WORM evidence collection, canary drift monitoring |
 
 ## 2. Non-Negotiable Hiring Bar (CHRO / CTO Rubric)
+
 - **No Whiteboard LeetCode Theater:** Candidates complete a paid 3-hour work-sample implementing one real vertical-slice ticket (`<= 200 LOC` Rust or TypeScript) judged on fail-closed error handling, tenancy isolation, test rigor, and code conciseness.
 - **AI-Native Multiplier:** Every engineer must operate our `AGENTS.md` + `agents/` workflow fluently while remaining 100% accountable for every line of merged code.
 
 ## 3. Weekly & Monthly Operating Cadence (COO)
+
 - **Daily (Async / Automated):** Nightly `evals.yml` drift check (`ECE <= 0.03`, `JSON >= 99.5%`) + FinOps gross-margin monitor (`>= 75%` floor).
 - **Weekly (30 min):** Ticket board velocity (`STATUS.md`), Shadow Diff accept-rate telemetry (`target >= 40%`), top PQA domain conversion review, and uncertainty-ledger burn-down.
 - **Monthly (60 min):** CFO unit-economics & vendor-spend review, CISO access/dependency audit, and stage-gate kill/pivot check.

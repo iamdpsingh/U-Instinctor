@@ -6,9 +6,11 @@ description: Design, scaffold, validate, and certify a portable multi-agent mani
 # Skill: Portable Multi-Agent Factory (`agents/`)
 
 ## When to Use
+
 Invoke when creating a new specialist, council, engineering, or bounded runtime agent in [`agents/`](../../../agents/README.md) for reuse across multi-agent systems and future projects.
 
 ## Procedure
+
 1. **Check Necessity & Reuse First:**
    - Inspect `agents/registry.yaml`. Do not create a new agent if an existing agent with a skill or parameter covers the responsibility.
 2. **Create Canonical Agent Directory (`agents/<pack>/<agent-id>/`):**

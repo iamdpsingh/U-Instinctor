@@ -76,6 +76,7 @@ sequenceDiagram
 ## 3. State machines (authoritative: Constitution §5.10)
 
 ### 3.1 Dev Daemon Shadow Patch
+
 ```mermaid
 stateDiagram-v2
   [*] --> OBSERVED
@@ -96,6 +97,7 @@ stateDiagram-v2
 ```
 
 ### 3.2 Self-Healing Ops Saga
+
 ```mermaid
 stateDiagram-v2
   [*] --> SIGNAL_INGESTED
@@ -116,6 +118,7 @@ stateDiagram-v2
 ```
 
 ## 4. Policy decision flow (ADR-0005)
+
 ```mermaid
 flowchart TD
   IN["input: event, requested_tier, rollback_handle_id, tainted, target, action, cooldown, policy"] --> D{"any deny reason?"}
@@ -130,6 +133,7 @@ flowchart TD
   C3 -- yes --> R3["require_approval"]
   C3 -- no --> F
 ```
+
 Deny reasons (priority order): `redaction_unverified` → `causation_depth_exceeded` → `missing_rollback_handle` → `tainted_unallowlisted_target` → `cooldown_active`.
 
 ## 5. Engineering delivery flow (humans + AI agents)

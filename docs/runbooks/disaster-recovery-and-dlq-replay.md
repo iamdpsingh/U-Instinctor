@@ -16,6 +16,7 @@
 ## 2. Hardened 3-Gate Dead-Letter Queue (DLQ) Replay SOP (`P59`)
 
 **Never** run a raw NATS stream replay on a DLQ. Every replayed message MUST pass all three deterministic gates in `uinst dlq replay --dry-run` first:
+
 1. **Gate 1 — Fresh Edge Redaction Re-Scan:** Run `@uinst/native-core` `edge-redactor` under the *latest* redaction ruleset (`status in {"verified_clean", "redacted"}`).
 2. **Gate 2 — TTL & Idempotency Verification:** Reject expired events unless an `org_admin` provides an explicit per-event `--override-expired-ttl` signed audit ticket, and verify `(tenant_id, idempotency_key)` has not already succeeded.
 3. **Gate 3 — OPA Rego Dry-Run Simulation:** Evaluate `autonomy.rego` against current workspace policy + current `kill_switch_active` / `cooldown_active` state. Commit live replay only after dry-run reports `0` unexpected `T2/T3` side effects.
