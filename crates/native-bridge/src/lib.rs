@@ -16,7 +16,7 @@ pub fn native_core_info_json() -> napi::Result<String> {
     let info = NativeCoreInfo {
         crate_name: "uinst-native-bridge",
         version: env!("CARGO_PKG_VERSION"),
-        capabilities: vec!["bridge_v1", "edge_redactor_v1"],
+        capabilities: vec!["bridge_v1", "edge_redactor_v1", "audit_chain_v1"],
     };
     serde_json::to_string(&info)
         .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
@@ -41,6 +41,24 @@ pub fn redact_text_json(
         .map_err(|err| napi::Error::from_reason(err.to_string()))?;
     serde_json::to_string(&output)
         .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
+}
+
+/// Seals a JSON audit entry with RFC 8785 JCS SHA-256 `entry_hash` via `crates/audit-chain`.
+#[napi]
+pub fn seal_audit_entry_json(entry_json: String) -> napi::Result<String> {
+    let mut val: serde_json::Value = serde_json::from_str(&entry_json)
+        .map_err(|err| napi::Error::from_reason(format!("invalid json: {err}")))?;
+    audit_chain::seal_entry(&mut val).map_err(|err| napi::Error::from_reason(err.to_string()))?;
+    serde_json::to_string(&val)
+        .map_err(|err| napi::Error::from_reason(format!("serialization failed: {err}")))
+}
+
+/// Verifies a JSON array of audit entries for monotonic sequences, links, and SHA-256 integrity.
+#[napi]
+pub fn verify_audit_chain_json(entries_json: String) -> napi::Result<bool> {
+    let entries: Vec<serde_json::Value> = serde_json::from_str(&entries_json)
+        .map_err(|err| napi::Error::from_reason(format!("invalid json: {err}")))?;
+    Ok(audit_chain::verify_chain(&entries).is_ok())
 }
 
 #[cfg(test)]

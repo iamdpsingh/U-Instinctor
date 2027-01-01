@@ -12,6 +12,7 @@ description = "Zero-duplication Rust core bridge exposed to Node.js 22 as @uinst
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+audit-chain = { path = "../audit-chain" }
 edge-redactor = { path = "../edge-redactor" }
 napi = { version = "2.16", default-features = false, features = ["napi8", "serde-json"] }
 napi-derive = "2.16"

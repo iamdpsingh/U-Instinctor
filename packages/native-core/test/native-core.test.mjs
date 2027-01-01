@@ -17,4 +17,17 @@ test("native-core loads compiled Rust napi-rs bridge and returns valid JSON meta
   assert.equal(scrubbed.scrubbed.includes("s3cr3t"), false);
   assert.equal(scrubbed.scrubbed.includes("dev@acme.io"), false);
   assert.equal(scrubbed.scanner_digest.length, 64);
+
+  const e1 = JSON.parse(
+    bridge.sealAuditEntryJson(
+      JSON.stringify({
+        sequence_num: 1,
+        prev_hash: "0".repeat(64),
+        outcome: "success",
+      }),
+    ),
+  );
+  assert.equal(e1.entry_hash.length, 64);
+  assert.equal(bridge.verifyAuditChainJson(JSON.stringify([e1])), true);
+  assert.equal(bridge.verifyAuditChainJson(JSON.stringify([{ ...e1, outcome: "blocked" }])), false);
 });

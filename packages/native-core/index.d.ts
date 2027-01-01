@@ -15,4 +15,6 @@ export interface RedactionOutput {
 export function loadNativeBridge(): {
   nativeCoreInfoJson: () => string;
   redactTextJson: (input: string, policyVersion: string, scrubPii: boolean) => string;
+  sealAuditEntryJson: (entryJson: string) => string;
+  verifyAuditChainJson: (entriesJson: string) => boolean;
 } | null;

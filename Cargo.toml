@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "crates/audit-chain",
     "crates/core-types",
     "crates/edge-redactor",
     "crates/native-bridge",
